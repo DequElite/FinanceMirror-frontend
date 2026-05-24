@@ -1,0 +1,55 @@
+enum CategoryEnum {
+    HOUSING = "HOUSING",
+    FOOD = "FOOD",
+    TRANSPORTATION = "TRANSPORTATION",
+    HEALTHCARE = "HEALTHCARE",
+    PERSONAL_CARE = "PERSONAL_CARE",
+    ENTERTAINMENT = "ENTERTAINMENT",
+    EDUCATION = "EDUCATION",
+    WORK_EXPENSES = "WORK_EXPENSES",
+    FINANCIAL = "FINANCIAL",
+    BILLS = "BILLS",
+    SUBSCRIPTIONS = "SUBSCRIPTIONS",
+    TRAVEL = "TRAVEL",
+    FAMILY = "FAMILY",
+    GIFTS = "GIFTS",
+    CHARITY = "CHARITY",
+    CHILDCARE = "CHILDCARE",
+    PET_CARE = "PET_CARE",
+    INSURANCE = "INSURANCE",
+    TAXES = "TAXES",
+    SAVINGS = "SAVINGS",
+    INVESTMENTS = "INVESTMENTS",
+    DEBT = "DEBT",
+    MISCELLANEOUS = "MISCELLANEOUS"
+}
+
+
+export const CATEGORY_OPTIONS = [
+    { value: CategoryEnum.HOUSING,        label: "Housing"        },
+    { value: CategoryEnum.FOOD,           label: "Food"           },
+    { value: CategoryEnum.TRANSPORTATION, label: "Transportation" },
+    { value: CategoryEnum.HEALTHCARE,     label: "Healthcare"     },
+    { value: CategoryEnum.PERSONAL_CARE,  label: "Personal care"  },
+    { value: CategoryEnum.ENTERTAINMENT,  label: "Entertainment"  },
+    { value: CategoryEnum.EDUCATION,      label: "Education"      },
+    { value: CategoryEnum.WORK_EXPENSES,  label: "Work expenses"  },
+    { value: CategoryEnum.FINANCIAL,      label: "Financial"      },
+    { value: CategoryEnum.BILLS,          label: "Bills"          },
+    { value: CategoryEnum.SUBSCRIPTIONS,  label: "Subscriptions"  },
+    { value: CategoryEnum.TRAVEL,         label: "Travel"         },
+    { value: CategoryEnum.FAMILY,         label: "Family"         },
+    { value: CategoryEnum.GIFTS,          label: "Gifts"          },
+    { value: CategoryEnum.CHARITY,        label: "Charity"        },
+    { value: CategoryEnum.CHILDCARE,      label: "Childcare"      },
+    { value: CategoryEnum.PET_CARE,       label: "Pet care"       },
+    { value: CategoryEnum.INSURANCE,      label: "Insurance"      },
+    { value: CategoryEnum.TAXES,          label: "Taxes"          },
+    { value: CategoryEnum.SAVINGS,        label: "Savings"        },
+    { value: CategoryEnum.INVESTMENTS,    label: "Investments"    },
+    { value: CategoryEnum.DEBT,           label: "Debt"           },
+    { value: CategoryEnum.MISCELLANEOUS,  label: "Miscellaneous"  },
+]
+
+
+export default CategoryEnum;

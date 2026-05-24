@@ -1,0 +1,125 @@
+'use client'
+
+import Image from "next/image"
+import Link from "next/link"
+import { usePathname } from "next/navigation"
+import { useState } from "react"
+
+const navItems = [
+    { label: "Dashboard",       href: "/dashboard"       },
+    { label: "Weekly report",   href: "/dashboard/weekly-report"   },
+    { label: "Money spending",  href: "/dashboard/money-spending"  },
+]
+
+export default function Sidebar() {
+    const pathname  = usePathname()
+    const [open, setOpen] = useState(false)
+
+    return (
+        <>
+            <aside className="
+                hidden md:flex
+                h-screen w-[15%] min-w-[180px]
+                bg-white p-4 gap-4
+                flex-col items-start justify-start
+                border-r border-[#E2E4E9]
+            ">
+                <SidebarContent pathname={pathname} />
+            </aside>
+
+            <header className="
+                flex md:hidden
+                w-full px-4 py-3
+                bg-white border-b border-[#E2E4E9]
+                items-center justify-between
+                sticky top-0 z-40
+            ">
+                <div className="flex items-center gap-2">
+                    <Image src="/fmi.png" alt="fmi" width={36} height={36} />
+                    <span className="font-semibold text-[1.1rem]">FinanceMirror</span>
+                </div>
+
+                <button
+                    onClick={() => setOpen(!open)}
+                    aria-label="Toggle menu"
+                    className="flex flex-col gap-[5px] p-1"
+                >
+                    <span className={`block w-6 h-[2px] bg-[#1a202c] transition-all duration-300 origin-center
+                        ${open ? "rotate-45 translate-y-[7px]" : ""}`}
+                    />
+                    <span className={`block w-6 h-[2px] bg-[#1a202c] transition-all duration-300
+                        ${open ? "opacity-0 scale-x-0" : ""}`}
+                    />
+                    <span className={`block w-6 h-[2px] bg-[#1a202c] transition-all duration-300 origin-center
+                        ${open ? "-rotate-45 -translate-y-[7px]" : ""}`}
+                    />
+                </button>
+            </header>
+
+            <div
+                onClick={() => setOpen(false)}
+                className={`
+                    fixed inset-0 z-40 bg-black/30 backdrop-blur-[2px]
+                    transition-opacity duration-300 md:hidden
+                    ${open ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"}
+                `}
+            />
+
+            <div className={`
+                fixed top-0 left-0 z-50 h-full w-[72vw] max-w-[280px]
+                bg-white flex flex-col p-5 gap-5
+                shadow-xl transition-transform duration-300 ease-out
+                md:hidden
+                ${open ? "translate-x-0" : "-translate-x-full"}
+            `}>
+                <SidebarContent pathname={pathname} onNavigate={() => setOpen(false)} />
+            </div>
+        </>
+    )
+}
+
+// ── Shared content ────────────────────────────────────────────────────────────
+
+function SidebarContent({
+                            pathname,
+                            onNavigate,
+                        }: {
+    pathname: string
+    onNavigate?: () => void
+}) {
+    return (
+        <>
+            <header className="flex items-center gap-3">
+                <Image src="/fmi.png" alt="fmi" width={50} height={50} />
+                <h1 className="font-semibold text-[1.3rem]">FinanceMirror</h1>
+            </header>
+
+            <ul className="flex flex-col w-full gap-3">
+                {navItems.map((item) => {
+                    const isActive = pathname === item.href
+                    return (
+                        <li
+                            key={item.href}
+                            className="relative flex justify-start items-center w-full rounded-2xl overflow-hidden group"
+                        >
+                            <div className={`
+                                absolute inset-0 origin-left transition-transform duration-300
+                                bg-[#10B77F] rounded-2xl
+                                ${isActive ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"}
+                            `} />
+                            <Link
+                                href={item.href}
+                                onClick={onNavigate}
+                                className="relative z-10 flex justify-start items-center w-full h-full p-4
+                                    transition-colors duration-300 group-hover:text-white"
+                                style={isActive ? { color: "#FFFFFF" } : {}}
+                            >
+                                {item.label}
+                            </Link>
+                        </li>
+                    )
+                })}
+            </ul>
+        </>
+    )
+}

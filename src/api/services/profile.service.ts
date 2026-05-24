@@ -1,0 +1,61 @@
+import { serverGraphClient } from "@/api/clients/server.client";
+import { gql } from "@apollo/client";
+import {ProfileQueryInterface} from "@/api/query/profile/profile.query.interface";
+import {ProfileResponse} from "@/types/Response.type";
+
+export default class ProfileService {
+
+    public async getProfile(includes: ProfileQueryInterface) {
+
+        const query = gql`
+            query Profile {
+
+                profile {
+
+                    ${includes.id ? "id" : ""}
+                    ${includes.email ? "email" : ""}
+                    ${includes.month_salary ? "month_salary" : ""}
+
+                    ${
+            includes.spendings
+                ? `
+                                spendings {
+                                    ${includes.spendings.id ? "id" : ""}
+                                    ${includes.spendings.date ? "date" : ""}
+                                    ${includes.spendings.price ? "price" : ""}
+                                    ${includes.spendings.category ? "category" : ""}
+                                    ${includes.spendings.description ? "description" : ""}
+                                }
+                            `
+                : ""
+        }
+
+                    ${
+            includes.reports
+                ? `
+                                reports {
+                                    ${includes.reports.id ? "id" : ""}
+                                    ${includes.reports.weekly_spending ? "weekly_spending" : ""}
+                                    ${includes.reports.expensive_category ? "expensive_category" : ""}
+                                    ${includes.reports.remains ? "remains" : ""}
+                                    ${includes.reports.expenditure_rate ? "expenditure_rate" : ""}
+                                    ${includes.reports.leak_problem ? "leak_problem" : ""}
+                                    ${includes.reports.advice ? "advice" : ""}
+                                }
+                            `
+                : ""
+        }
+                }
+            }
+        `;
+
+        const { data } = await serverGraphClient.query<ProfileResponse>({
+            query,
+            fetchPolicy: "no-cache"
+        });
+
+        return data?.profile;
+    }
+}
+
+export const profileService = new ProfileService();

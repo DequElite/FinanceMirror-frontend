@@ -1,0 +1,22 @@
+import { z } from 'zod';
+
+const passwordField = z
+    .string()
+    .min(8, "The password must contain at least 8 characters!")
+    .regex(/[a-z]/, "The password must contain lowercase letters!")
+    .regex(/[A-Z]/, "The password must contain uppercase letters!")
+    .regex(/[0-9]/, "The password must contain numbers!")
+    .regex(/[!@#$%^&*(),.?":{}|<>]/, "The password must contain special characters!")
+
+export const SignUpSchema = z.object({
+    email: z.string().email("Incorrect mail format!"),
+    password: passwordField,
+    salary: z.number().int().min(0)
+});
+export type SignUpSchemaType = z.infer<typeof SignUpSchema>;
+
+export const LogInSchema = z.object({
+    email: z.string().email("Incorrect mail format!"),
+    password: passwordField,
+});
+export type LogInSchemaType = z.infer<typeof LogInSchema>;

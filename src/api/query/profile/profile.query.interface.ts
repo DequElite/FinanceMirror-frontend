@@ -1,0 +1,38 @@
+export interface ProfileQueryInterface {
+
+    id?: boolean;
+
+    email?: boolean;
+
+    month_salary?: boolean;
+
+    spendings?: {
+
+        id?: boolean;
+
+        date?: boolean;
+
+        price?: boolean;
+
+        category?: boolean;
+
+        description?: boolean;
+    };
+
+    reports?: {
+
+        id?: boolean;
+
+        weekly_spending?: boolean;
+
+        expensive_category?: boolean;
+
+        remains?: boolean;
+
+        expenditure_rate?: boolean;
+
+        leak_problem?: boolean;
+
+        advice?: boolean;
+    };
+}

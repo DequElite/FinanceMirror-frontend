@@ -1,0 +1,163 @@
+.main {
+  width: 100%;
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 25px;
+  display: flex;
+  justify-content: start;
+  flex-direction: column;
+  align-items: start;
+  gap: 20px;
+
+  @media (max-width: 768px) {
+    padding: 16px;
+    gap: 14px;
+  }
+}
+
+.header {
+  display: flex;
+  justify-content: start;
+  align-items: start;
+  flex-direction: column;
+
+  h2 {
+    font-weight: 600;
+    font-size: 1.5rem;
+
+    @media (max-width: 768px) {
+      font-size: 1.25rem;
+    }
+  }
+
+  p {
+    color: #65758b;
+  }
+}
+
+.board {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: start;
+  align-items: start;
+  flex-direction: column;
+  gap: 25px;
+
+  @media (max-width: 768px) {
+    gap: 14px;
+  }
+
+  .cards {
+    width: 100%;
+    display: flex;
+    justify-content: start;
+    gap: 25px;
+
+    @media (max-width: 1024px) {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 480px) {
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+  }
+
+  .card {
+    width: 17%;
+    height: 15.5vh;
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    flex-direction: column;
+    border-radius: 20px;
+    border: 1px solid #e2e4e9;
+    padding: 20px;
+    box-sizing: border-box;
+
+    @media (max-width: 1024px) {
+      width: 100%;
+      height: auto;
+      min-height: 90px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      gap: 8px;
+    }
+
+    &.light {
+      background: #ffffff;
+    }
+
+    &.dark {
+      background: rgb(16 183 127 / 0.1);
+    }
+
+    > p {
+      color: #65758b;
+      font-size: 1.1rem;
+      font-weight: 500;
+
+      @media (max-width: 768px) {
+        font-size: 0.8rem;
+      }
+    }
+
+    div {
+      strong {
+        font-size: 1.5rem;
+        font-weight: 600;
+
+        @media (max-width: 768px) {
+          font-size: 1.2rem;
+        }
+      }
+
+      p {
+        font-size: 0.8rem;
+        font-weight: 500;
+
+        @media (max-width: 768px) {
+          font-size: 0.72rem;
+        }
+      }
+    }
+  }
+
+
+  .analytics {
+    width: 100%;
+    display: flex;
+    justify-content: start;
+    align-items: start;
+    gap: 25px;
+
+    @media (max-width: 900px) {
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    // Override Tailwind inline w-[50%] / w-[40%] on mobile
+    > * {
+      @media (max-width: 900px) {
+        width: 100% !important;
+        height: auto !important;
+        min-height: 280px;
+      }
+    }
+  }
+}
+
+.analyzed {
+  width: 100%;
+  p {
+    font-size: 1.1rem;
+    color: #898989;
+    font-weight: 500;
+    strong {
+      color:#6A7181;
+    }
+  }
+}
