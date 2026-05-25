@@ -2,10 +2,44 @@
 
 import styles from "@/app/dashboard/styles.module.scss"
 import Button from "@/components/ui/Button";
+import {useQuery} from "@tanstack/react-query";
+import Profile from "@/types/profile.type";
+import {profileService} from "@/api/services/profile.service";
+import {dashboardService} from "@/api/services/dashboard.service";
+import Dashboard from "@/types/dashboard.type";
 
 //todo: дописать функционал WeeklyReportPage (получение репорта и запрос на создание), и на дашборде (получение данных дашборда и другой инфы)
 
 export default function WeeklyReportPage() {
+
+    const { data: profile } = useQuery<Profile | undefined>({
+        queryKey: ["spendings"],
+        queryFn: () => profileService.getProfile(
+            {
+                spendings: {
+                    id: true,
+                    date: true,
+                    price: true,
+                    category: true,
+                    description: true,
+                }
+            }
+        )
+    })
+
+    const { data: dashboard } = useQuery<Dashboard | undefined>({
+        queryKey: ["dashboard"],
+        queryFn: () => dashboardService.getDashboard({
+            latest_report: {
+                weekly_spending: true,
+                expensive_category: true,
+                remains: true,
+                expenditure_rate: true,
+                leak_problem: true,
+                advice: true,
+            }
+        })
+    })
 
     return (
         <>
