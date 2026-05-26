@@ -59,7 +59,7 @@ export default function MoneySpendingPage() {
                 <header className={styles.header} style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center", width: "100%" }}>
                     <div>
                         <h2>Money spending</h2>
-                        <p>May 2026</p>
+                        <p>{new Date().toLocaleDateString("en-GB", { month: "long", year: "numeric" })}</p>
                     </div>
                     <div className="w-[15%] max-[700px]:w-[40%]">
                         <Button

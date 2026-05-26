@@ -2,13 +2,78 @@
 
 import styles from "./styles.module.scss"
 import ExpensesChart from "@/components/layout/ExpensesChart"
+import { useQuery } from "@tanstack/react-query"
+import { profileService } from "@/api/services/profile.service"
+import { dashboardService } from "@/api/services/dashboard.service"
+import Profile from "@/types/profile.type"
+import Dashboard from "@/types/dashboard.type"
+import Spending from "@/types/spending.type"
 
 export default function DashboardPage() {
+
+    const { data: profile } = useQuery<Profile | undefined>({
+        queryKey: ["spendings"],
+        queryFn: () => profileService.getProfile({
+            spendings: {
+                id: true,
+                date: true,
+                price: true,
+                category: true,
+                description: true,
+            }
+        })
+    })
+
+    const { data: dashboard } = useQuery<Dashboard | undefined>({
+        queryKey: ["dashboard"],
+        queryFn: () => dashboardService.getDashboard({
+            left_until_payday: true,
+            latest_report: {
+                remains: true,
+                weekly_spending: true,
+                expensive_category: true,
+            }
+        })
+    })
+
+    const fmt = (n: number) => n.toLocaleString("uk-UA")
+
+    const sumByCategory = (spendings: Spending[], category: string): number =>
+        spendings
+            .filter(s => s.category === category)
+            .reduce((acc, s) => acc + s.price, 0)
+
+    const buildChartData = (spendings: Spending[]): number[] =>
+        Array.from({ length: 31 }, (_, i) => i + 1).map(day =>
+            spendings
+                .filter(s => new Date(s.date).getDate() === day)
+                .reduce((acc, s) => acc + s.price, 0)
+        )
+
+    const report           = dashboard?.latest_report
+    const spendings        = profile?.spendings ?? []
+    const salary           = profile?.monthSalary ?? 0
+
+    const remains          = report?.remains ?? 0
+    const spent            = salary - remains
+    const leftUntilPayday  = dashboard?.left_until_payday ?? 0
+
+    const expensiveCategory    = report?.expensiveCategory ?? ""
+    const expensiveCategorySum = expensiveCategory
+        ? sumByCategory(spendings, expensiveCategory)
+        : 0
+
+    const chartData = buildChartData(spendings)
+
+    const latestSpendings = [...spendings]
+        .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
+        .slice(0, 5)
+
     return (
         <section className={styles.main}>
             <header className={styles.header}>
                 <h2>Dashboard</h2>
-                <p>May 2026</p>
+                <p>{new Date().toLocaleDateString("en-GB", { month: "long", year: "numeric" })}</p>
             </header>
 
             <section className={styles.board}>
@@ -16,35 +81,41 @@ export default function DashboardPage() {
                     <li className={`${styles.card} ${styles.dark}`}>
                         <p>Remains</p>
                         <div>
-                            <strong>16 000</strong>
-                            <p>From 30 000</p>
+                            <strong>{fmt(remains)}</strong>
+                            <p>From {fmt(salary)}</p>
                         </div>
                     </li>
                     <li className={`${styles.card} ${styles.light}`}>
                         <p>Spent</p>
                         <div>
-                            <strong>14 000</strong>
-                            <p>From 30 000</p>
+                            <strong>{fmt(spent)}</strong>
+                            <p>From {fmt(salary)}</p>
                         </div>
                     </li>
                     <li className={`${styles.card} ${styles.light}`}>
                         <p>Left until payday</p>
                         <div>
-                            <strong>26 days</strong>
-                            <p>To June First</p>
+                            <strong>{leftUntilPayday} days</strong>
+                            <p>To next payday</p>
                         </div>
                     </li>
                     <li className={`${styles.card} ${styles.dark}`}>
                         <p>The most expensive category of goods</p>
                         <div>
-                            <strong>Food</strong>
-                            <p>Payed 7 000 From 14 000</p>
+                            <strong>
+                                {expensiveCategory
+                                    ? expensiveCategory.charAt(0).toUpperCase() +
+                                    expensiveCategory.slice(1).toLowerCase()
+                                    : "—"
+                                }
+                            </strong>
+                            <p>Paid {fmt(expensiveCategorySum)} from {fmt(spent)}</p>
                         </div>
                     </li>
                 </ul>
 
                 <div className={styles.analytics}>
-                    <ExpensesChart />
+                    <ExpensesChart data={chartData} />
 
                     <div
                         className="w-[40%] h-[45vh] rounded-3xl p-6 bg-[#FFFFFF] flex justify-start items-start flex-col gap-6"
@@ -57,23 +128,33 @@ export default function DashboardPage() {
                             className="w-full flex justify-start items-center flex-col gap-4 flex-1 min-h-0"
                             style={{ overflowY: "auto" }}
                         >
-                            {[1, 2].map((i) => (
+                            {latestSpendings.length === 0 && (
+                                <p className="text-[#65758B] text-sm">No spendings yet</p>
+                            )}
+                            {latestSpendings.map((s) => (
                                 <li
-                                    key={i}
+                                    key={s.id}
                                     className="w-full shrink-0 rounded-2xl flex justify-between items-center p-4"
                                     style={{ border: "1px solid #E2E4E9" }}
                                 >
                                     <div className="flex justify-between items-start flex-col gap-1">
                                         <p className="font-medium text-[#65758B] text-sm">
-                                            5 may 2026
+                                            {new Date(s.date).toLocaleDateString("en-GB", {
+                                                day: "numeric",
+                                                month: "short",
+                                                year: "numeric"
+                                            })}
                                         </p>
-                                        <h3 className="text-[1.1rem] font-semibold">Meat</h3>
+                                        <h3 className="text-[1.1rem] font-semibold">
+                                            {s.description}
+                                        </h3>
                                         <p className="text-[0.8rem] font-medium text-[#65758B]">
-                                            Food
+                                            {s.category.charAt(0).toUpperCase() +
+                                                s.category.slice(1).toLowerCase()}
                                         </p>
                                     </div>
                                     <p className="text-[1.4rem] font-medium text-[#65758B]">
-                                        -1000
+                                        -{fmt(s.price)}
                                     </p>
                                 </li>
                             ))}

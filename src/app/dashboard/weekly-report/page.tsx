@@ -82,7 +82,7 @@ export default function WeeklyReportPage() {
                 >
                     <div>
                         <h2>Weekly report</h2>
-                        <p>May 2026</p>
+                        <p>Ai - analyze</p>
                     </div>
                     <div className="w-[15%] max-[700px]:w-[40%]">
                         <Button
