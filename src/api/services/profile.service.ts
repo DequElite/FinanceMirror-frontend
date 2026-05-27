@@ -14,7 +14,7 @@ export default class ProfileService {
 
                     ${includes.id ? "id" : ""}
                     ${includes.email ? "email" : ""}
-                    ${includes.month_salary ? "month_salary" : ""}
+                    ${includes.month_salary ? "monthSalary" : ""}
 
                     ${
             includes.spendings
@@ -53,6 +53,8 @@ export default class ProfileService {
             query,
             fetchPolicy: "no-cache"
         });
+
+        console.debug(data)
 
         return data?.profile;
     }

@@ -14,6 +14,7 @@ export default function DashboardPage() {
     const { data: profile } = useQuery<Profile | undefined>({
         queryKey: ["spendings"],
         queryFn: () => profileService.getProfile({
+            month_salary: true,
             spendings: {
                 id: true,
                 date: true,

@@ -10,6 +10,8 @@ export default class ReportService {
             serverClient.post("/analytics/report")
         );
 
+        console.debug(data)
+
         return data;
     }
 }

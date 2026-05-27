@@ -16,6 +16,7 @@ export default function WeeklyReportPage() {
     const { data: profile } = useQuery<Profile | undefined>({
         queryKey: ["spendings"],
         queryFn: () => profileService.getProfile({
+            month_salary: true,
             spendings: {
                 id: true,
                 date: true,
@@ -99,7 +100,7 @@ export default function WeeklyReportPage() {
                 >
                     <div className="flex justify-between items-start flex-col gap-1">
                         <h3 className="text-[1.1rem] font-semibold">
-                            May 4 - 10 2026
+                            {new Date().toLocaleDateString("en-GB", { month: "long", year: "numeric" })}
                         </h3>
                         <p className="font-medium text-[#65758B] text-sm">
                             {report?.createdAt

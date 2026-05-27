@@ -20,11 +20,11 @@ export default class DashboardService {
                                 latest_report {
 
                                     ${includes.latest_report.id ? "id" : ""}
-                                    ${includes.latest_report.weekly_spending ? "weekly_spending" : ""}
-                                    ${includes.latest_report.expensive_category ? "expensive_category" : ""}
+                                    ${includes.latest_report.weekly_spending ? "weeklySpending" : ""}
+                                    ${includes.latest_report.expensive_category ? "expensiveCategory" : ""}
                                     ${includes.latest_report.remains ? "remains" : ""}
-                                    ${includes.latest_report.expenditure_rate ? "expenditure_rate" : ""}
-                                    ${includes.latest_report.leak_problem ? "leak_problem" : ""}
+                                    ${includes.latest_report.expenditure_rate ? "expenditureRate" : ""}
+                                    ${includes.latest_report.leak_problem ? "leakProblem" : ""}
                                     ${includes.latest_report.advice ? "advice" : ""}
                                 }
                             `
@@ -38,6 +38,8 @@ export default class DashboardService {
             query,
             fetchPolicy: "no-cache"
         });
+
+        console.debug(data)
 
         return data?.dashboard;
     }
