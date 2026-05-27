@@ -1,14 +1,20 @@
+// src/app/page.tsx
 'use client'
-
-import { redirect } from "next/navigation";
-import {ReturnAccessToken} from "@/utils/accessToken.util";
+import { useEffect } from "react";
+import { useRouter } from "next/navigation";
+import { ReturnAccessToken } from "@/utils/accessToken.util";
 
 export default function Home() {
-  const token = ReturnAccessToken();
+  const router = useRouter();
 
-  if (token) {
-    redirect("/dashboard");
-  } else {
-    redirect("/login");
-  }
+  useEffect(() => {
+    const token = ReturnAccessToken();
+    if (token) {
+      router.replace("/dashboard");
+    } else {
+      router.replace("/login");
+    }
+  }, []);
+
+  return null;
 }

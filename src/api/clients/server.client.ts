@@ -7,8 +7,9 @@ import {
     from
 } from "@apollo/client";
 import { setContext } from "@apollo/client/link/context";
-import { onError, ErrorResponse } from "@apollo/client/link/error";
+import { onError } from "@apollo/client/link/error";
 import { ReturnAccessToken, SetAccessToken } from "@/utils/accessToken.util";
+import { GraphQLError } from "graphql";
 
 export const BaseServerURL = process.env.NEXT_PUBLIC_SERVER_URL;
 
@@ -60,7 +61,6 @@ serverClient.interceptors.response.use(
                 return serverClient(originalRequest);
             } catch (refreshError) {
                 queue = [];
-                SetAccessToken(null);
                 window.location.href = "/login";
                 return Promise.reject(refreshError);
             } finally {
@@ -81,11 +81,13 @@ const authLink = setContext((_, { headers }) => {
     };
 });
 
-const errorLink = onError(({ graphQLErrors, networkError, operation, forward }: ErrorResponse) => {
+const errorLink = onError(({ graphQLErrors, networkError, operation, forward }: any) => {
     console.log("APOLLO ERROR:", { graphQLErrors, networkError });
     const isUnauthorized =
         (networkError && "statusCode" in networkError && (networkError as any).statusCode === 401) ||
-        graphQLErrors?.some(e => e.extensions?.code === "UNAUTHORIZED" || e.message === "Unauthorized");
+        graphQLErrors?.some((e: GraphQLError) =>
+            e.extensions?.code === "UNAUTHORIZED" || e.message === "Unauthorized"
+        );
 
     if (isUnauthorized) {
         return new Observable((observer) => {
@@ -105,7 +107,6 @@ const errorLink = onError(({ graphQLErrors, networkError, operation, forward }: 
                     });
                 })
                 .catch(() => {
-                    SetAccessToken(null);
                     window.location.href = "/login";
                     observer.error(new Error("Refresh token expired"));
                 });

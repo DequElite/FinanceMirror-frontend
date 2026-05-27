@@ -3,10 +3,7 @@ import { z } from "zod";
 export const CreateSpendingSchema = z.object({
     date: z.string(),
 
-    price: z.coerce
-        .number()
-        .int("Price must be an integer!")
-        .max(10_000_000, "Price is too large!"),
+    price: z.coerce.number().positive(),
 
     category: z
         .string()
@@ -18,4 +15,4 @@ export const CreateSpendingSchema = z.object({
 
 });
 
-export type CreateSpendingSchemaType = z.infer<typeof CreateSpendingSchema>;
+export type CreateSpendingSchemaType = z.input<typeof CreateSpendingSchema>;
