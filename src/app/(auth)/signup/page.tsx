@@ -12,8 +12,11 @@ import {authService} from "@/api/services/Auth.service";
 import {SignUpResponse} from "@/types/Response.type";
 import {AxiosError} from "axios";
 import {SetAccessToken} from "@/utils/accessToken.util";
+import {useRouter} from "next/navigation";
 
 export default function SignUp() {
+    const router = useRouter();
+
     const {register, handleSubmit, formState: {errors}} = useForm<SignUpSchemaType>({
         mode: 'onChange',
         resolver: zodResolver(SignUpSchema)
@@ -25,6 +28,8 @@ export default function SignUp() {
             console.debug(data);
 
             SetAccessToken(data.accessToken);
+
+            router.push("/dashboard");
         },
         onError: (err: AxiosError) => {
             console.error("Sign up error: ", err);

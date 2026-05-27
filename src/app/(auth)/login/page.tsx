@@ -13,8 +13,11 @@ import {authService} from "@/api/services/Auth.service";
 import {LogInResponse} from "@/types/Response.type";
 import {AxiosError} from "axios";
 import {SetAccessToken} from "@/utils/accessToken.util";
+import {useRouter} from "next/navigation";
 
 export default function LogIn() {
+    const router = useRouter();
+
     const {register, handleSubmit, formState: {errors}} = useForm<LogInSchemaType>({
         mode: 'onChange',
         resolver: zodResolver(LogInSchema)
@@ -26,6 +29,8 @@ export default function LogIn() {
             console.debug(data);
 
             SetAccessToken(data.accessToken);
+
+            router.push("/dashboard");
         },
         onError: (err: AxiosError) => {
             console.error("Log in error: ", err);

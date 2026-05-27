@@ -10,10 +10,11 @@ import {zodResolver} from "@hookform/resolvers/zod";
 import {CATEGORY_OPTIONS} from "@/types/category.enum";
 import {useMutation, useQuery} from "@tanstack/react-query";
 import {spendingService} from "@/api/services/spending.service";
-import {CreateSpendingResponse, LogInResponse, ProfileResponse} from "@/types/Response.type";
+import {CreateSpendingResponse} from "@/types/Response.type";
 import {AxiosError} from "axios";
 import {profileService} from "@/api/services/profile.service";
 import Profile from "@/types/profile.type";
+import {queryClient} from "@/app/providers";
 
 export default function MoneySpendingPage() {
     const [open, setOpen] = useState(false);
@@ -43,6 +44,9 @@ export default function MoneySpendingPage() {
         onSuccess: (data: CreateSpendingResponse) => {
             console.debug(data);
 
+            queryClient.invalidateQueries({
+                queryKey: ["spendings"],
+            })
         },
         onError: (err: AxiosError) => {
             console.error("MoneySpendingPage error: ", err);
@@ -51,6 +55,7 @@ export default function MoneySpendingPage() {
 
     const onSubmit: SubmitHandler<CreateSpendingSchemaType> = (values: CreateSpendingSchemaType) => {
         mutate(values);
+        setOpen(false);
     }
 
     return (
