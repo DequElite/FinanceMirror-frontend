@@ -11,7 +11,8 @@ const passwordField = z
 export const SignUpSchema = z.object({
     email: z.string().email("Incorrect mail format!"),
     password: passwordField,
-    salary: z.number().int().min(0)
+    salary: z.number().int().min(0),
+    currency: z.string().min(3).max(3)
 });
 export type SignUpSchemaType = z.infer<typeof SignUpSchema>;
 

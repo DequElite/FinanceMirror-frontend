@@ -23,6 +23,7 @@ export default function MoneySpendingPage() {
         queryKey: ["spendings"],
         queryFn: () => profileService.getProfile(
             {
+                currency: true,
                 spendings: {
                     id: true,
                     date: true,
@@ -57,6 +58,8 @@ export default function MoneySpendingPage() {
         mutate(values);
         setOpen(false);
     }
+
+    const currency = profile?.currency ?? "";
 
     return (
         <>
@@ -98,7 +101,7 @@ export default function MoneySpendingPage() {
                                         </div>
                                         <p className="text-[1.4rem] font-medium text-[
 #65758B]">
-                                            -{spending.price}
+                                            -{spending.price} ({currency})
                                         </p>
                                     </li>
                                 ))}

@@ -5,6 +5,7 @@ export default interface Profile {
     id: string;
 
     monthSalary: number;
+    currency: string;
 
     spendings?: Spending[];
 

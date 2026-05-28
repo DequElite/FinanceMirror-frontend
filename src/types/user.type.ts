@@ -5,5 +5,6 @@ export default interface User {
     profile: {
         id: string;
         monthSalary: number;
+        currency: string;
     }
 }

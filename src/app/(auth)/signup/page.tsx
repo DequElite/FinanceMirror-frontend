@@ -1,7 +1,7 @@
 'use client'
 
 import styles from "@/app/(auth)/styles.module.scss";
-import Input from "@/components/ui/Input";
+import Input, {SelectInput} from "@/components/ui/Input";
 import Button from "@/components/ui/Button";
 import Link from "next/link";
 import {SubmitHandler, useForm} from "react-hook-form";
@@ -13,6 +13,8 @@ import {SignUpResponse} from "@/types/Response.type";
 import {AxiosError} from "axios";
 import {SetAccessToken} from "@/utils/accessToken.util";
 import {useRouter} from "next/navigation";
+import {CATEGORY_OPTIONS} from "@/types/category.enum";
+import {CURRENCY_OPTIONS} from "@/types/currency.enum";
 
 export default function SignUp() {
     const router = useRouter();
@@ -72,6 +74,14 @@ export default function SignUp() {
                         isError={!!errors.salary}
                         errorText={typeof errors.salary?.message === 'string' ? errors.salary.message : ''}
                         {...register("salary", { valueAsNumber: true })}
+                    />
+                    <SelectInput
+                        options={CURRENCY_OPTIONS}
+                        label="Currency"
+                        placeholder="Enter your salary currency"
+                        isError={!!errors.currency}
+                        errorText={typeof errors.currency?.message === 'string' ? errors.currency.message : ''}
+                        {...register('currency')}
                     />
                 </section>
                 <section className={styles.buttons}>

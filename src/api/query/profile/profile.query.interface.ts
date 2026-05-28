@@ -5,6 +5,7 @@ export interface ProfileQueryInterface {
     email?: boolean;
 
     month_salary?: boolean;
+    currency?: boolean;
 
     spendings?: {
 

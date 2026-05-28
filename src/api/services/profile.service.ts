@@ -15,6 +15,7 @@ export default class ProfileService {
                     ${includes.id ? "id" : ""}
                     ${includes.email ? "email" : ""}
                     ${includes.month_salary ? "monthSalary" : ""}
+                    ${includes.currency ? "currency" : ""}
 
                     ${
             includes.spendings

@@ -15,6 +15,7 @@ export default function DashboardPage() {
         queryKey: ["spendings"],
         queryFn: () => profileService.getProfile({
             month_salary: true,
+            currency: true,
             spendings: {
                 id: true,
                 date: true,
@@ -54,6 +55,7 @@ export default function DashboardPage() {
     const report           = dashboard?.latest_report
     const spendings        = profile?.spendings ?? []
     const salary           = profile?.monthSalary ?? 0
+    const currency = profile?.currency ?? "";
 
     const remains          = report?.remains ?? 0
     const spent            = salary - remains
@@ -82,15 +84,15 @@ export default function DashboardPage() {
                     <li className={`${styles.card} ${styles.dark}`}>
                         <p>Remains</p>
                         <div>
-                            <strong>{fmt(remains)}</strong>
-                            <p>From {fmt(salary)}</p>
+                            <strong>{fmt(remains)} ({currency})</strong>
+                            <p>From {fmt(salary)} ({currency})</p>
                         </div>
                     </li>
                     <li className={`${styles.card} ${styles.light}`}>
                         <p>Spent</p>
                         <div>
-                            <strong>{fmt(spent)}</strong>
-                            <p>From {fmt(salary)}</p>
+                            <strong>{fmt(spent)} ({currency})</strong>
+                            <p>From {fmt(salary)} ({currency})</p>
                         </div>
                     </li>
                     <li className={`${styles.card} ${styles.light}`}>
@@ -110,7 +112,7 @@ export default function DashboardPage() {
                                     : "—"
                                 }
                             </strong>
-                            <p>Paid {fmt(expensiveCategorySum)} from {fmt(spent)}</p>
+                            <p>Paid {fmt(expensiveCategorySum)} ({currency}) from {fmt(spent)} ({currency})</p>
                         </div>
                     </li>
                 </ul>
