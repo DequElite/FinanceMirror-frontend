@@ -4,16 +4,19 @@ import Image from "next/image"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useState } from "react"
-
-const navItems = [
-    { label: "Dashboard",       href: "/dashboard"       },
-    { label: "Weekly report",   href: "/dashboard/weekly-report"   },
-    { label: "Money spending",  href: "/dashboard/money-spending"  },
-]
+import { useTranslations } from "next-intl"
+import LocaleSwitcher from "@/components/layout/LocaleSwitcher";
 
 export default function Sidebar() {
-    const pathname  = usePathname()
+    const pathname = usePathname()
     const [open, setOpen] = useState(false)
+    const t = useTranslations('Sidebar')
+
+    const navItems = [
+        { label: t('dashboard'),     href: "/dashboard" },
+        { label: t('weeklyReport'),  href: "/dashboard/weekly-report" },
+        { label: t('moneySpending'), href: "/dashboard/money-spending" },
+    ]
 
     return (
         <>
@@ -24,7 +27,7 @@ export default function Sidebar() {
                 flex-col items-start justify-start
                 border-r border-[#E2E4E9]
             ">
-                <SidebarContent pathname={pathname} />
+                <SidebarContent pathname={pathname} navItems={navItems} />
             </aside>
 
             <header className="
@@ -72,19 +75,17 @@ export default function Sidebar() {
                 md:hidden
                 ${open ? "translate-x-0" : "-translate-x-full"}
             `}>
-                <SidebarContent pathname={pathname} onNavigate={() => setOpen(false)} />
+                <SidebarContent pathname={pathname} navItems={navItems} onNavigate={() => setOpen(false)} />
             </div>
         </>
     )
 }
 
-// ── Shared content ────────────────────────────────────────────────────────────
+type NavItem = { label: string; href: string }
 
-function SidebarContent({
-                            pathname,
-                            onNavigate,
-                        }: {
+function SidebarContent({ pathname, navItems, onNavigate }: {
     pathname: string
+    navItems: NavItem[]
     onNavigate?: () => void
 }) {
     return (
@@ -93,6 +94,7 @@ function SidebarContent({
                 <Image src="/fmi.png" alt="fmi" width={50} height={50} />
                 <h1 className="font-semibold text-[1.3rem]">FinanceMirror</h1>
             </header>
+
 
             <ul className="flex flex-col w-full gap-3">
                 {navItems.map((item) => {
@@ -120,6 +122,10 @@ function SidebarContent({
                     )
                 })}
             </ul>
+
+            <div className="mt-auto w-full">
+                <LocaleSwitcher />
+            </div>
         </>
     )
 }

@@ -1,6 +1,6 @@
 'use client'
 
-import styles from "@/app/dashboard/styles.module.scss"
+import styles from "@/app/[locale]/dashboard/styles.module.scss"
 import Button from "@/components/ui/Button"
 import {useMutation, useQuery} from "@tanstack/react-query"
 import Profile from "@/types/profile.type"
@@ -10,9 +10,10 @@ import Dashboard from "@/types/dashboard.type"
 import Spending from "@/types/spending.type"
 import {reportService} from "@/api/services/report.service";
 import {AxiosError} from "axios";
+import {useTranslations} from "next-intl";
 
 export default function WeeklyReportPage() {
-
+    const t = useTranslations('WeeklyReport');
     const { data: profile } = useQuery<Profile | undefined>({
         queryKey: ["spendings"],
         queryFn: () => profileService.getProfile({
@@ -82,12 +83,16 @@ export default function WeeklyReportPage() {
                     style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center", width: "100%" }}
                 >
                     <div>
-                        <h2>Weekly report</h2>
-                        <p>Ai - analyze</p>
+                        <h2>{t('title')}</h2>
+                        <p>{t('subtitle')}</p>
                     </div>
                     <div className="w-[15%] max-[700px]:w-[40%]">
                         <Button
-                            text={isPending ? "Creating..." : "Create report"}
+                            text={
+                                isPending
+                                    ? t('creatingButton')
+                                    : t('createButton')
+                            }
                             onClick={() => createReport()}
                             disabled={isPending}
                         />
@@ -106,41 +111,41 @@ export default function WeeklyReportPage() {
                             {report?.createdAt
                                 ? new Date(report.createdAt).toLocaleDateString("uk-UA")
                                 : "—"
-                            } report
+                            } {t('reportWord')}
                         </p>
                     </div>
 
                     <div className={styles.board}>
                         <ul className={styles.cards}>
                             <li className={`${styles.card} ${styles.dark}`}>
-                                <p>Spent per week</p>
+                                <p>{t('spentPerWeek')}</p>
                                 <div>
                                     <strong>{fmt(weeklySpending)}</strong>
-                                    <p>From {fmt(salary)}</p>
+                                    <p>{t('from')} {fmt(salary)}</p>
                                 </div>
                             </li>
 
                             <li className={`${styles.card} ${styles.dark}`}>
-                                <p>The most expensive category</p>
+                                <p>{t('mostExpensiveCategory')}</p>
                                 <div>
                                     <strong>
                                         {expensiveCategory
                                             ? expensiveCategory.charAt(0).toUpperCase() +
                                             expensiveCategory.slice(1).toLowerCase()
-                                            : "—"
+                                            : t('empty')
                                         }
                                     </strong>
                                     <p>
-                                        Paid {fmt(expensiveCategorySum)} from {fmt(weeklySpending)}
+                                        {t('paid')} {fmt(expensiveCategorySum)} {t('from')} {fmt(weeklySpending)}
                                     </p>
                                 </div>
                             </li>
 
                             <li className={`${styles.card} ${styles.dark}`}>
-                                <p>Remains</p>
+                                <p>{t('remains')}</p>
                                 <div>
                                     <strong>{fmt(remains)}</strong>
-                                    <p>From {fmt(salary)}</p>
+                                    <p>{t('from')} {fmt(salary)}</p>
                                 </div>
                             </li>
                         </ul>
@@ -149,21 +154,21 @@ export default function WeeklyReportPage() {
                     <div className={styles.analyzed}>
                         {report?.expenditureRate && (
                             <p>
-                                <strong>Expenditure rate:</strong>
+                                <strong>{t('expenditureRate')}:</strong>
                                 {"  "}
                                 {report.expenditureRate}
                             </p>
                         )}
                         {report?.leakProblem && (
                             <p>
-                                <strong>Leak problem:</strong>
+                                <strong>{t('leakProblem')}:</strong>
                                 {"  "}
                                 {report.leakProblem}
                             </p>
                         )}
                         {report?.advice && (
                             <p>
-                                <strong>Advice:</strong>
+                                <strong>{t('advice')}:</strong>
                                 {"  "}
                                 {report.advice}
                             </p>

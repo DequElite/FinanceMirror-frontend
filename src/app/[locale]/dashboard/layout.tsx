@@ -11,8 +11,6 @@ export default function DashboardLayout({
     children: React.ReactNode
 }>) {
     return (
-        <html lang="en">
-        <body>
         <div className="w-full min-h-screen flex flex-col md:flex-row">
             <Sidebar />
             <main className="
@@ -24,7 +22,5 @@ export default function DashboardLayout({
                 {children}
             </main>
         </div>
-        </body>
-        </html>
     )
 }

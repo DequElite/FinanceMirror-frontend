@@ -1,0 +1,68 @@
+{
+  "LogIn": {
+    "title": "Ласкаво просимо до FinanceMirror!",
+    "subtitle": "Увійдіть, щоб продовжити",
+    "emailLabel": "Електронна пошта",
+    "emailPlaceholder": "приклад@приклад.com",
+    "passwordLabel": "Пароль",
+    "passwordPlaceholder": "Введіть ваш пароль",
+    "submitButton": "Увійти",
+    "noAccount": "Немає акаунту?",
+    "signUp": "Зареєструватись"
+  },
+  "SignUp": {
+    "title": "Створіть акаунт",
+    "emailLabel": "Електронна пошта",
+    "emailPlaceholder": "приклад@приклад.com",
+    "passwordLabel": "Пароль",
+    "passwordPlaceholder": "Введіть ваш пароль",
+    "salaryLabel": "Зарплата",
+    "salaryPlaceholder": "Введіть вашу місячну зарплату",
+    "currencyLabel": "Валюта",
+    "currencyPlaceholder": "Оберіть валюту",
+    "submitButton": "Створити акаунт",
+    "backTo": "Назад до",
+    "signIn": "Входу"
+  },
+  "Sidebar": {
+    "dashboard": "Головна",
+    "weeklyReport": "Тижневий звіт",
+    "moneySpending": "Витрати"
+  },
+  "MoneySpending": {
+    "title": "Витрати",
+    "addButton": "Додати витрату",
+    "modalTitle": "Нова витрата",
+    "dateLabel": "Дата",
+    "datePlaceholder": "Дата",
+    "priceLabel": "Сума",
+    "pricePlaceholder": "Сума",
+    "categoryLabel": "Категорія",
+    "categoryPlaceholder": "Категорія",
+    "descriptionLabel": "Опис",
+    "descriptionPlaceholder": "Опис",
+    "createButton": "Створити витрату",
+    "backButton": "Назад"
+  },
+  "WeeklyReport": {
+    "title": "Тижневий звіт",
+    "subtitle": "AI аналіз",
+    "createButton": "Створити звіт",
+    "creatingButton": "Створення...",
+    "reportWord": "звіт",
+
+    "spentPerWeek": "Витрачено за тиждень",
+    "from": "Від",
+
+    "mostExpensiveCategory": "Найдорожча категорія",
+    "paid": "Витрачено",
+
+    "remains": "Залишок",
+
+    "expenditureRate": "Рівень витрат",
+    "leakProblem": "Проблема витоку",
+    "advice": "Порада",
+
+    "empty": "—"
+  }
+}

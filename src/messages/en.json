@@ -1,0 +1,68 @@
+{
+  "LogIn": {
+    "title": "Welcome to FinanceMirror!",
+    "subtitle": "Sign in to continue",
+    "emailLabel": "Email",
+    "emailPlaceholder": "example@example.com",
+    "passwordLabel": "Password",
+    "passwordPlaceholder": "Enter your password",
+    "submitButton": "Sign In",
+    "noAccount": "Don't have account?",
+    "signUp": "Sign Up"
+  },
+  "SignUp": {
+    "title": "Create your account",
+    "emailLabel": "Email",
+    "emailPlaceholder": "example@example.com",
+    "passwordLabel": "Password",
+    "passwordPlaceholder": "Enter your password",
+    "salaryLabel": "Salary",
+    "salaryPlaceholder": "Enter your month salary",
+    "currencyLabel": "Currency",
+    "currencyPlaceholder": "Enter your salary currency",
+    "submitButton": "Create account",
+    "backTo": "Back to",
+    "signIn": "Sign In"
+  },
+  "Sidebar": {
+    "dashboard": "Dashboard",
+    "weeklyReport": "Weekly report",
+    "moneySpending": "Money spending"
+  },
+  "MoneySpending": {
+    "title": "Money spending",
+    "addButton": "Add spending",
+    "modalTitle": "Add new spending",
+    "dateLabel": "Date",
+    "datePlaceholder": "Date",
+    "priceLabel": "Price",
+    "pricePlaceholder": "Price",
+    "categoryLabel": "Category",
+    "categoryPlaceholder": "Category",
+    "descriptionLabel": "Description",
+    "descriptionPlaceholder": "Description",
+    "createButton": "Create spending",
+    "backButton": "Back"
+  },
+  "WeeklyReport": {
+    "title": "Weekly report",
+    "subtitle": "AI analyze",
+    "createButton": "Create report",
+    "creatingButton": "Creating...",
+    "reportWord": "report",
+
+    "spentPerWeek": "Spent per week",
+    "from": "From",
+
+    "mostExpensiveCategory": "The most expensive category",
+    "paid": "Paid",
+
+    "remains": "Remains",
+
+    "expenditureRate": "Expenditure rate",
+    "leakProblem": "Leak problem",
+    "advice": "Advice",
+
+    "empty": "—"
+  }
+}
