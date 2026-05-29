@@ -4,7 +4,7 @@ import { useState } from "react"
 import styles from "@/app/dashboard/styles.module.scss"
 import Button from "@/components/ui/Button"
 import Input, {SelectInput} from "@/components/ui/Input"
-import {CreateSpendingSchema, CreateSpendingSchemaType} from "@/api/schemas/spending.schema";
+import {CreateSpendingSchema, CreateSpendingSchemaType, DeleteSpendingSchemaType} from "@/api/schemas/spending.schema";
 import {SubmitHandler, useForm} from "react-hook-form";
 import {zodResolver} from "@hookform/resolvers/zod";
 import {CATEGORY_OPTIONS} from "@/types/category.enum";
@@ -54,6 +54,20 @@ export default function MoneySpendingPage() {
         }
     })
 
+    const { mutate: deleteMutation } = useMutation({
+        mutationFn: (data: DeleteSpendingSchemaType) => spendingService.delete(data),
+        onSuccess: (data) => {
+            console.debug(data);
+
+            queryClient.invalidateQueries({
+                queryKey: ["spendings"],
+            })
+        },
+        onError: (err: AxiosError) => {
+            console.error("MoneySpendingPage (delete) error: ", err);
+        }
+    })
+
     const onSubmit: SubmitHandler<CreateSpendingSchemaType> = (values: CreateSpendingSchemaType) => {
         mutate(values);
         setOpen(false);
@@ -94,15 +108,40 @@ export default function MoneySpendingPage() {
                                                 {spending.date}
                                             </p>
                                             <h3 className="text-[1.1rem] font-semibold">{spending.description}</h3>
-                                            <p className="text-[0.8rem] font-medium text-[
-#65758B]">
+                                            <p className="text-[0.8rem] font-medium text-[#65758B]">
                                                 {spending.category}
                                             </p>
                                         </div>
-                                        <p className="text-[1.4rem] font-medium text-[
-#65758B]">
-                                            -{spending.price} ({currency})
-                                        </p>
+
+                                        <div className="flex items-center gap-3">
+                                            <p className="text-[1.4rem] font-medium text-[#65758B]">
+                                                -{spending.price} ({currency})
+                                            </p>
+                                            <button
+                                                onClick={() => deleteMutation({ id: spending.id })}
+                                                className="p-2 rounded-xl text-[#65758B] hover:text-red-500 hover:bg-red-50 transition-colors duration-200 cursor-pointer"
+                                                type="button"
+                                                aria-label="Delete spending"
+                                            >
+                                                <svg
+                                                    xmlns="http://www.w3.org/2000/svg"
+                                                    width="18"
+                                                    height="18"
+                                                    viewBox="0 0 24 24"
+                                                    fill="none"
+                                                    stroke="currentColor"
+                                                    strokeWidth="2"
+                                                    strokeLinecap="round"
+                                                    strokeLinejoin="round"
+                                                >
+                                                    <polyline points="3 6 5 6 21 6" />
+                                                    <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+                                                    <path d="M10 11v6" />
+                                                    <path d="M14 11v6" />
+                                                    <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" />
+                                                </svg>
+                                            </button>
+                                        </div>
                                     </li>
                                 ))}
                             </ul>

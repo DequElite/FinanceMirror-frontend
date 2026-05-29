@@ -14,5 +14,9 @@ export const CreateSpendingSchema = z.object({
         .string()
 
 });
-
 export type CreateSpendingSchemaType = z.input<typeof CreateSpendingSchema>;
+
+export const DeleteSpendingSchema = z.object({
+    id: z.string(),
+});
+export type DeleteSpendingSchemaType = z.input<typeof DeleteSpendingSchema>;
