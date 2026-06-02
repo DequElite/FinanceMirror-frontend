@@ -12,12 +12,15 @@ import {reportService} from "@/api/services/report.service";
 import {AxiosError} from "axios";
 import {useTranslations} from "next-intl";
 
+//todO: доделать
+
 export default function WeeklyReportPage() {
     const t = useTranslations('WeeklyReport');
     const { data: profile } = useQuery<Profile | undefined>({
         queryKey: ["spendings"],
         queryFn: () => profileService.getProfile({
             month_salary: true,
+            currency: true,
             spendings: {
                 id: true,
                 date: true,
@@ -66,6 +69,7 @@ export default function WeeklyReportPage() {
     const report         = dashboard?.latest_report
     const spendings      = profile?.spendings ?? []
     const salary         = profile?.monthSalary ?? 0
+    const currency         = profile?.currency ?? 0
 
     const expensiveCategory     = report?.expensiveCategory ?? ""
     const expensiveCategorySum  = expensiveCategory
@@ -142,10 +146,39 @@ export default function WeeklyReportPage() {
                             </li>
 
                             <li className={`${styles.card} ${styles.dark}`}>
-                                <p>{t('remains')}</p>
+                                <p>Spent percent</p>
                                 <div>
-                                    <strong>{fmt(remains)}</strong>
-                                    <p>{t('from')} {fmt(salary)}</p>
+                                    <strong>50%</strong>
+                                    <p>Of your salary</p>
+                                </div>
+                            </li>
+                        </ul>
+                        <ul className={styles.cards}>
+                            <li className={`${styles.card} ${styles.light}`}>
+                                <p>Average spending</p>
+                                <div>
+                                    <strong>500 ({currency})</strong>
+                                    <p>Average daily spending</p>
+                                </div>
+                            </li>
+
+                            <li className={`${styles.card} ${styles.light}`}>
+                                <p>Daily limit</p>
+                                <div>
+                                    <strong>
+                                        500 ({currency})
+                                    </strong>
+                                    <p>
+                                        Recommended until next month
+                                    </p>
+                                </div>
+                            </li>
+
+                            <li className={`${styles.card} ${styles.light}`}>
+                                <p>Balance</p>
+                                <div>
+                                    <strong>5000 ({currency})</strong>
+                                    <p>For 31.05.2026 report</p>
                                 </div>
                             </li>
                         </ul>

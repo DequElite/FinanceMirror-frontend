@@ -5,7 +5,11 @@ export default interface Report {
 
     expensiveCategory: string;
 
-    remains: number;
+    spent_percent_of_salary: number;
+    average_daily_spending: number;
+    daily_limit: number;
+
+    report_balance: number;
 
     expenditureRate: string;
 

@@ -10,7 +10,11 @@ export interface DashboardQueryInterface {
 
         expensive_category?: boolean;
 
-        remains?: boolean;
+        spent_percent_of_salary?: boolean;
+        average_daily_spending?: boolean;
+        daily_limit?: boolean;
+
+        report_balance?: boolean;
 
         expenditure_rate?: boolean;
 

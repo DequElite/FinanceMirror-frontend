@@ -14,6 +14,7 @@ export default function DashboardPage() {
     const { data: profile } = useQuery<Profile | undefined>({
         queryKey: ["spendings"],
         queryFn: () => profileService.getProfile({
+            balance: true,
             month_salary: true,
             currency: true,
             spendings: {
@@ -31,7 +32,8 @@ export default function DashboardPage() {
         queryFn: () => dashboardService.getDashboard({
             left_until_payday: true,
             latest_report: {
-                remains: true,
+                daily_limit: true,
+                expenditure_rate: true,
                 weekly_spending: true,
                 expensive_category: true,
             }
@@ -57,10 +59,12 @@ export default function DashboardPage() {
     const salary           = profile?.monthSalary ?? 0
     const currency = profile?.currency ?? "";
 
-    const remains          = report?.remains ?? 0
-    const spent            = salary - remains
+    const balance          = profile?.balance ?? 0
     const leftUntilPayday  = dashboard?.left_until_payday ?? 0
 
+    const spent = report?.weeklySpending ?? 0;
+    const dailylimit = report?.daily_limit ?? 0;
+    const expenditureRate = report?.expenditureRate ?? "—";
     const expensiveCategory    = report?.expensiveCategory ?? ""
     const expensiveCategorySum = expensiveCategory
         ? sumByCategory(spendings, expensiveCategory)
@@ -82,17 +86,17 @@ export default function DashboardPage() {
             <section className={styles.board}>
                 <ul className={styles.cards}>
                     <li className={`${styles.card} ${styles.dark}`}>
-                        <p>Remains</p>
+                        <p>Current balance</p>
                         <div>
-                            <strong>{fmt(remains)} ({currency})</strong>
-                            <p>From {fmt(salary)} ({currency})</p>
+                            <strong>{balance} ({currency})</strong>
+                            <p>For {new Date().toLocaleDateString("en-GB")}</p>
                         </div>
                     </li>
                     <li className={`${styles.card} ${styles.light}`}>
-                        <p>Spent</p>
+                        <p>Daily limit</p>
                         <div>
-                            <strong>{fmt(spent)} ({currency})</strong>
-                            <p>From {fmt(salary)} ({currency})</p>
+                            <strong>{dailylimit} ({currency})</strong>
+                            <p>Recommended until next month</p>
                         </div>
                     </li>
                     <li className={`${styles.card} ${styles.light}`}>
@@ -100,6 +104,15 @@ export default function DashboardPage() {
                         <div>
                             <strong>{leftUntilPayday} days</strong>
                             <p>To next payday</p>
+                        </div>
+                    </li>
+                </ul>
+                <ul className={styles.cards}>
+                    <li className={`${styles.card} ${styles.dark}`}>
+                        <p>Expenditure rate</p>
+                        <div>
+                            <strong>{expenditureRate}</strong>
+                            <p>From your spendings</p>
                         </div>
                     </li>
                     <li className={`${styles.card} ${styles.dark}`}>
@@ -112,7 +125,14 @@ export default function DashboardPage() {
                                     : "—"
                                 }
                             </strong>
-                            <p>Paid {fmt(expensiveCategorySum)} ({currency}) from {fmt(spent)} ({currency})</p>
+                            <p>Paid {fmt(expensiveCategorySum)} ({currency}) from {fmt(1)} ({currency})</p>
+                        </div>
+                    </li>
+                    <li className={`${styles.card} ${styles.light}`}>
+                        <p>Spent</p>
+                        <div>
+                            <strong>{fmt(spent)} ({currency})</strong>
+                            <p>From {fmt(salary)} ({currency})</p>
                         </div>
                     </li>
                 </ul>
