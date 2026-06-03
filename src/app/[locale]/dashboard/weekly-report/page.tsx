@@ -21,6 +21,7 @@ export default function WeeklyReportPage() {
         queryFn: () => profileService.getProfile({
             month_salary: true,
             currency: true,
+            balance: true,
             spendings: {
                 id: true,
                 date: true,
@@ -36,8 +37,10 @@ export default function WeeklyReportPage() {
         queryFn: () => dashboardService.getDashboard({
             latest_report: {
                 weekly_spending: true,
+                spent_percent_of_salary: true,
+                daily_limit: true,
+                average_daily_spending: true,
                 expensive_category: true,
-                remains: true,
                 expenditure_rate: true,
                 leak_problem: true,
                 advice: true,
@@ -66,18 +69,23 @@ export default function WeeklyReportPage() {
         return n.toLocaleString("uk-UA");
     }
 
+
     const report         = dashboard?.latest_report
     const spendings      = profile?.spendings ?? []
     const salary         = profile?.monthSalary ?? 0
     const currency         = profile?.currency ?? 0
+
+    const spentPercentOfSalary = report?.spent_percent_of_salary ?? 0;
+    const averageDailySpending = report?.average_daily_spending ?? 0;
+    const dailyLimit = report?.daily_limit ?? 0;
+    const balance = report?.balance ?? 0;
 
     const expensiveCategory     = report?.expensiveCategory ?? ""
     const expensiveCategorySum  = expensiveCategory
         ? sumByCategory(spendings, expensiveCategory)
         : 0
 
-    const weeklySpending = report?.weeklySpending ?? 0
-    const remains        = report?.remains ?? 0
+    const spent = report?.weeklySpending ?? 0
 
     return (
         <>
@@ -124,8 +132,8 @@ export default function WeeklyReportPage() {
                             <li className={`${styles.card} ${styles.dark}`}>
                                 <p>{t('spentPerWeek')}</p>
                                 <div>
-                                    <strong>{fmt(weeklySpending)}</strong>
-                                    <p>{t('from')} {fmt(salary)}</p>
+                                    <strong>{fmt(spent)} ({currency})</strong>
+                                    <p>From {fmt(salary)} ({currency})</p>
                                 </div>
                             </li>
 
@@ -140,7 +148,7 @@ export default function WeeklyReportPage() {
                                         }
                                     </strong>
                                     <p>
-                                        {t('paid')} {fmt(expensiveCategorySum)} {t('from')} {fmt(weeklySpending)}
+                                        {t('paid')} {fmt(expensiveCategorySum)} {t('from')} {spent}
                                     </p>
                                 </div>
                             </li>
@@ -148,7 +156,7 @@ export default function WeeklyReportPage() {
                             <li className={`${styles.card} ${styles.dark}`}>
                                 <p>Spent percent</p>
                                 <div>
-                                    <strong>50%</strong>
+                                    <strong>{spentPercentOfSalary}%</strong>
                                     <p>Of your salary</p>
                                 </div>
                             </li>
@@ -157,7 +165,7 @@ export default function WeeklyReportPage() {
                             <li className={`${styles.card} ${styles.light}`}>
                                 <p>Average spending</p>
                                 <div>
-                                    <strong>500 ({currency})</strong>
+                                    <strong>{averageDailySpending} ({currency})</strong>
                                     <p>Average daily spending</p>
                                 </div>
                             </li>
@@ -166,7 +174,7 @@ export default function WeeklyReportPage() {
                                 <p>Daily limit</p>
                                 <div>
                                     <strong>
-                                        500 ({currency})
+                                        {dailyLimit} ({currency})
                                     </strong>
                                     <p>
                                         Recommended until next month
@@ -177,8 +185,8 @@ export default function WeeklyReportPage() {
                             <li className={`${styles.card} ${styles.light}`}>
                                 <p>Balance</p>
                                 <div>
-                                    <strong>5000 ({currency})</strong>
-                                    <p>For 31.05.2026 report</p>
+                                    <strong>{balance} ({currency})</strong>
+                                    <p>For {new Date().toLocaleDateString("en-GB")} report</p>
                                 </div>
                             </li>
                         </ul>
