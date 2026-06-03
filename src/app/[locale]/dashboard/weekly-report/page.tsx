@@ -39,6 +39,7 @@ export default function WeeklyReportPage() {
                 weekly_spending: true,
                 spent_percent_of_salary: true,
                 daily_limit: true,
+                report_balance: true,
                 average_daily_spending: true,
                 expensive_category: true,
                 expenditure_rate: true,
@@ -78,7 +79,7 @@ export default function WeeklyReportPage() {
     const spentPercentOfSalary = report?.spent_percent_of_salary ?? 0;
     const averageDailySpending = report?.average_daily_spending ?? 0;
     const dailyLimit = report?.daily_limit ?? 0;
-    const balance = report?.balance ?? 0;
+    const balance = report?.report_balance ?? 0;
 
     const expensiveCategory     = report?.expensiveCategory ?? ""
     const expensiveCategorySum  = expensiveCategory
