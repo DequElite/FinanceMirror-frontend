@@ -12,8 +12,6 @@ import {reportService} from "@/api/services/report.service";
 import {AxiosError} from "axios";
 import {useTranslations} from "next-intl";
 
-//todO: доделать
-
 export default function WeeklyReportPage() {
     const t = useTranslations('WeeklyReport');
     const { data: profile } = useQuery<Profile | undefined>({
