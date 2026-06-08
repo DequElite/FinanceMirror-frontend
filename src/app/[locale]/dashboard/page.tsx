@@ -63,7 +63,7 @@ export default function DashboardPage() {
     const leftUntilPayday  = dashboard?.left_until_payday ?? 0
 
     const spent = report?.weeklySpending ?? 0;
-    const dailylimit = report?.daily_limit ?? 0;
+    const dailylimit = report?.dailyLimit ?? 0;
     const expenditureRate = report?.expenditureRate ?? "—";
     const expensiveCategory    = report?.expensiveCategory ?? ""
     const expensiveCategorySum = expensiveCategory

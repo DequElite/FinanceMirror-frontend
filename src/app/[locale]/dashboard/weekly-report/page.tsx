@@ -74,10 +74,10 @@ export default function WeeklyReportPage() {
     const salary         = profile?.monthSalary ?? 0
     const currency         = profile?.currency ?? 0
 
-    const spentPercentOfSalary = report?.spent_percent_of_salary ?? 0;
-    const averageDailySpending = report?.average_daily_spending ?? 0;
-    const dailyLimit = report?.daily_limit ?? 0;
-    const balance = report?.report_balance ?? 0;
+    const spentPercentOfSalary = report?.spentPercentOfSalary ?? 0;
+    const averageDailySpending = report?.averageDailySpending ?? 0;
+    const dailyLimit = report?.dailyLimit ?? 0;
+    const balance = report?.reportBalance ?? 0;
 
     const expensiveCategory     = report?.expensiveCategory ?? ""
     const expensiveCategorySum  = expensiveCategory

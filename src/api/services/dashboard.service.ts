@@ -22,10 +22,10 @@ export default class DashboardService {
                                     ${includes.latest_report.id ? "id" : ""}
                                     ${includes.latest_report.weekly_spending ? "weeklySpending" : ""}
                                     ${includes.latest_report.expensive_category ? "expensiveCategory" : ""}
-                                    ${includes.latest_report.spent_percent_of_salary ? "spent_percent_of_salary" : ""}
-                                    ${includes.latest_report.average_daily_spending ? "repoaverage_daily_spendingrt_balance" : ""}
-                                    ${includes.latest_report.daily_limit ? "daily_limit" : ""}
-                                    ${includes.latest_report.report_balance ? "report_balance" : ""}
+                                    ${includes.latest_report.spent_percent_of_salary ? "spentPercentOfSalary" : ""}
+                                    ${includes.latest_report.average_daily_spending ? "averageDailySpending" : ""}
+                                    ${includes.latest_report.daily_limit ? "dailyLimit" : ""}
+                                    ${includes.latest_report.report_balance ? "reportBalance" : ""}
                                     ${includes.latest_report.expenditure_rate ? "expenditureRate" : ""}
                                     ${includes.latest_report.leak_problem ? "leakProblem" : ""}
                                     ${includes.latest_report.advice ? "advice" : ""}

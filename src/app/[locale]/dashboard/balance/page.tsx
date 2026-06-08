@@ -25,9 +25,9 @@ export default function BalancePage() {
     const { data: profile } = useQuery<Profile | undefined>({
         queryKey: ["spendings"],
         queryFn: () => profileService.getProfile({
+            balance: true,
             month_salary: true,
             currency: true,
-            balance: true,
             spendings: {
                 id: true,
                 date: true,
@@ -38,28 +38,12 @@ export default function BalancePage() {
         })
     })
 
-    const { data: dashboard } = useQuery<Dashboard | undefined>({
-        queryKey: ["dashboard"],
-        queryFn: () => dashboardService.getDashboard({
-            latest_report: {
-                weekly_spending: true,
-                spent_percent_of_salary: true,
-                daily_limit: true,
-                report_balance: true,
-                average_daily_spending: true,
-                expensive_category: true,
-                expenditure_rate: true,
-                leak_problem: true,
-                advice: true,
-            }
-        })
-    })
-
     const { mutate, isPending } = useMutation({
         mutationFn: (data: UpdateBalanceSchemaType) => profileService.updateBalance(data),
         onSuccess: (data: CreateSpendingResponse) => {
             console.debug(data)
-            queryClient.invalidateQueries({ queryKey: ["spendings", "dashboard"] })
+            queryClient.invalidateQueries({ queryKey: ["spendings"] })
+
         },
         onError: (err: AxiosError) => {
             console.error("MoneySpendingPage error: ", err)
@@ -69,6 +53,11 @@ export default function BalancePage() {
     const onSubmit: SubmitHandler<UpdateBalanceSchemaType> = (values) => {
         mutate(values)
     }
+
+    const salary           = profile?.monthSalary ?? 0
+    const currency = profile?.currency ?? "";
+
+    const balance          = profile?.balance ?? 0
 
     return (
         <>
@@ -82,14 +71,14 @@ export default function BalancePage() {
                         <li className={`${styles.card} ${styles.dark}`}>
                             <p>Current balance</p>
                             <div>
-                                <strong>1000 (UAH)</strong>
+                                <strong>{balance} ({currency})</strong>
                                 <p>Now</p>
                             </div>
                         </li>
                         <li className={`${styles.card} ${styles.light}`}>
                             <p>Your salary</p>
                             <div>
-                                <strong>10000 (UAH)</strong>
+                                <strong>{salary} ({currency})</strong>
                                 <p>Every month (planned)</p>
                             </div>
                         </li>
