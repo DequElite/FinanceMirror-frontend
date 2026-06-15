@@ -46,23 +46,55 @@
   },
   "WeeklyReport": {
     "title": "Тижневий звіт",
-    "subtitle": "AI аналіз",
+    "subtitle": "Ваш тижневий фінансовий підсумок",
     "createButton": "Створити звіт",
     "creatingButton": "Створення...",
     "reportWord": "звіт",
-
     "spentPerWeek": "Витрачено за тиждень",
-    "from": "Від",
-
+    "spentFrom": "З {salary} ({currency})",
     "mostExpensiveCategory": "Найдорожча категорія",
-    "paid": "Витрачено",
-
-    "remains": "Залишок",
-
-    "expenditureRate": "Рівень витрат",
+    "paid": "Сплачено",
+    "from": "з",
+    "empty": "—",
+    "spentPercent": "Відсоток витрат",
+    "spentPercentSub": "Від вашої зарплати",
+    "averageSpending": "Середні витрати",
+    "averageSpendingSub": "Середні щоденні витрати",
+    "dailyLimit": "Денний ліміт",
+    "dailyLimitSub": "Рекомендовано до наступного місяця",
+    "balance": "Баланс",
+    "balanceSub": "На {date} звіт",
+    "expenditureRate": "Темп витрат",
     "leakProblem": "Проблема витоку",
-    "advice": "Порада",
-
-    "empty": "—"
+    "advice": "Порада"
+  },
+  "Dashboard": {
+    "title": "Панель",
+    "balance": "Поточний баланс",
+    "balanceDate": "На {date}",
+    "dailyLimit": "Денний ліміт",
+    "dailyLimitSub": "Рекомендовано до наступного місяця",
+    "leftUntilPayday": "До зарплати",
+    "leftUntilPaydaySub": "До наступної виплати",
+    "leftUntilPaydayValue": "{days} днів",
+    "expenditureRate": "Темп витрат",
+    "expenditureRateSub": "З ваших витрат",
+    "expensiveCategory": "Найдорожча категорія товарів",
+    "expensiveCategorySub": "Витрачено {sum} ({currency}) з {salary} ({currency})",
+    "spent": "Витрачено",
+    "spentSub": "З {salary} ({currency})",
+    "expensesByCategory": "Витрати за категоріями",
+    "noSpendings": "Витрат ще немає"
+  },
+  "Balance": {
+    "title": "Баланс",
+    "currentBalance": "Поточний баланс",
+    "currentBalanceNow": "Зараз",
+    "salary": "Ваша зарплата",
+    "salaryEveryMonth": "Щомісяця (планово)",
+    "formTitle": "Оновити баланс",
+    "amountLabel": "Сума",
+    "amountPlaceholder": "Введіть суму оновлення",
+    "updateButton": "Оновити"
   }
 }

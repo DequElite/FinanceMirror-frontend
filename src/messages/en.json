@@ -45,24 +45,56 @@
     "backButton": "Back"
   },
   "WeeklyReport": {
-    "title": "Weekly report",
-    "subtitle": "AI analyze",
+    "title": "Weekly Report",
+    "subtitle": "Your weekly financial summary",
     "createButton": "Create report",
     "creatingButton": "Creating...",
     "reportWord": "report",
-
     "spentPerWeek": "Spent per week",
-    "from": "From",
-
-    "mostExpensiveCategory": "The most expensive category",
+    "spentFrom": "From {salary} ({currency})",
+    "mostExpensiveCategory": "Most expensive category",
     "paid": "Paid",
-
-    "remains": "Remains",
-
+    "from": "from",
+    "empty": "—",
+    "spentPercent": "Spent percent",
+    "spentPercentSub": "Of your salary",
+    "averageSpending": "Average spending",
+    "averageSpendingSub": "Average daily spending",
+    "dailyLimit": "Daily limit",
+    "dailyLimitSub": "Recommended until next month",
+    "balance": "Balance",
+    "balanceSub": "For {date} report",
     "expenditureRate": "Expenditure rate",
     "leakProblem": "Leak problem",
-    "advice": "Advice",
-
-    "empty": "—"
+    "advice": "Advice"
+  },
+  "Dashboard": {
+    "title": "Dashboard",
+    "balance": "Current balance",
+    "balanceDate": "For {date}",
+    "dailyLimit": "Daily limit",
+    "dailyLimitSub": "Recommended until next month",
+    "leftUntilPayday": "Left until payday",
+    "leftUntilPaydaySub": "To next payday",
+    "leftUntilPaydayValue": "{days} days",
+    "expenditureRate": "Expenditure rate",
+    "expenditureRateSub": "From your spendings",
+    "expensiveCategory": "The most expensive category of goods",
+    "expensiveCategorySub": "Paid {sum} ({currency}) from {salary} ({currency})",
+    "spent": "Spent",
+    "spentSub": "From {salary} ({currency})",
+    "expensesByCategory": "Expenses by category",
+    "noSpendings": "No spendings yet"
+  },
+  "Balance": {
+    "title": "Balance",
+    "currentBalance": "Current balance",
+    "currentBalanceNow": "Now",
+    "salary": "Your salary",
+    "salaryEveryMonth": "Every month (planned)",
+    "formTitle": "Update Balance",
+    "amountLabel": "Amount",
+    "amountPlaceholder": "Enter update amount",
+    "updateButton": "Update"
   }
 }

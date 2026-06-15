@@ -132,7 +132,7 @@ export default function WeeklyReportPage() {
                                 <p>{t('spentPerWeek')}</p>
                                 <div>
                                     <strong>{fmt(spent)} ({currency})</strong>
-                                    <p>From {fmt(salary)} ({currency})</p>
+                                    <p>{t('spentFrom', { salary: fmt(salary), currency })}</p>
                                 </div>
                             </li>
 
@@ -141,51 +141,45 @@ export default function WeeklyReportPage() {
                                 <div>
                                     <strong>
                                         {expensiveCategory
-                                            ? expensiveCategory.charAt(0).toUpperCase() +
-                                            expensiveCategory.slice(1).toLowerCase()
+                                            ? expensiveCategory.charAt(0).toUpperCase() + expensiveCategory.slice(1).toLowerCase()
                                             : t('empty')
                                         }
                                     </strong>
-                                    <p>
-                                        {t('paid')} {fmt(expensiveCategorySum)} {t('from')} {spent}
-                                    </p>
+                                    <p>{t('paid')} {fmt(expensiveCategorySum)} {t('from')} {spent}</p>
                                 </div>
                             </li>
 
                             <li className={`${styles.card} ${styles.dark}`}>
-                                <p>Spent percent</p>
+                                <p>{t('spentPercent')}</p>
                                 <div>
                                     <strong>{spentPercentOfSalary}%</strong>
-                                    <p>Of your salary</p>
+                                    <p>{t('spentPercentSub')}</p>
                                 </div>
                             </li>
                         </ul>
+
                         <ul className={styles.cards}>
                             <li className={`${styles.card} ${styles.light}`}>
-                                <p>Average spending</p>
+                                <p>{t('averageSpending')}</p>
                                 <div>
                                     <strong>{averageDailySpending} ({currency})</strong>
-                                    <p>Average daily spending</p>
+                                    <p>{t('averageSpendingSub')}</p>
                                 </div>
                             </li>
 
                             <li className={`${styles.card} ${styles.light}`}>
-                                <p>Daily limit</p>
+                                <p>{t('dailyLimit')}</p>
                                 <div>
-                                    <strong>
-                                        {dailyLimit} ({currency})
-                                    </strong>
-                                    <p>
-                                        Recommended until next month
-                                    </p>
+                                    <strong>{dailyLimit} ({currency})</strong>
+                                    <p>{t('dailyLimitSub')}</p>
                                 </div>
                             </li>
 
                             <li className={`${styles.card} ${styles.light}`}>
-                                <p>Balance</p>
+                                <p>{t('balance')}</p>
                                 <div>
                                     <strong>{balance} ({currency})</strong>
-                                    <p>For {new Date().toLocaleDateString("en-GB")} report</p>
+                                    <p>{t('balanceSub', { date: new Date().toLocaleDateString("en-GB") })}</p>
                                 </div>
                             </li>
                         </ul>

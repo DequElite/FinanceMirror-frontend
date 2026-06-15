@@ -8,8 +8,10 @@ import { dashboardService } from "@/api/services/dashboard.service"
 import Profile from "@/types/profile.type"
 import Dashboard from "@/types/dashboard.type"
 import Spending from "@/types/spending.type"
+import { useTranslations } from "next-intl"
 
 export default function DashboardPage() {
+    const t = useTranslations('Dashboard')
 
     const { data: profile } = useQuery<Profile | undefined>({
         queryKey: ["spendings"],
@@ -54,85 +56,82 @@ export default function DashboardPage() {
                 .reduce((acc, s) => acc + s.price, 0)
         )
 
-    const report           = dashboard?.latest_report
-    const spendings        = profile?.spendings ?? []
-    const salary           = profile?.monthSalary ?? 0
-    const currency = profile?.currency ?? "";
-
-    const balance          = profile?.balance ?? 0
-    const leftUntilPayday  = dashboard?.left_until_payday ?? 0
-
-    const spent = report?.weeklySpending ?? 0;
-    const dailylimit = report?.dailyLimit ?? 0;
-    const expenditureRate = report?.expenditureRate ?? "—";
-    const expensiveCategory    = report?.expensiveCategory ?? ""
-    const expensiveCategorySum = expensiveCategory
-        ? sumByCategory(spendings, expensiveCategory)
-        : 0
-
-    const chartData = buildChartData(spendings)
+    const report              = dashboard?.latest_report
+    const spendings           = profile?.spendings ?? []
+    const salary              = profile?.monthSalary ?? 0
+    const currency            = profile?.currency ?? ""
+    const balance             = profile?.balance ?? 0
+    const leftUntilPayday     = dashboard?.left_until_payday ?? 0
+    const spent               = report?.weeklySpending ?? 0
+    const dailylimit          = report?.dailyLimit ?? 0
+    const expenditureRate     = report?.expenditureRate ?? "—"
+    const expensiveCategory   = report?.expensiveCategory ?? ""
+    const expensiveCategorySum = expensiveCategory ? sumByCategory(spendings, expensiveCategory) : 0
+    const chartData           = buildChartData(spendings)
 
     const latestSpendings = [...spendings]
         .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
         .slice(0, 5)
 
+    const todayStr = new Date().toLocaleDateString("en-GB")
+
     return (
         <section className={styles.main}>
             <header className={styles.header}>
-                <h2>Dashboard</h2>
+                <h2>{t('title')}</h2>
                 <p>{new Date().toLocaleDateString("en-GB", { month: "long", year: "numeric" })}</p>
             </header>
 
             <section className={styles.board}>
                 <ul className={styles.cards}>
                     <li className={`${styles.card} ${styles.dark}`}>
-                        <p>Current balance</p>
+                        <p>{t('balance')}</p>
                         <div>
                             <strong>{balance} ({currency})</strong>
-                            <p>For {new Date().toLocaleDateString("en-GB")}</p>
+                            <p>{t('balanceDate', { date: todayStr })}</p>
                         </div>
                     </li>
                     <li className={`${styles.card} ${styles.light}`}>
-                        <p>Daily limit</p>
+                        <p>{t('dailyLimit')}</p>
                         <div>
                             <strong>{dailylimit} ({currency})</strong>
-                            <p>Recommended until next month</p>
+                            <p>{t('dailyLimitSub')}</p>
                         </div>
                     </li>
                     <li className={`${styles.card} ${styles.light}`}>
-                        <p>Left until payday</p>
+                        <p>{t('leftUntilPayday')}</p>
                         <div>
-                            <strong>{leftUntilPayday} days</strong>
-                            <p>To next payday</p>
+                            <strong>{t('leftUntilPaydayValue', { days: leftUntilPayday })}</strong>
+                            <p>{t('leftUntilPaydaySub')}</p>
                         </div>
                     </li>
                 </ul>
+
                 <ul className={styles.cards}>
                     <li className={`${styles.card} ${styles.dark}`}>
-                        <p>Expenditure rate</p>
+                        <p>{t('expenditureRate')}</p>
                         <div>
                             <strong>{expenditureRate}</strong>
-                            <p>From your spendings</p>
+                            <p>{t('expenditureRateSub')}</p>
                         </div>
                     </li>
                     <li className={`${styles.card} ${styles.dark}`}>
-                        <p>The most expensive category of goods</p>
+                        <p>{t('expensiveCategory')}</p>
                         <div>
                             <strong>
                                 {expensiveCategory
-                                    ? expensiveCategory.charAt(0).toUpperCase() +
-                                    expensiveCategory.slice(1).toLowerCase()
+                                    ? expensiveCategory.charAt(0).toUpperCase() + expensiveCategory.slice(1).toLowerCase()
                                     : "—"
                                 }
                             </strong>
-                            <p>Paid {fmt(expensiveCategorySum)} ({currency}) from {fmt(1)} ({currency})</p>
+                            <p>{t('expensiveCategorySub', { sum: fmt(expensiveCategorySum), currency, salary: fmt(1) })}</p>
                         </div>
                     </li>
                     <li className={`${styles.card} ${styles.light}`}>
-                        <p>Spent</p>
+                        <p>{t('spent')}</p>
                         <div>
                             <strong>{fmt(spent)} ({currency})</strong>
-                            <p>From {fmt(salary)} ({currency})</p>
+                            <p>{t('spentSub', { salary: fmt(salary), currency })}</p>
                         </div>
                     </li>
                 </ul>
@@ -145,14 +144,14 @@ export default function DashboardPage() {
                         style={{ border: "1px solid #E2E4E9" }}
                     >
                         <h2 className="text-[1.1rem] font-medium">
-                            Expenses by category
+                            {t('expensesByCategory')}
                         </h2>
                         <ul
                             className="w-full flex justify-start items-center flex-col gap-4 flex-1 min-h-0"
                             style={{ overflowY: "auto" }}
                         >
                             {latestSpendings.length === 0 && (
-                                <p className="text-[#65758B] text-sm">No spendings yet</p>
+                                <p className="text-[#65758B] text-sm">{t('noSpendings')}</p>
                             )}
                             {latestSpendings.map((s) => (
                                 <li
@@ -168,12 +167,9 @@ export default function DashboardPage() {
                                                 year: "numeric"
                                             })}
                                         </p>
-                                        <h3 className="text-[1.1rem] font-semibold">
-                                            {s.description}
-                                        </h3>
+                                        <h3 className="text-[1.1rem] font-semibold">{s.description}</h3>
                                         <p className="text-[0.8rem] font-medium text-[#65758B]">
-                                            {s.category.charAt(0).toUpperCase() +
-                                                s.category.slice(1).toLowerCase()}
+                                            {s.category.charAt(0).toUpperCase() + s.category.slice(1).toLowerCase()}
                                         </p>
                                     </div>
                                     <p className="text-[1.4rem] font-medium text-[#65758B]">
