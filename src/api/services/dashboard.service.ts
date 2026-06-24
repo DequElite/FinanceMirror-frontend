@@ -20,12 +20,14 @@ export default class DashboardService {
                                 latest_report {
 
                                     ${includes.latest_report.id ? "id" : ""}
+                                    ${includes.latest_report.type ? "type" : ""}
                                     ${includes.latest_report.weekly_spending ? "weeklySpending" : ""}
                                     ${includes.latest_report.expensive_category ? "expensiveCategory" : ""}
                                     ${includes.latest_report.spent_percent_of_salary ? "spentPercentOfSalary" : ""}
                                     ${includes.latest_report.average_daily_spending ? "averageDailySpending" : ""}
                                     ${includes.latest_report.daily_limit ? "dailyLimit" : ""}
                                     ${includes.latest_report.report_balance ? "reportBalance" : ""}
+                                     ${includes.latest_report.finance_result ? "financeResult" : ""}
                                     ${includes.latest_report.expenditure_rate ? "expenditureRate" : ""}
                                     ${includes.latest_report.leak_problem ? "leakProblem" : ""}
                                     ${includes.latest_report.advice ? "advice" : ""}

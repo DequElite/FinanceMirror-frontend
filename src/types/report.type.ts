@@ -1,6 +1,8 @@
 export default interface Report {
     id: string;
 
+    type: ReportType;
+
     weeklySpending: number;
 
     expensiveCategory: string;
@@ -11,11 +13,17 @@ export default interface Report {
 
     reportBalance: number;
 
-    expenditureRate: string;
+    financeResult: string;
 
-    leakProblem: string;
+    expenditureRate?: string;
 
-    advice: string;
+    leakProblem?: string;
+
+    advice?: string;
 
     createdAt: string;
+}
+
+export enum ReportType {
+    AUTO, AI
 }

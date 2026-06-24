@@ -6,6 +6,8 @@ export interface DashboardQueryInterface {
 
         id?: boolean;
 
+        type?: boolean;
+
         weekly_spending?: boolean;
 
         expensive_category?: boolean;
@@ -15,6 +17,8 @@ export interface DashboardQueryInterface {
         daily_limit?: boolean;
 
         report_balance?: boolean;
+
+        finance_result?: boolean;
 
         expenditure_rate?: boolean;
 

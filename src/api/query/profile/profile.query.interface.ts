@@ -1,3 +1,5 @@
+import {ReplenishmentType} from "@/types/replenishment.type";
+
 export interface ProfileQueryInterface {
 
     id?: boolean;
@@ -7,6 +9,14 @@ export interface ProfileQueryInterface {
     balance?: boolean;
     month_salary?: boolean;
     currency?: boolean;
+
+    replenishments?: {
+        id?: boolean;
+        amount?: boolean;
+        type?: boolean;
+        date?: boolean;
+        description?: boolean;
+    };
 
     spendings?: {
 
@@ -25,11 +35,19 @@ export interface ProfileQueryInterface {
 
         id?: boolean;
 
+        type?: boolean;
+
         weekly_spending?: boolean;
 
         expensive_category?: boolean;
 
-        remains?: boolean;
+        spent_percent_of_salary?: boolean;
+        average_daily_spending?: boolean;
+        daily_limit?: boolean;
+
+        report_balance?: boolean;
+
+        finance_result?: boolean;
 
         expenditure_rate?: boolean;
 
