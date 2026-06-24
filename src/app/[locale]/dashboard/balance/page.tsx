@@ -36,15 +36,15 @@ export default function BalancePage() {
         })
     })
 
-    const { data: spendings } = useQuery<Profile | undefined>({
-        queryKey: ["spendings"],
+    const { data: replenishments } = useQuery<Profile | undefined>({
+        queryKey: ["replenishments"],
         queryFn: () => profileService.getProfile({
-            spendings: {
+            replenishments: {
                 id: true,
-                date: true,
-                price: true,
-                category: true,
+                amount: true,
                 description: true,
+                type: true,
+                date: true
             }
         })
     })
@@ -105,6 +105,30 @@ export default function BalancePage() {
                     </ul>
 
                 </section>
+
+                {replenishments?.replenishments && (
+                    <ul className="w-full flex justify-start items-center flex-col gap-4">
+                        {replenishments.replenishments.map(replenishment => (
+                            <li
+                                key={replenishments.id}
+                                className="w-full shrink-0 rounded-2xl flex justify-between items-center p-4"
+                                style={{ boxShadow: "0 0 50px rgb(0 0 0 / 0.15)" }}
+                            >
+                                <div className="flex justify-between items-start flex-col gap-1">
+                                    <p className="font-medium text-[#65758B] text-sm">{new Date(replenishment.date).toLocaleDateString()}</p>
+                                    <h3 className="text-[1.1rem] font-semibold">{replenishment.description}</h3>
+                                    <p className="text-[0.8rem] font-medium text-[#65758B]">{replenishment.type}</p>
+                                </div>
+
+                                <div className="flex items-center gap-3">
+                                    <p className="text-[1.4rem] font-medium text-[#65758B]">
+                                        +{replenishment.amount} ({currency})
+                                    </p>
+                                </div>
+                            </li>
+                        ))}
+                    </ul>
+                )}
             </section>
 
             {open && (
