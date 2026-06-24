@@ -7,7 +7,7 @@ export default class ReportService {
     public async create() {
 
         const { data } = await handleResponse(
-            serverClient.post("/analytics/report")
+            serverClient.post("/analytics/ai-report")
         );
 
         console.debug(data)

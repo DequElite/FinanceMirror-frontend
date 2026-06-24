@@ -1,7 +1,7 @@
 import serverClient, { serverGraphClient } from "@/api/clients/server.client";
 import { gql } from "@apollo/client";
 import {ProfileQueryInterface} from "@/api/query/profile/profile.query.interface";
-import {ProfileResponse, SignUpResponse} from "@/types/Response.type";
+import {ProfileResponse} from "@/types/Response.type";
 import {UpdateBalanceSchema, UpdateBalanceSchemaType} from "@/api/schemas/profile.schema";
 import {validateSchemas} from "@/utils/validateShemas.util";
 import {handleResponse} from "@/utils/handleResponse.util";
