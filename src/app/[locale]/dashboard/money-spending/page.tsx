@@ -22,9 +22,15 @@ export default function MoneySpendingPage() {
     const [open, setOpen] = useState(false)
 
     const { data: profile } = useQuery<Profile | undefined>({
-        queryKey: ["spendings"],
+        queryKey: ["profile"],
         queryFn: () => profileService.getProfile({
             currency: true,
+        })
+    })
+
+    const { data: spendings } = useQuery<Profile | undefined>({
+        queryKey: ["spendings"],
+        queryFn: () => profileService.getProfile({
             spendings: {
                 id: true,
                 date: true,
@@ -87,9 +93,9 @@ export default function MoneySpendingPage() {
                     </div>
                 </header>
 
-                {profile?.spendings && (
+                {spendings?.spendings && (
                     <ul className="w-full flex justify-start items-center flex-col gap-4">
-                        {profile.spendings.map(spending => (
+                        {spendings.spendings.map(spending => (
                             <li
                                 key={spending.id}
                                 className="w-full shrink-0 rounded-2xl flex justify-between items-center p-4"

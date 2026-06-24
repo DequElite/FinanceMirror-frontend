@@ -15,11 +15,17 @@ import {useTranslations} from "next-intl";
 export default function WeeklyReportPage() {
     const t = useTranslations('WeeklyReport');
     const { data: profile } = useQuery<Profile | undefined>({
-        queryKey: ["spendings"],
+        queryKey: ["profile"],
         queryFn: () => profileService.getProfile({
+            balance: true,
             month_salary: true,
             currency: true,
-            balance: true,
+        })
+    })
+
+    const { data: spendings } = useQuery<Profile | undefined>({
+        queryKey: ["spendings"],
+        queryFn: () => profileService.getProfile({
             spendings: {
                 id: true,
                 date: true,
@@ -70,7 +76,7 @@ export default function WeeklyReportPage() {
 
 
     const report         = dashboard?.latest_report
-    const spendings      = profile?.spendings ?? []
+    const spendingsList      = spendings?.spendings ?? []
     const salary         = profile?.monthSalary ?? 0
     const currency         = profile?.currency ?? 0
 
@@ -81,7 +87,7 @@ export default function WeeklyReportPage() {
 
     const expensiveCategory     = report?.expensiveCategory ?? ""
     const expensiveCategorySum  = expensiveCategory
-        ? sumByCategory(spendings, expensiveCategory)
+        ? sumByCategory(spendingsList, expensiveCategory)
         : 0
 
     const spent = report?.weeklySpending ?? 0

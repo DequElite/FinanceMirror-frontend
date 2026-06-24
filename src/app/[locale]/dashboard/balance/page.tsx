@@ -28,11 +28,17 @@ export default function BalancePage() {
     })
 
     const { data: profile } = useQuery<Profile | undefined>({
-        queryKey: ["spendings"],
+        queryKey: ["profile"],
         queryFn: () => profileService.getProfile({
             balance: true,
             month_salary: true,
             currency: true,
+        })
+    })
+
+    const { data: spendings } = useQuery<Profile | undefined>({
+        queryKey: ["spendings"],
+        queryFn: () => profileService.getProfile({
             spendings: {
                 id: true,
                 date: true,
@@ -47,7 +53,7 @@ export default function BalancePage() {
         mutationFn: (data: UpdateBalanceSchemaType) => profileService.updateBalance(data),
         onSuccess: (data: CreateSpendingResponse) => {
             console.debug(data)
-            queryClient.invalidateQueries({ queryKey: ["spendings"] })
+            queryClient.invalidateQueries({ queryKey: ["spendings", "profile"] })
         },
         onError: (err: AxiosError) => {
             console.error("BalancePage error: ", err)

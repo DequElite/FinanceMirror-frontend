@@ -14,11 +14,17 @@ export default function DashboardPage() {
     const t = useTranslations('Dashboard')
 
     const { data: profile } = useQuery<Profile | undefined>({
-        queryKey: ["spendings"],
+        queryKey: ["profile"],
         queryFn: () => profileService.getProfile({
             balance: true,
             month_salary: true,
             currency: true,
+        })
+    })
+
+    const { data: spendings } = useQuery<Profile | undefined>({
+        queryKey: ["spendings"],
+        queryFn: () => profileService.getProfile({
             spendings: {
                 id: true,
                 date: true,
@@ -56,20 +62,24 @@ export default function DashboardPage() {
                 .reduce((acc, s) => acc + s.price, 0)
         )
 
+    const leftUntilPayday     = dashboard?.left_until_payday ?? 0
     const report              = dashboard?.latest_report
-    const spendings           = profile?.spendings ?? []
+
+    const spendingsList           = spendings?.spendings ?? []
+
     const salary              = profile?.monthSalary ?? 0
     const currency            = profile?.currency ?? ""
     const balance             = profile?.balance ?? 0
-    const leftUntilPayday     = dashboard?.left_until_payday ?? 0
+
     const spent               = report?.weeklySpending ?? 0
     const dailylimit          = report?.dailyLimit ?? 0
     const expenditureRate     = report?.expenditureRate ?? "—"
     const expensiveCategory   = report?.expensiveCategory ?? ""
-    const expensiveCategorySum = expensiveCategory ? sumByCategory(spendings, expensiveCategory) : 0
-    const chartData           = buildChartData(spendings)
+    const expensiveCategorySum = expensiveCategory ? sumByCategory(spendingsList, expensiveCategory) : 0
+    
+    const chartData           = buildChartData(spendingsList)
 
-    const latestSpendings = [...spendings]
+    const latestSpendings = [...spendingsList]
         .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
         .slice(0, 5)
 
