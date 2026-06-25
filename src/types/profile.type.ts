@@ -13,5 +13,5 @@ export default interface Profile {
 
     reports?: Report[];
 
-    replenishments?: Replenishment[];
+    replenishment?: Replenishment[];
 }

@@ -106,9 +106,9 @@ export default function BalancePage() {
 
                 </section>
 
-                {replenishments?.replenishments && (
+                {replenishments?.replenishment && (
                     <ul className="w-full flex justify-start items-center flex-col gap-4">
-                        {replenishments.replenishments.map(replenishment => (
+                        {replenishments.replenishment.map(replenishment => (
                             <li
                                 key={replenishments.id}
                                 className="w-full shrink-0 rounded-2xl flex justify-between items-center p-4"

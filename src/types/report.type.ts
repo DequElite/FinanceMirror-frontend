@@ -25,5 +25,6 @@ export default interface Report {
 }
 
 export enum ReportType {
-    AUTO, AI
+    AUTO = "AUTO",
+    AI = "AI"
 }

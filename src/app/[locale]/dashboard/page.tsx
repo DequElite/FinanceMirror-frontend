@@ -210,7 +210,7 @@ export default function DashboardPage() {
                     </div>
                 </div>
                 <div className={styles.analytics}>
-                    <BalanceChart data={chartData} />
+                    <BalanceChart data={buildBalanceChartData(replenishments?.replenishment ?? [])} />
                 </div>
             </section>
         </section>

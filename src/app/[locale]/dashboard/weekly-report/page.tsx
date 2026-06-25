@@ -95,7 +95,7 @@ export default function WeeklyReportPage() {
         return n.toLocaleString("uk-UA");
     }
 
-    const reportsList         = reports?.reports ?? [];
+    const reportsList = (reports?.reports ?? []).slice().reverse();
 
     const salary         = profile?.monthSalary ?? 0
     const currency         = profile?.currency ?? 0
@@ -115,6 +115,8 @@ export default function WeeklyReportPage() {
     const expensiveCategorySum  = expensiveCategory
         ? sumByCategory(spendingsList, expensiveCategory)
         : 0*/
+
+    console.debug(reports)
 
     return (
         <>
@@ -199,6 +201,13 @@ export default function WeeklyReportPage() {
                                             <div>
                                                 <strong>{report.spentPercentOfSalary}%</strong>
                                                 <p>{t('spentPercentSub')}</p>
+                                            </div>
+                                        </li>
+                                        <li className={`${styles.card} ${styles.dark}`}>
+                                            <p>{"Finance Result"}</p>
+                                            <div>
+                                                <strong>{report.financeResult}</strong>
+                                                <p>{"For current report"}</p>
                                             </div>
                                         </li>
                                     </ul>
