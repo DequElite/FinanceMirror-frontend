@@ -9,6 +9,8 @@ import Profile from "@/types/profile.type"
 import Dashboard from "@/types/dashboard.type"
 import Spending from "@/types/spending.type"
 import { useTranslations } from "next-intl"
+import Replenishment from "@/types/replenishment.type";
+import BalanceChart from "@/components/layout/BalanceChart";
 
 export default function DashboardPage() {
     const t = useTranslations('Dashboard')
@@ -19,6 +21,19 @@ export default function DashboardPage() {
             balance: true,
             month_salary: true,
             currency: true,
+        })
+    })
+
+    const { data: replenishments } = useQuery<Profile | undefined>({
+        queryKey: ["replenishments"],
+        queryFn: () => profileService.getProfile({
+            replenishments: {
+                id: true,
+                amount: true,
+                description: true,
+                type: true,
+                date: true
+            }
         })
     })
 
@@ -54,6 +69,13 @@ export default function DashboardPage() {
         spendings
             .filter(s => s.category === category)
             .reduce((acc, s) => acc + s.price, 0)
+
+    const buildBalanceChartData = (replenishments: Replenishment[]): number[] =>
+        Array.from({ length: 31 }, (_, i) => i + 1).map(day =>
+            replenishments
+                .filter(s => new Date(s.date).getDate() === day)
+                .reduce((acc, s) => acc + s.amount, 0)
+        )
 
     const buildChartData = (spendings: Spending[]): number[] =>
         Array.from({ length: 31 }, (_, i) => i + 1).map(day =>
@@ -115,9 +137,6 @@ export default function DashboardPage() {
                             <p>{t('leftUntilPaydaySub')}</p>
                         </div>
                     </li>
-                </ul>
-
-                <ul className={styles.cards}>
                     <li className={`${styles.card} ${styles.dark}`}>
                         <p>{t('expenditureRate')}</p>
                         <div>
@@ -189,6 +208,9 @@ export default function DashboardPage() {
                             ))}
                         </ul>
                     </div>
+                </div>
+                <div className={styles.analytics}>
+                    <BalanceChart data={chartData} />
                 </div>
             </section>
         </section>
