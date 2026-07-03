@@ -1,5 +1,3 @@
-import {ReplenishmentType} from "@/types/replenishment.type";
-
 export interface ProfileQueryInterface {
 
     id?: boolean;

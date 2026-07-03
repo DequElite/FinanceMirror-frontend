@@ -102,20 +102,6 @@ export default function WeeklyReportPage() {
 
     const spendingsList      = spendings?.spendings ?? []
 
-    /*const spendingsList      = spendings?.spendings ?? []
-    const salary         = profile?.monthSalary ?? 0
-    const currency         = profile?.currency ?? 0
-
-    const spentPercentOfSalary = report?.spentPercentOfSalary ?? 0;
-    const averageDailySpending = report?.averageDailySpending ?? 0;
-    const dailyLimit = report?.dailyLimit ?? 0;
-    const balance = report?.reportBalance ?? 0;
-
-    const expensiveCategory     = report?.expensiveCategory ?? ""
-    const expensiveCategorySum  = expensiveCategory
-        ? sumByCategory(spendingsList, expensiveCategory)
-        : 0*/
-
     console.debug(reports)
 
     return (

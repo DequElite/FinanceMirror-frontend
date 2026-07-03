@@ -1,0 +1,83 @@
+@use '@/styles/colors.style.scss' as c;
+
+.box {
+    position: fixed;
+    top: 2.5%;
+    left: 99%;
+    transform: translate(-100%, 0%);
+    z-index: 9999;
+
+    width: 23%;
+    height: 95vh;
+
+    display: flex;
+    justify-content: start;
+    align-items: start;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.msg {
+    width: 100%;
+    height: 10vh;
+    position: relative;
+
+    background-color: c.$light-100;
+    border-radius: 8px;
+
+    display: flex;
+    justify-content: center;
+    align-items: start;
+    flex-direction: column;
+    padding: 15px;
+
+    @each $type, $color in (
+        info: #0075FF,
+        error: #FF0026,
+        warning: #FFB800,
+        success: #34C627
+    ) {
+        &.#{$type} {
+            border-left: 5px solid #{$color};
+
+            .title {
+                font-size: 1.2rem;
+                color: #{$color};
+                font-weight: bolder;
+            }
+        }
+    }
+
+    .desc {
+        color: #666666;
+    }
+
+    .close {
+        position: absolute;
+        top: 10%;
+        left: 90%;
+        background: none;
+        border: none;
+        cursor: pointer;
+
+        .circle {
+            transform: rotate(-90deg);
+        }
+
+        .progress-ring {
+            stroke-dasharray: 69;
+            stroke-dashoffset: 0;
+            transform-origin: center;
+            animation: ring-progress 10s linear forwards;
+        }
+
+        @keyframes ring-progress {
+            from {
+                stroke-dashoffset: 0;
+            }
+            to {
+                stroke-dashoffset: 69;
+            }
+        }
+    }
+}
