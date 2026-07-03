@@ -14,10 +14,13 @@ import { SetAccessToken } from "@/utils/accessToken.util";
 import { useRouter } from "next/navigation";
 import { CURRENCY_OPTIONS } from "@/types/currency.enum";
 import { useTranslations } from "next-intl";
+import {useMessageBox} from "@/context/MessageBox/useMessageBox";
 
 export default function SignUp() {
     const t = useTranslations('SignUp');
     const router = useRouter();
+    const { addMessageBox } = useMessageBox();
+
     const { register, handleSubmit, formState: { errors } } = useForm<SignUpSchemaType>({
         mode: 'onChange',
         resolver: zodResolver(SignUpSchema)
@@ -27,9 +30,31 @@ export default function SignUp() {
         onSuccess: (data: SignUpResponse) => {
             SetAccessToken(data.accessToken);
             router.push("/dashboard");
+
+            addMessageBox({
+                type: "success",
+                desc: "Verification email sent",
+            })
         },
         onError: (err: AxiosError) => {
             console.error("Sign up error: ", err);
+            switch (err.status) {
+                case 400:
+                    addMessageBox({
+                        type: "error",
+                        desc: "Email already taken",
+                    })
+                case 500:
+                    addMessageBox({
+                        type: "error",
+                        desc: "Something went wrong. Try again",
+                    })
+                default:
+                    addMessageBox({
+                        type: "error",
+                        desc: "Something went wrong. Try again",
+                    })
+            }
         }
     });
     const onSubmit: SubmitHandler<SignUpSchemaType> = (values) => {

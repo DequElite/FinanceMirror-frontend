@@ -16,10 +16,12 @@ import { profileService } from "@/api/services/profile.service"
 import Profile from "@/types/profile.type"
 import { queryClient } from "@/app/providers"
 import { useTranslations } from "next-intl"
+import {useMessageBox} from "@/context/MessageBox/useMessageBox";
 
 export default function MoneySpendingPage() {
     const t = useTranslations('MoneySpending')
     const [open, setOpen] = useState(false)
+    const { addMessageBox } = useMessageBox();
 
     const { data: profile } = useQuery<Profile | undefined>({
         queryKey: ["profile"],
@@ -54,6 +56,18 @@ export default function MoneySpendingPage() {
         },
         onError: (err: AxiosError) => {
             console.error("MoneySpendingPage error: ", err)
+            switch (err.status) {
+                case 500:
+                    addMessageBox({
+                        type: "error",
+                        desc: "Something went wrong. Try again",
+                    })
+                default:
+                    addMessageBox({
+                        type: "error",
+                        desc: "Something went wrong. Try again",
+                    })
+            }
         }
     })
 
@@ -62,9 +76,22 @@ export default function MoneySpendingPage() {
         onSuccess: (data) => {
             console.debug(data)
             queryClient.invalidateQueries({ queryKey: ["spendings"] })
+
         },
         onError: (err: AxiosError) => {
             console.error("MoneySpendingPage (delete) error: ", err)
+            switch (err.status) {
+                case 500:
+                    addMessageBox({
+                        type: "error",
+                        desc: "Something went wrong. Try again",
+                    })
+                default:
+                    addMessageBox({
+                        type: "error",
+                        desc: "Something went wrong. Try again",
+                    })
+            }
         }
     })
 

@@ -12,9 +12,12 @@ import {reportService} from "@/api/services/report.service";
 import {AxiosError} from "axios";
 import {useTranslations} from "next-intl";
 import {ReportType} from "@/types/report.type";
+import {useMessageBox} from "@/context/MessageBox/useMessageBox";
 
 export default function WeeklyReportPage() {
     const t = useTranslations('WeeklyReport');
+    const { addMessageBox } = useMessageBox();
+
     const { data: profile } = useQuery<Profile | undefined>({
         queryKey: ["profile"],
         queryFn: () => profileService.getProfile({
@@ -36,23 +39,6 @@ export default function WeeklyReportPage() {
             }
         })
     })
-
-        /*const { data: dashboard } = useQuery<Dashboard | undefined>({
-        queryKey: ["dashboard"],
-        queryFn: () => dashboardService.getDashboard({
-            latest_report: {
-                weekly_spending: true,
-                spent_percent_of_salary: true,
-                daily_limit: true,
-                report_balance: true,
-                average_daily_spending: true,
-                expensive_category: true,
-                expenditure_rate: true,
-                leak_problem: true,
-                advice: true,
-            }
-        })
-    })*/
 
     const { data: reports } = useQuery<Profile | undefined>({
         queryKey: ["reports"],
@@ -81,6 +67,23 @@ export default function WeeklyReportPage() {
         },
         onError: (err: AxiosError) => {
             console.error("WeeklyReportPage create report error:", err)
+            switch (err.status) {
+                case 400:
+                    addMessageBox({
+                        type: "error",
+                        desc: "Email or password are incorrect. Try again",
+                    })
+                case 500:
+                    addMessageBox({
+                        type: "error",
+                        desc: "Something went wrong. Try again",
+                    })
+                default:
+                    addMessageBox({
+                        type: "error",
+                        desc: "Something went wrong. Try again",
+                    })
+            }
         }
     })
 

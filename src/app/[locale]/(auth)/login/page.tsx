@@ -14,10 +14,13 @@ import { AxiosError } from "axios";
 import { SetAccessToken } from "@/utils/accessToken.util";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
+import {useMessageBox} from "@/context/MessageBox/useMessageBox";
 
 export default function LogIn() {
     const t = useTranslations('LogIn');
     const router = useRouter();
+    const { addMessageBox } = useMessageBox();
+
     const { register, handleSubmit, formState: { errors } } = useForm<LogInSchemaType>({
         mode: 'onChange',
         resolver: zodResolver(LogInSchema)
@@ -27,9 +30,31 @@ export default function LogIn() {
         onSuccess: (data: LogInResponse) => {
             SetAccessToken(data.accessToken);
             router.push("/dashboard");
+
+            addMessageBox({
+                type: "success",
+                desc: "Verification email sent",
+            })
         },
         onError: (err: AxiosError) => {
             console.error("Log in error: ", err);
+            switch (err.status) {
+                case 400:
+                    addMessageBox({
+                        type: "error",
+                        desc: "Email or password are incorrect. Try again",
+                    })
+                case 500:
+                    addMessageBox({
+                        type: "error",
+                        desc: "Something went wrong. Try again",
+                    })
+                default:
+                    addMessageBox({
+                        type: "error",
+                        desc: "Something went wrong. Try again",
+                    })
+            }
         }
     });
     const onSubmit: SubmitHandler<LogInSchemaType> = (values) => {
@@ -64,7 +89,7 @@ export default function LogIn() {
                 <section className={styles.buttons}>
                     <Button
                         text={t('submitButton')}
-                        onClick={() => {}}
+                        onClick={() => {isPending && addMessageBox({type: "warning", desc: "Pending"})}}
                         disabled={isPending}
                         type={"submit"}
                     />

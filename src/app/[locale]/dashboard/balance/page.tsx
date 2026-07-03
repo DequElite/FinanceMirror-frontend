@@ -15,12 +15,14 @@ import Profile from "@/types/profile.type"
 import { useTranslations } from "next-intl"
 import {useState} from "react";
 import {UPDATE_BALANCE_TYPE_OPTIONS} from "@/types/balanceUpdate.enum";
+import {useMessageBox} from "@/context/MessageBox/useMessageBox";
 
 
 //todo: доделать получение
 export default function BalancePage() {
     const t = useTranslations('Balance')
     const [open, setOpen] = useState(false)
+    const { addMessageBox } = useMessageBox();
 
     const { register, handleSubmit, formState: { errors } } = useForm<UpdateBalanceSchemaType>({
         mode: 'onChange',
@@ -54,9 +56,26 @@ export default function BalancePage() {
         onSuccess: (data: CreateSpendingResponse) => {
             console.debug(data)
             queryClient.invalidateQueries({ queryKey: ["spendings", "profile"] })
+
+            addMessageBox({
+                type: "success",
+                desc: "Balance updated successfully",
+            })
         },
         onError: (err: AxiosError) => {
             console.error("BalancePage error: ", err)
+            switch (err.status) {
+                case 500:
+                    addMessageBox({
+                        type: "error",
+                        desc: "Something went wrong. Try again",
+                    })
+                default:
+                    addMessageBox({
+                        type: "error",
+                        desc: "Something went wrong. Try again",
+                    })
+            }
         }
     })
 
