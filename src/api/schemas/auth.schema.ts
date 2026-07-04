@@ -21,3 +21,9 @@ export const LogInSchema = z.object({
     password: passwordField,
 });
 export type LogInSchemaType = z.infer<typeof LogInSchema>;
+
+export const VerifyUserSchema = z.object({
+   token: z.string(),
+   code: z.string()
+});
+export type VerifyUserSchemaType = z.infer<typeof VerifyUserSchema>;

@@ -28,9 +28,6 @@ export default function SignUp() {
     const { mutate, isPending } = useMutation({
         mutationFn: (data: SignUpSchemaType) => authService.signUp(data),
         onSuccess: (data: SignUpResponse) => {
-            SetAccessToken(data.accessToken);
-            router.push("/dashboard");
-
             addMessageBox({
                 type: "success",
                 desc: "Verification email sent",
@@ -57,6 +54,8 @@ export default function SignUp() {
             }
         }
     });
+
+
     const onSubmit: SubmitHandler<SignUpSchemaType> = (values) => {
         mutate(values);
     }

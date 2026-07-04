@@ -28,9 +28,6 @@ export default function LogIn() {
     const { mutate, isPending } = useMutation({
         mutationFn: (data: LogInSchemaType) => authService.logIn(data),
         onSuccess: (data: LogInResponse) => {
-            SetAccessToken(data.accessToken);
-            router.push("/dashboard");
-
             addMessageBox({
                 type: "success",
                 desc: "Verification email sent",
