@@ -15,6 +15,8 @@ export default class AuthService {
     public async verifyUser(body: VerifyUserSchemaType) {
         validateSchemas(VerifyUserSchema, body);
 
+        console.debug("VerifyUser", body);
+
         const { data } = await handleResponse<SignUpResponse>(
             serverClient.post("/auth/verify", body)
         );

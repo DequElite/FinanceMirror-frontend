@@ -51,6 +51,7 @@ export default function VerifyPage() {
 
     const onSubmit: SubmitHandler<VerifyUserSchemaType> = (data: VerifyUserSchemaType) => {
         const token = searchParams.get("token");
+        console.debug(token)
 
         if (!token) {
             addMessageBox({
@@ -68,7 +69,12 @@ export default function VerifyPage() {
 
     return (
         <>
-            <form className={styles.form} onSubmit={handleSubmit(onSubmit)}>
+            <form className={styles.form} onSubmit={handleSubmit(
+                onSubmit,
+                (errors) => {
+                    console.log("Validation errors:", errors);
+                }
+            )}>
                 <header className={styles.header} style={{ width: '100%', minHeight: '5vh' }}>
                     <h1>Verify your account</h1>
                 </header>
@@ -85,7 +91,7 @@ export default function VerifyPage() {
                 <section className={styles.buttons}>
                     <Button
                         text={"Continue"}
-                        onClick={() => {isPending && addMessageBox({type: "warning", desc: "Pending"})}}
+                        onClick={() => {}}
                         disabled={isPending}
                         type={"submit"}
                     />

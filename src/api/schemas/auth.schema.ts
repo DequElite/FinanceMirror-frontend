@@ -23,7 +23,7 @@ export const LogInSchema = z.object({
 export type LogInSchemaType = z.infer<typeof LogInSchema>;
 
 export const VerifyUserSchema = z.object({
-   token: z.string(),
+   token: z.string().optional(),
    code: z.string()
 });
 export type VerifyUserSchemaType = z.infer<typeof VerifyUserSchema>;
