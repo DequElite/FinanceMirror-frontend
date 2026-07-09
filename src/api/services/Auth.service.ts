@@ -1,6 +1,8 @@
 import {
+    ForgotPasswordSchema,
+    ForgotPasswordSchemaType,
     LogInSchema,
-    LogInSchemaType,
+    LogInSchemaType, ResetPasswordSchema, ResetPasswordSchemaType,
     SignUpSchema,
     SignUpSchemaType, VerifyUserSchema,
     VerifyUserSchemaType
@@ -12,10 +14,28 @@ import serverClient from "@/api/clients/server.client";
 
 export default class AuthService {
 
+    public async resetPassword(body: ResetPasswordSchemaType) {
+        validateSchemas(ResetPasswordSchema, body);
+
+        const {data} = await handleResponse(
+            serverClient.post("/auth/password-recovery/reset-password", body),
+        );
+
+        return data;
+    }
+
+    public async forgotPassword(body: ForgotPasswordSchemaType) {
+        validateSchemas(ForgotPasswordSchema, body);
+
+        const {data} = await handleResponse(
+            serverClient.post("/auth/password-recovery/forgot-password", body),
+        );
+
+        return data;
+    }
+
     public async verifyUser(body: VerifyUserSchemaType) {
         validateSchemas(VerifyUserSchema, body);
-
-        console.debug("VerifyUser", body);
 
         const { data } = await handleResponse<SignUpResponse>(
             serverClient.post("/auth/verify", body)

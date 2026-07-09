@@ -27,3 +27,14 @@ export const VerifyUserSchema = z.object({
    code: z.string()
 });
 export type VerifyUserSchemaType = z.infer<typeof VerifyUserSchema>;
+
+export const ResetPasswordSchema = z.object({
+    token: z.string().optional(),
+    password: passwordField
+});
+export type ResetPasswordSchemaType = z.infer<typeof ResetPasswordSchema>;
+
+export const ForgotPasswordSchema = z.object({
+    email: z.string().email("Incorrect mail format!"),
+});
+export type ForgotPasswordSchemaType = z.infer<typeof ForgotPasswordSchema>;

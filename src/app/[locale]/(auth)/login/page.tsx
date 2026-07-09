@@ -93,6 +93,9 @@ export default function LogIn() {
                     <Link href="/signup">
                         {t('noAccount')} <strong>{t('signUp')}</strong>
                     </Link>
+                    <Link href="/forgot-password">
+                        Forgot password? <strong>Reset</strong>
+                    </Link>
                 </section>
             </form>
         </>
