@@ -13,6 +13,8 @@
     align-items: start;
     flex-direction: column;
     gap: 10px;
+
+    pointer-events: none;
 }
 
 .msg {

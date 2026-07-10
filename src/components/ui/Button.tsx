@@ -1,5 +1,4 @@
-import Link from "next/link";
-
+"use client"
 interface ButtonProps {
     text: string;
     onClick: () => void;

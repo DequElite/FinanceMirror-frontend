@@ -21,23 +21,11 @@ export default function Sidebar() {
 
     return (
         <>
-            <aside className="
-                hidden md:flex
-                h-screen w-[15%] min-w-[180px]
-                bg-white p-4 gap-4
-                flex-col items-start justify-start
-                border-r border-[#E2E4E9]
-            ">
+            <aside className="hidden md:flex h-screen w-[15%] min-w-[180px] bg-white p-4 gap-4 flex-col items-start justify-start border-r border-[#E2E4E9]">
                 <SidebarContent pathname={pathname} navItems={navItems} />
             </aside>
 
-            <header className="
-                flex md:hidden
-                w-full px-4 py-3
-                bg-white border-b border-[#E2E4E9]
-                items-center justify-between
-                sticky top-0 z-40
-            ">
+            <header className="flex md:hidden w-full px-4 py-3 bg-white border-b border-[#E2E4E9] items-center justify-between sticky top-0 z-40">
                 <div className="flex items-center gap-2">
                     <Image src="/fmi.png" alt="fmi" width={36} height={36} />
                     <span className="font-semibold text-[1.1rem]">FinanceMirror</span>
@@ -113,8 +101,7 @@ function SidebarContent({ pathname, navItems, onNavigate }: {
                             <Link
                                 href={item.href}
                                 onClick={onNavigate}
-                                className="relative z-10 flex justify-start items-center w-full h-full p-4
-                                    transition-colors duration-300 group-hover:text-white"
+                                className="relative z-10 flex justify-start items-center w-full h-full p-4 transition-colors duration-300 group-hover:text-white"
                                 style={isActive ? { color: "#FFFFFF" } : {}}
                             >
                                 {item.label}
