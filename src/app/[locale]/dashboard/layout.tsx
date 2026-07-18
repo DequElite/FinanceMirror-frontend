@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import Sidebar from "@/components/layout/Sidebar"
+import SubscriptionGuard from "@/components/layout/SubscriptionGuard"
 
 export const metadata: Metadata = {
     title: "FinanceMirror",
@@ -19,7 +20,9 @@ export default function DashboardLayout({
                     min-h-screen md:h-screen
                     overflow-y-auto
                 ">
-                {children}
+                <SubscriptionGuard>
+                    {children}
+                </SubscriptionGuard>
             </main>
         </div>
     )

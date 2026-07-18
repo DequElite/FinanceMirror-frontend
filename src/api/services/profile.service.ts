@@ -8,6 +8,13 @@ import {handleResponse} from "@/utils/handleResponse.util";
 
 export default class ProfileService {
 
+    public async createPayment(){
+        const { data } = await handleResponse(
+            serverClient.post("/profile/payment/paypal/create")
+        );
+        return data;
+    }
+
     public async updateBalance(body: UpdateBalanceSchemaType) {
         validateSchemas(UpdateBalanceSchema, body);
         const { data } = await handleResponse(
@@ -76,6 +83,21 @@ export default class ProfileService {
                                     ${includes.replenishments.description ? "description" : ""}
                                 }
                             `
+                : ""
+        }
+        ${
+            includes.subscription
+                ? `
+        subscription {
+            ${includes.subscription.id ? "id" : ""}
+            ${includes.subscription.type ? "type" : ""}
+            ${includes.subscription.status ? "status" : ""}
+            ${includes.subscription.created_at ? "created_at" : ""}
+            ${includes.subscription.started_at ? "started_at" : ""}
+            ${includes.subscription.updated_at ? "updated_at" : ""}
+            ${includes.subscription.expires_at ? "expires_at" : ""}
+        }
+      `
                 : ""
         }
                 }

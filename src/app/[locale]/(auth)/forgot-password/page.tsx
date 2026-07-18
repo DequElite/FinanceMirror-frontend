@@ -2,14 +2,12 @@
 
 import {useMessageBox} from "@/context/MessageBox/useMessageBox";
 import {SubmitHandler, useForm} from "react-hook-form";
-import {ForgotPasswordSchema, ForgotPasswordSchemaType, LogInSchemaType} from "@/api/schemas/auth.schema";
+import {ForgotPasswordSchema, ForgotPasswordSchemaType} from "@/api/schemas/auth.schema";
 import {zodResolver} from "@hookform/resolvers/zod";
 import {useMutation} from "@tanstack/react-query";
 import {authService} from "@/api/services/Auth.service";
-import {LogInResponse} from "@/types/Response.type";
 import {AxiosError} from "axios";
 import styles from "@/app/[locale]/(auth)/styles.module.scss";
-import Image from "next/image";
 import Input from "@/components/ui/Input";
 import Button from "@/components/ui/Button";
 import Link from "next/link";
@@ -44,6 +42,7 @@ export default function ForgotPasswordPage() {
 
     const onSubmit: SubmitHandler<ForgotPasswordSchemaType> = (values) => {
         mutate(values);
+
     }
 
     return (

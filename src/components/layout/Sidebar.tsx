@@ -17,6 +17,7 @@ export default function Sidebar() {
         { label: t('weeklyReport'),  href: "/dashboard/weekly-report" },
         { label: t('moneySpending'), href: "/dashboard/money-spending" },
         { label: "Balance", href: "/dashboard/balance" },
+        { label: "Profile", href: "/dashboard/profile" },
     ]
 
     return (
