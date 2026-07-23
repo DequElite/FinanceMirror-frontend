@@ -2,7 +2,7 @@
 
 import styles from "./styles.module.scss"
 import ExpensesChart from "@/components/layout/ExpensesChart"
-import { useQuery } from "@tanstack/react-query"
+import {useMutation, useQuery} from "@tanstack/react-query"
 import { profileService } from "@/api/services/profile.service"
 import { dashboardService } from "@/api/services/dashboard.service"
 import Profile from "@/types/profile.type"
@@ -11,9 +11,18 @@ import Spending from "@/types/spending.type"
 import { useTranslations } from "next-intl"
 import Replenishment from "@/types/replenishment.type";
 import BalanceChart from "@/components/layout/BalanceChart";
+import {useSearchParams} from "next/navigation";
+import {ResetPasswordSchemaType} from "@/api/schemas/auth.schema";
+import {authService} from "@/api/services/Auth.service";
+import {AxiosError} from "axios";
+import {CapturePaymentType} from "@/api/schemas/profile.schema";
+import {useMessageBox} from "@/context/MessageBox/useMessageBox";
+import {useEffect} from "react";
 
 export default function DashboardPage() {
-    const t = useTranslations('Dashboard')
+    const t = useTranslations('Dashboard');
+    const searchParams = useSearchParams();
+    const {addMessageBox} = useMessageBox();
 
     const { data: profile } = useQuery<Profile | undefined>({
         queryKey: ["profile"],
@@ -62,6 +71,42 @@ export default function DashboardPage() {
             }
         })
     })
+
+    const {mutate} = useMutation({
+        mutationFn: (data: CapturePaymentType) => profileService.capturePayment(data),
+        onSuccess: (data: any) => {
+            addMessageBox({
+                type: "success",
+                desc: "Success!",
+            })
+        },
+        onError: (err: AxiosError) => {
+            console.error("Log in error: ", err);
+            switch (err.status) {
+                default:
+                    addMessageBox({
+                        type: "error",
+                        desc: "Something went wrong. Try again",
+                    })
+            }
+        }
+    });
+
+    useEffect(() => {
+        console.log("USE")
+        const token = searchParams.getAll("token")[1];
+
+        if (!token) {
+         console.error("No token found: ", token);
+         return;
+        }
+
+        console.log(token);
+
+        mutate({
+            token
+        });
+    }, []);
 
     const fmt = (n: number) => n.toLocaleString("uk-UA")
 

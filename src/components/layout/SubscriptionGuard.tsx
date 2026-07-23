@@ -10,14 +10,14 @@ import { useMessageBox } from "@/context/MessageBox/useMessageBox"
 export default function SubscriptionGuard({ children }: { children: React.ReactNode }) {
     const { addMessageBox } = useMessageBox()
 
-    const { data: profile } = useQuery<Profile | undefined>({
-        queryKey: ["profile"],
+    const { data: subscription } = useQuery<Profile | undefined>({
+        queryKey: ["subscription"],
         queryFn: () => profileService.getProfile({
             subscription: { status: true }
         })
     })
 
-    const subscriptionStatus = profile?.subscription?.status ?? "EXPIRED"
+    const subscriptionStatus = subscription?.subscription?.status ?? "EXPIRED"
 
     const { mutate: subscriptionMutate } = useMutation({
         mutationFn: () => profileService.createPayment(),
@@ -32,6 +32,8 @@ export default function SubscriptionGuard({ children }: { children: React.ReactN
             })
         }
     })
+
+    console.debug("WEFAF: ", subscription)
 
     return (
         <>

@@ -7,3 +7,8 @@ export const UpdateBalanceSchema = z.object({
     description: z.string().optional(),
 });
 export type UpdateBalanceSchemaType = z.input<typeof UpdateBalanceSchema>;
+
+export const CapturePaymentSchema = z.object({
+    token: z.string(),
+});
+export type CapturePaymentType = z.infer<typeof CapturePaymentSchema>;
