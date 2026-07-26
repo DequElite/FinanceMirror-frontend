@@ -46,5 +46,6 @@ export interface ProfileQueryInterface {
         expenditure_rate?: boolean;
         leak_problem?: boolean;
         advice?: boolean;
+        created_at?: boolean;
     };
 }

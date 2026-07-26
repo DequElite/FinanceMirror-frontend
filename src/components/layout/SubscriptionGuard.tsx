@@ -10,7 +10,7 @@ import { useMessageBox } from "@/context/MessageBox/useMessageBox"
 export default function SubscriptionGuard({ children }: { children: React.ReactNode }) {
     const { addMessageBox } = useMessageBox()
 
-    const { data: subscription } = useQuery<Profile | undefined>({
+    const { data: subscription, isLoading } = useQuery<Profile | undefined>({
         queryKey: ["subscription"],
         queryFn: () => profileService.getProfile({
             subscription: { status: true }
@@ -39,7 +39,7 @@ export default function SubscriptionGuard({ children }: { children: React.ReactN
         <>
             {children}
 
-            {subscriptionStatus === "EXPIRED" && (
+            {subscriptionStatus === "EXPIRED" && !isLoading  && (
                 <>
                     <div className="fixed inset-0 z-40 bg-black/60 backdrop-blur-[2px]" />
 

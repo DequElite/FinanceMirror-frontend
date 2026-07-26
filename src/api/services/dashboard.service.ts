@@ -31,6 +31,7 @@ export default class DashboardService {
                                     ${includes.latest_report.expenditure_rate ? "expenditureRate" : ""}
                                     ${includes.latest_report.leak_problem ? "leakProblem" : ""}
                                     ${includes.latest_report.advice ? "advice" : ""}
+                                    ${includes.latest_report.created_at ? "created_at" : ""}
                                 }
                             `
                 : ""

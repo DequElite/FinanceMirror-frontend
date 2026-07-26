@@ -18,13 +18,14 @@ import {AxiosError} from "axios";
 import {CapturePaymentType} from "@/api/schemas/profile.schema";
 import {useMessageBox} from "@/context/MessageBox/useMessageBox";
 import {useEffect} from "react";
+import Loading from "@/components/layout/Loading/Loading"
 
 export default function DashboardPage() {
     const t = useTranslations('Dashboard');
     const searchParams = useSearchParams();
     const {addMessageBox} = useMessageBox();
 
-    const { data: profile } = useQuery<Profile | undefined>({
+    const { data: profile, isLoading: isProfileLoading } = useQuery<Profile | undefined>({
         queryKey: ["profile"],
         queryFn: () => profileService.getProfile({
             balance: true,
@@ -33,7 +34,7 @@ export default function DashboardPage() {
         })
     })
 
-    const { data: replenishments } = useQuery<Profile | undefined>({
+    const { data: replenishments, isLoading: isReplenishmentsLoading } = useQuery<Profile | undefined>({
         queryKey: ["replenishments"],
         queryFn: () => profileService.getProfile({
             replenishments: {
@@ -46,7 +47,7 @@ export default function DashboardPage() {
         })
     })
 
-    const { data: spendings } = useQuery<Profile | undefined>({
+    const { data: spendings, isLoading: isSpendingsLoading } = useQuery<Profile | undefined>({
         queryKey: ["spendings"],
         queryFn: () => profileService.getProfile({
             spendings: {
@@ -59,7 +60,7 @@ export default function DashboardPage() {
         })
     })
 
-    const { data: dashboard } = useQuery<Dashboard | undefined>({
+    const { data: dashboard, isLoading: isDashboardLoading } = useQuery<Dashboard | undefined>({
         queryKey: ["dashboard"],
         queryFn: () => dashboardService.getDashboard({
             left_until_payday: true,
@@ -143,14 +144,24 @@ export default function DashboardPage() {
     const expenditureRate     = report?.expenditureRate ?? "—"
     const expensiveCategory   = report?.expensiveCategory ?? ""
     const expensiveCategorySum = expensiveCategory ? sumByCategory(spendingsList, expensiveCategory) : 0
-    
+
     const chartData           = buildChartData(spendingsList)
 
     const latestSpendings = [...spendingsList]
         .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
         .slice(0, 5)
 
-    const todayStr = new Date().toLocaleDateString("en-GB")
+    const todayStr = new Date().toLocaleDateString("en-GB");
+
+    const isLoading = isProfileLoading || isReplenishmentsLoading || isSpendingsLoading || isDashboardLoading
+
+    if (isLoading) {
+        return (
+            <section className={styles.main}>
+                <Loading />
+            </section>
+        )
+    }
 
     return (
         <section className={styles.main}>

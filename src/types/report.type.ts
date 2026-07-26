@@ -21,7 +21,7 @@ export default interface Report {
 
     advice?: string;
 
-    createdAt: string;
+    created_at: string;
 }
 
 export enum ReportType {

@@ -13,6 +13,7 @@ import {AxiosError} from "axios";
 import {useTranslations} from "next-intl";
 import {ReportType} from "@/types/report.type";
 import {useMessageBox} from "@/context/MessageBox/useMessageBox";
+import {queryClient} from "@/app/providers";
 
 export default function WeeklyReportPage() {
     const t = useTranslations('WeeklyReport');
@@ -55,7 +56,8 @@ export default function WeeklyReportPage() {
                 finance_result: true,
                 expenditure_rate: true,
                 leak_problem: true,
-                advice: true
+                advice: true,
+                created_at: true
             }
         })
     })
@@ -64,6 +66,8 @@ export default function WeeklyReportPage() {
         mutationFn: () => reportService.create(),
         onSuccess: () => {
             console.debug("Create Report");
+            queryClient.invalidateQueries({ queryKey: ["reports"] })
+
         },
         onError: (err: AxiosError) => {
             console.error("WeeklyReportPage create report error:", err)
@@ -139,25 +143,16 @@ export default function WeeklyReportPage() {
                                 className="w-full shrink-0 rounded-2xl flex justify-start flex-col items-start p-4 gap-6"
                                 style={{ boxShadow: "0 0 50px rgb(0 0 0 / 0.15)" }}
                             >
-                                {
-                                    //todo: потом доделать даты
-                                    /*<div className="flex justify-between items-start flex-col gap-1">
-                                    <h3 className="text-[1.1rem] font-semibold">
-                                        {new Date().toLocaleDateString("en-GB", { month: "long", year: "numeric" })}
-                                    </h3>
-                                    <p className="font-medium text-[#65758B] text-sm">
-                                        {report?.createdAt
-                                            ? new Date(report.createdAt).toLocaleDateString("uk-UA")
-                                            : "—"
-                                        } {t('reportWord')}
-                                    </p>
-                                </div>*/
-                                }
-
                                 <div className="flex justify-between items-start flex-col gap-1">
                                     <h3 className="text-[1.1rem] font-semibold">
-                                        {report.type}
+                                        {report.type} {t('reportWord')}
                                     </h3>
+                                    <p className="font-medium text-[#65758B] text-sm">
+                                        For {report?.created_at
+                                            ? new Date(report.created_at).toLocaleDateString("uk-UA")
+                                            : "—"
+                                        }
+                                    </p>
                                 </div>
 
                                 <div className={styles.board}>

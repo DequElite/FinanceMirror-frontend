@@ -25,5 +25,7 @@ export interface DashboardQueryInterface {
         leak_problem?: boolean;
 
         advice?: boolean;
+
+        created_at?: boolean;
     };
 }

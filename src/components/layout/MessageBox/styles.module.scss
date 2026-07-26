@@ -15,6 +15,16 @@
     gap: 10px;
 
     pointer-events: none;
+
+    @media (max-width: 900px) {
+        width: 50%;
+
+    }
+
+    @media (max-width: 600px) {
+        width: 90%;
+
+    }
 }
 
 .msg {
@@ -81,3 +91,4 @@
         }
     }
 }
+

@@ -61,6 +61,7 @@ serverClient.interceptors.response.use(
                 return serverClient(originalRequest);
             } catch (refreshError) {
                 queue = [];
+                console.error("REFRESH EERR: ", refreshError);
                 window.location.href = "/login";
                 return Promise.reject(refreshError);
             } finally {
@@ -106,8 +107,9 @@ const errorLink = onError(({ graphQLErrors, networkError, operation, forward }: 
                         complete: observer.complete.bind(observer),
                     });
                 })
-                .catch(() => {
+                .catch((error) => {
                     window.location.href = "/login";
+                    console.error("REFRESH ERERER:", error)
                     observer.error(new Error("Refresh token expired"));
                 });
         });
@@ -137,7 +139,8 @@ const httpLink = new HttpLink({
                     },
                 };
                 return nativeFetch(uri as string, newOptions);
-            } catch {
+            } catch (refreshError: any) {
+                window.location.href = "/login";
                 return response;
             }
         }

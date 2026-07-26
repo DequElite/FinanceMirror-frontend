@@ -81,6 +81,7 @@ export default class ProfileService {
                                     ${includes.reports.expenditure_rate ? "expenditureRate" : ""}
                                     ${includes.reports.leak_problem ? "leakProblem" : ""}
                                     ${includes.reports.advice ? "advice" : ""}
+                                    ${includes.reports.created_at ? "created_at" : ""}
                                 }
                             `
                 : ""
