@@ -15,6 +15,7 @@ import {authService} from "@/api/services/Auth.service";
 import {SignUpResponse} from "@/types/Response.type";
 import {SetAccessToken} from "@/utils/accessToken.util";
 import {AxiosError} from "axios";
+import Icon, {Icons} from "@/components/layout/Icon";
 
 export default function VerifyPage() {
     const router = useRouter();
@@ -76,6 +77,7 @@ export default function VerifyPage() {
                 }
             )}>
                 <header className={styles.header} style={{ width: '100%', minHeight: '5vh' }}>
+                    <Image src={"/FinanceMirror_Logo.png"} alt={"fmi"} width={90} height={90} />
                     <h1>Verify your account</h1>
                 </header>
                 <section className={styles.inputs}>
@@ -84,11 +86,10 @@ export default function VerifyPage() {
                         label={"Code"}
                         placeholder={"Enter the code from your email"}
                         isError={!!errors.code}
+                        svg={<Icon icon={Icons.PASSWORD}/>}
                         errorText={typeof errors.code?.message === 'string' ? errors.code.message : ''}
                         {...register('code')}
                     />
-                </section>
-                <section className={styles.buttons}>
                     <Button
                         text={"Continue"}
                         onClick={() => {}}

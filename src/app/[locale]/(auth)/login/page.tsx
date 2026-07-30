@@ -15,6 +15,7 @@ import { SetAccessToken } from "@/utils/accessToken.util";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import {useMessageBox} from "@/context/MessageBox/useMessageBox";
+import Icon, {Icons} from "@/components/layout/Icon";
 
 export default function LogIn() {
     const t = useTranslations('LogIn');
@@ -61,7 +62,7 @@ export default function LogIn() {
         <>
             <form className={styles.form} onSubmit={handleSubmit(onSubmit)}>
                 <header className={styles.header}>
-                    <Image src={"/fmi.png"} alt={"fmi"} width={90} height={90} />
+                    <Image src={"/FinanceMirror_Logo.png"} alt={"fmi"} width={90} height={90} />
                     <h1>{t('title')}</h1>
                     <p>{t('subtitle')}</p>
                 </header>
@@ -71,6 +72,7 @@ export default function LogIn() {
                         label={t('emailLabel')}
                         placeholder={t('emailPlaceholder')}
                         isError={!!errors.email}
+                        svg={<Icon icon={Icons.EMAIL}/>}
                         errorText={typeof errors.email?.message === 'string' ? errors.email.message : ''}
                         {...register('email')}
                     />
@@ -79,17 +81,18 @@ export default function LogIn() {
                         label={t('passwordLabel')}
                         placeholder={t('passwordPlaceholder')}
                         isError={!!errors.password}
+                        svg={<Icon icon={Icons.PASSWORD}/>}
                         errorText={typeof errors.password?.message === 'string' ? errors.password.message : ''}
                         {...register('password')}
                     />
-                </section>
-                <section className={styles.buttons}>
                     <Button
                         text={t('submitButton')}
                         onClick={() => {isPending && addMessageBox({type: "warning", desc: "Pending"})}}
                         disabled={isPending}
                         type={"submit"}
                     />
+                </section>
+                <section className={styles.links}>
                     <Link href="/signup">
                         {t('noAccount')} <strong>{t('signUp')}</strong>
                     </Link>

@@ -7,6 +7,7 @@ import {
     ForgotPasswordSchemaType, ResetPasswordSchema,
     ResetPasswordSchemaType
 } from "@/api/schemas/auth.schema";
+import Image from "next/image";
 import {zodResolver} from "@hookform/resolvers/zod";
 import {useMutation} from "@tanstack/react-query";
 import {authService} from "@/api/services/Auth.service";
@@ -16,6 +17,7 @@ import Input from "@/components/ui/Input";
 import Button from "@/components/ui/Button";
 import Link from "next/link";
 import {useSearchParams} from "next/navigation";
+import Icon, {Icons} from "@/components/layout/Icon";
 
 export default function ResetPasswordPage() {
     const {addMessageBox} = useMessageBox();
@@ -68,6 +70,7 @@ export default function ResetPasswordPage() {
         <>
             <form className={styles.form} onSubmit={handleSubmit(onSubmit)}>
                 <header className={styles.header}>
+                    <Image src={"/FinanceMirror_Logo.png"} alt={"fmi"} width={90} height={90} />
                     <h1>Reset password</h1>
                     <p>Enter a new password</p>
                 </header>
@@ -77,11 +80,10 @@ export default function ResetPasswordPage() {
                         label={"Password"}
                         placeholder={"enter a new password"}
                         isError={!!errors.password}
+                        svg={<Icon icon={Icons.PASSWORD}/>}
                         errorText={typeof errors.password?.message === 'string' ? errors.password.message : ''}
                         {...register('password')}
                     />
-                </section>
-                <section className={styles.buttons}>
                     <Button
                         text={"Send"}
                         onClick={() => {
@@ -90,6 +92,8 @@ export default function ResetPasswordPage() {
                         disabled={isPending}
                         type={"submit"}
                     />
+                </section>
+                <section className={styles.links}>
                     <Link href="/login">
                         Back To <strong>Sign In</strong>
                     </Link>

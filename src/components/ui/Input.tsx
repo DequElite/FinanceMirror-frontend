@@ -6,9 +6,10 @@ interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
     label: string;
     errorText: string;
     isError: boolean;
+    svg?: React.ReactNode;
 }
 
-export default function Input({label, errorText, isError, ...rest}: InputProps) {
+export default function Input({label, errorText, isError, svg, ...rest}: InputProps) {
     return (
         <div className={`relative w-[100%] min-h-[10vh] flex flex-col justify-center items-center gap-1.5`}>
             <label
@@ -16,10 +17,19 @@ export default function Input({label, errorText, isError, ...rest}: InputProps) 
             >
                 {label}
             </label>
-            <input
-                className='w-[100%] text-[#94A3B8] p-3.5 box-border border-1 border-[#E2E8F0] rounded-[15px] outline-none placeholder:text-[#979797] text-[1rem] bg-[#FBFCFD]'
-                {...rest}
-            />
+            <div
+                className='w-full p-3.5 box-border border-1 border-[#E2E8F0] rounded-[12px] outline-none placeholder:text-[#90A1B9] text-[1rem] bg-[#FFFFFF] flex items-center gap-2.5'
+            >
+                {svg && (
+                    <span className="flex items-center justify-center shrink-0 text-[#94A3B8]">
+                       {svg}
+                   </span>
+                )}
+                <input
+                    className='w-full text-[#94A3B8] outline-none placeholder:text-[#90A1B9] text-[1rem] bg-[#FFFFFF]'
+                    {...rest}
+                />
+            </div>
             {isError && errorText !== '' && <p className="top-0 text-[0.9rem] text-[#F21313]">*{errorText}</p>}
         </div>
     )
@@ -32,16 +42,18 @@ interface SelectInputProps extends SelectHTMLAttributes<HTMLSelectElement> {
     isError: boolean
     options: { value: string; label: string }[]
     placeholder?: string
+    svg?: React.ReactNode;
 }
 
 export function SelectInput({
-                                        label,
-                                        errorText,
-                                        isError,
-                                        options,
-                                        placeholder = "Select an option",
-                                        ...rest
-                                    }: SelectInputProps) {
+                                label,
+                                errorText,
+                                isError,
+                                options,
+                                placeholder = "Select an option",
+                                svg,
+                                ...rest
+                            }: SelectInputProps) {
     return (
         <div className="relative w-[100%] min-h-[10vh] flex flex-col justify-center items-center gap-1.5">
             <label className="text-[1rem] text-[#485567] font-medium w-full text-center">
@@ -49,6 +61,12 @@ export function SelectInput({
             </label>
 
             <div className="relative w-full">
+                {svg && (
+                    <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 flex items-center justify-center shrink-0 text-[#94A3B8]">
+                        {svg}
+                    </span>
+                )}
+
                 <select
                     className={`
                         w-full text-[1rem] p-3.5 box-border
@@ -56,6 +74,7 @@ export function SelectInput({
                         outline-none bg-[#FBFCFD]
                         appearance-none cursor-pointer
                         pr-10
+                        ${svg ? "pl-11" : ""}
                         ${rest.value === "" || rest.value === undefined
                         ? "text-[#979797]"
                         : "text-[#94A3B8]"

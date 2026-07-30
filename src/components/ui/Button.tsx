@@ -10,7 +10,7 @@ export default function Button(props: ButtonProps) {
     return (
         <button 
             onClick={props.onClick} 
-            className={`w-[100%] h-[5vh] flex justify-center items-center rounded-[15px] bg-[#0F172A] text-[#FFFFFF] disabled:opacity-50 disabled:cursor-not-allowed hover:cursor-pointer`}
+            className={`w-[100%] h-[5vh] flex justify-center items-center rounded-[15px] bg-[#6467F2] text-[#FFFFFF] disabled:opacity-50 disabled:cursor-not-allowed hover:cursor-pointer`}
             disabled={props.disabled}
             type={props.type}
         >

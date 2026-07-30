@@ -1,15 +1,11 @@
 .form {
-  background-color: #FFFFFF;
   display: flex;
   justify-content: center;
   align-items: center;
   flex-direction: column;
-  min-width: 10%;
+  min-width: 27%;
   min-height: 10vh;
-  padding: 30px;
-  box-shadow: 0 0 50px rgb(0 0 0 / 0.15);
-  border-radius: 20px;
-  gap: 20px;
+  gap: 30px;
 
   @media (max-width: 480px) {
     width: 100%;
@@ -22,13 +18,14 @@
 }
 
 .header {
-  width: 14vh;
+  width: 30%;
   min-height: 10vh;
   display: flex;
   justify-content: center;
   align-items: center;
   flex-direction: column;
-  gap: 20px;
+  gap: 10px;
+  margin-bottom: 10px;
 
   @media (max-width: 480px) {
     width: 100%;
@@ -45,23 +42,29 @@
 }
 
 .inputs {
+  background-color: #FFFFFF;
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  width: 40vh;
+  gap: 15px;
+  min-width: 10%;
+  min-height: 10vh;
+  padding: 30px;
+  width: 100%;
+  border-radius: 15px;
+  border: 1px solid #E1E7EF;
 
   @media (max-width: 480px) {
     width: 100%;
   }
 }
 
-.buttons {
+.links {
   display: flex;
   flex-direction: column;
-  justify-content: end;
-  align-items: end;
-  width: 40vh;
-  gap: 30px;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  gap: 15px;
 
   @media (max-width: 480px) {
     width: 100%;
@@ -69,5 +72,8 @@
 
   a {
     color: #65758B;
+    strong {
+      color: #6467F2;
+    }
   }
 }

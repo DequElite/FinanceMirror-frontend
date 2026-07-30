@@ -3,6 +3,7 @@ import styles from "@/app/[locale]/(auth)/styles.module.scss";
 import Input, { SelectInput } from "@/components/ui/Input";
 import Button from "@/components/ui/Button";
 import Link from "next/link";
+import Image from "next/image";
 import { SubmitHandler, useForm } from "react-hook-form";
 import { SignUpSchema, SignUpSchemaType } from "@/api/schemas/auth.schema";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -15,6 +16,7 @@ import { useRouter } from "next/navigation";
 import { CURRENCY_OPTIONS } from "@/types/currency.enum";
 import { useTranslations } from "next-intl";
 import {useMessageBox} from "@/context/MessageBox/useMessageBox";
+import Icon, {Icons} from "@/components/layout/Icon";
 
 export default function SignUp() {
     const t = useTranslations('SignUp');
@@ -63,7 +65,9 @@ export default function SignUp() {
         <>
             <form className={styles.form} onSubmit={handleSubmit(onSubmit)}>
                 <header className={styles.header} style={{ width: '100%', minHeight: '5vh' }}>
+                    <Image src={"/FinanceMirror_Logo.png"} alt={"fmi"} width={90} height={90} />
                     <h1>{t('title')}</h1>
+                    <p>Enter your information</p>
                 </header>
                 <section className={styles.inputs}>
                     <Input
@@ -71,6 +75,7 @@ export default function SignUp() {
                         label={t('emailLabel')}
                         placeholder={t('emailPlaceholder')}
                         isError={!!errors.email}
+                        svg={<Icon icon={Icons.EMAIL}/>}
                         errorText={typeof errors.email?.message === 'string' ? errors.email.message : ''}
                         {...register('email')}
                     />
@@ -79,6 +84,7 @@ export default function SignUp() {
                         label={t('passwordLabel')}
                         placeholder={t('passwordPlaceholder')}
                         isError={!!errors.password}
+                        svg={<Icon icon={Icons.PASSWORD}/>}
                         errorText={typeof errors.password?.message === 'string' ? errors.password.message : ''}
                         {...register('password')}
                     />
@@ -87,6 +93,7 @@ export default function SignUp() {
                         label={t('salaryLabel')}
                         placeholder={t('salaryPlaceholder')}
                         isError={!!errors.salary}
+                        svg={<Icon icon={Icons.CURRENCY}/>}
                         errorText={typeof errors.salary?.message === 'string' ? errors.salary.message : ''}
                         {...register("salary", { valueAsNumber: true })}
                     />
@@ -95,17 +102,19 @@ export default function SignUp() {
                         label={t('currencyLabel')}
                         placeholder={t('currencyPlaceholder')}
                         isError={!!errors.currency}
+                        svg={<Icon icon={Icons.CURRENCY}/>}
                         errorText={typeof errors.currency?.message === 'string' ? errors.currency.message : ''}
                         {...register('currency')}
                     />
-                </section>
-                <section className={styles.buttons}>
                     <Button
                         text={t('submitButton')}
                         onClick={() => {}}
                         disabled={isPending}
                         type={"submit"}
                     />
+                </section>
+                <section className={styles.links}>
+
                     <Link href="/login">
                         {t('backTo')} <strong>{t('signIn')}</strong>
                     </Link>

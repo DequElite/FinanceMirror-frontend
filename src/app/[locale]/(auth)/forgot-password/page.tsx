@@ -11,6 +11,8 @@ import styles from "@/app/[locale]/(auth)/styles.module.scss";
 import Input from "@/components/ui/Input";
 import Button from "@/components/ui/Button";
 import Link from "next/link";
+import Image from "next/image";
+import Icon, {Icons} from "@/components/layout/Icon";
 
 export default function ForgotPasswordPage() {
     const {addMessageBox} = useMessageBox();
@@ -49,6 +51,7 @@ export default function ForgotPasswordPage() {
         <>
             <form className={styles.form} onSubmit={handleSubmit(onSubmit)}>
                 <header className={styles.header}>
+                    <Image src={"/FinanceMirror_Logo.png"} alt={"fmi"} width={90} height={90} />
                     <h1>Forgot password?</h1>
                     <p>Enter your email to receive an email</p>
                 </header>
@@ -58,11 +61,10 @@ export default function ForgotPasswordPage() {
                         label={"Email"}
                         placeholder={"enter email address"}
                         isError={!!errors.email}
+                        svg={<Icon icon={Icons.EMAIL} />}
                         errorText={typeof errors.email?.message === 'string' ? errors.email.message : ''}
                         {...register('email')}
                     />
-                </section>
-                <section className={styles.buttons}>
                     <Button
                         text={"Send"}
                         onClick={() => {
@@ -71,6 +73,8 @@ export default function ForgotPasswordPage() {
                         disabled={isPending}
                         type={"submit"}
                     />
+                </section>
+                <section className={styles.links}>
                     <Link href="/login">
                         Back To <strong>Sign In</strong>
                     </Link>
