@@ -1,5 +1,4 @@
 'use client'
-
 import {useMessageBox} from "@/context/MessageBox/useMessageBox";
 import {SubmitHandler, useForm} from "react-hook-form";
 import {
@@ -17,17 +16,14 @@ import Input from "@/components/ui/Input";
 import Button from "@/components/ui/Button";
 import Link from "next/link";
 import {useSearchParams} from "next/navigation";
-import Icon, {Icons} from "@/components/layout/Icon";
-
+import { Lock } from "lucide-react";
 export default function ResetPasswordPage() {
     const {addMessageBox} = useMessageBox();
     const searchParams = useSearchParams();
-
     const {register, handleSubmit, formState: {errors}} = useForm<ResetPasswordSchemaType>({
         mode: "onChange",
         resolver: zodResolver(ResetPasswordSchema)
     });
-
     const {mutate, isPending} = useMutation({
         mutationFn: (data: ResetPasswordSchemaType) => authService.resetPassword(data),
         onSuccess: (data: any) => {
@@ -47,11 +43,9 @@ export default function ResetPasswordPage() {
             }
         }
     });
-
     const onSubmit: SubmitHandler<ResetPasswordSchemaType> = (values) => {
         const token = searchParams.get("token");
         console.debug(token)
-
         if (!token) {
             addMessageBox({
                 type: "error",
@@ -59,13 +53,11 @@ export default function ResetPasswordPage() {
             });
             return;
         }
-
         mutate({
             ...values,
             token,
         });
     }
-
     return (
         <>
             <form className={styles.form} onSubmit={handleSubmit(onSubmit)}>
@@ -80,7 +72,7 @@ export default function ResetPasswordPage() {
                         label={"Password"}
                         placeholder={"enter a new password"}
                         isError={!!errors.password}
-                        svg={<Icon icon={Icons.PASSWORD}/>}
+                        svg={<Lock size={20} color="#90A1B9" />}
                         errorText={typeof errors.password?.message === 'string' ? errors.password.message : ''}
                         {...register('password')}
                     />

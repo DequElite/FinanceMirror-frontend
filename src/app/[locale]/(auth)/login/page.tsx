@@ -15,7 +15,7 @@ import { SetAccessToken } from "@/utils/accessToken.util";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import {useMessageBox} from "@/context/MessageBox/useMessageBox";
-import Icon, {Icons} from "@/components/layout/Icon";
+import { Mail, Lock } from "lucide-react";
 
 export default function LogIn() {
     const t = useTranslations('LogIn');
@@ -72,7 +72,7 @@ export default function LogIn() {
                         label={t('emailLabel')}
                         placeholder={t('emailPlaceholder')}
                         isError={!!errors.email}
-                        svg={<Icon icon={Icons.EMAIL}/>}
+                        svg={<Mail size={20} color="#90A1B9" />}
                         errorText={typeof errors.email?.message === 'string' ? errors.email.message : ''}
                         {...register('email')}
                     />
@@ -81,7 +81,7 @@ export default function LogIn() {
                         label={t('passwordLabel')}
                         placeholder={t('passwordPlaceholder')}
                         isError={!!errors.password}
-                        svg={<Icon icon={Icons.PASSWORD}/>}
+                        svg={<Lock size={20} color="#90A1B9" />}
                         errorText={typeof errors.password?.message === 'string' ? errors.password.message : ''}
                         {...register('password')}
                     />

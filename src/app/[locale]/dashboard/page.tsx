@@ -155,13 +155,13 @@ export default function DashboardPage() {
 
     const isLoading = isProfileLoading || isReplenishmentsLoading || isSpendingsLoading || isDashboardLoading
 
-    if (isLoading) {
+    /*if (isLoading) {
         return (
             <section className={styles.main}>
                 <Loading />
             </section>
         )
-    }
+    }*/ //todo: вернуть в исход после редизайна
 
     return (
         <section className={styles.main}>
@@ -171,6 +171,9 @@ export default function DashboardPage() {
             </header>
 
             <section className={styles.board}>
+                <div className="">
+
+                </div>
                 <ul className={styles.cards}>
                     <li className={`${styles.card} ${styles.dark}`}>
                         <p>{t('balance')}</p>

@@ -17,7 +17,7 @@ export default function SubscriptionGuard({ children }: { children: React.ReactN
         })
     })
 
-    const subscriptionStatus = subscription?.subscription?.status ?? "TRIAL"
+    const subscriptionStatus = subscription?.subscription?.status ?? "TRIAL" //todo: вернуть в исход после редизайна
 
     const { mutate: subscriptionMutate } = useMutation({
         mutationFn: () => profileService.createPayment(),

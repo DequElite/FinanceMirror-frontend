@@ -3,11 +3,10 @@
 import styles from '../styles.module.scss';
 import {SubmitHandler, useForm} from "react-hook-form";
 import {zodResolver} from "@hookform/resolvers/zod";
-import {SignUpSchemaType, VerifyUserSchema, VerifyUserSchemaType} from "@/api/schemas/auth.schema";
+import {VerifyUserSchema, VerifyUserSchemaType} from "@/api/schemas/auth.schema";
 import Image from "next/image";
 import Input from "@/components/ui/Input";
 import Button from "@/components/ui/Button";
-import Link from "next/link";
 import {useMessageBox} from "@/context/MessageBox/useMessageBox";
 import {useRouter, useSearchParams} from "next/navigation";
 import {useMutation} from "@tanstack/react-query";
@@ -15,7 +14,7 @@ import {authService} from "@/api/services/Auth.service";
 import {SignUpResponse} from "@/types/Response.type";
 import {SetAccessToken} from "@/utils/accessToken.util";
 import {AxiosError} from "axios";
-import Icon, {Icons} from "@/components/layout/Icon";
+import {Mail} from "lucide-react";
 
 export default function VerifyPage() {
     const router = useRouter();
@@ -86,7 +85,7 @@ export default function VerifyPage() {
                         label={"Code"}
                         placeholder={"Enter the code from your email"}
                         isError={!!errors.code}
-                        svg={<Icon icon={Icons.PASSWORD}/>}
+                        svg={<Mail size={20} color="#90A1B9" />}
                         errorText={typeof errors.code?.message === 'string' ? errors.code.message : ''}
                         {...register('code')}
                     />

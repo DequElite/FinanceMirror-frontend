@@ -12,7 +12,7 @@ import Input from "@/components/ui/Input";
 import Button from "@/components/ui/Button";
 import Link from "next/link";
 import Image from "next/image";
-import Icon, {Icons} from "@/components/layout/Icon";
+import { Mail } from "lucide-react";
 
 export default function ForgotPasswordPage() {
     const {addMessageBox} = useMessageBox();
@@ -61,7 +61,7 @@ export default function ForgotPasswordPage() {
                         label={"Email"}
                         placeholder={"enter email address"}
                         isError={!!errors.email}
-                        svg={<Icon icon={Icons.EMAIL} />}
+                        svg={<Mail size={20} color="#90A1B9" />}
                         errorText={typeof errors.email?.message === 'string' ? errors.email.message : ''}
                         {...register('email')}
                     />

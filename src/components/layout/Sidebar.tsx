@@ -6,18 +6,19 @@ import { usePathname } from "next/navigation"
 import { useState } from "react"
 import { useTranslations } from "next-intl"
 import LocaleSwitcher from "@/components/layout/LocaleSwitcher";
+import { LayoutDashboard, FileBarChart, Wallet, TrendingUp, User, LucideIcon } from "lucide-react";
 
 export default function Sidebar() {
     const pathname = usePathname()
     const [open, setOpen] = useState(false)
     const t = useTranslations('Sidebar')
 
-    const navItems = [
-        { label: t('dashboard'),     href: "/dashboard" },
-        { label: t('weeklyReport'),  href: "/dashboard/weekly-report" },
-        { label: t('moneySpending'), href: "/dashboard/money-spending" },
-        { label: "Balance", href: "/dashboard/balance" },
-        { label: "Profile", href: "/dashboard/profile" },
+    const navItems: NavItem[] = [
+        { label: t('dashboard'),     href: "/dashboard",               icon: LayoutDashboard },
+        { label: t('weeklyReport'),  href: "/dashboard/weekly-report", icon: FileBarChart },
+        { label: t('moneySpending'), href: "/dashboard/money-spending",icon: Wallet },
+        { label: "Balance", href: "/dashboard/balance",  icon: TrendingUp },
+        { label: "Profile", href: "/dashboard/profile",  icon: User },
     ]
 
     const normalizedPathname = pathname.replace(/^\/[a-z]{2}(-[A-Z]{2})?(?=\/|$)/, "") || "/"
@@ -73,7 +74,7 @@ export default function Sidebar() {
     )
 }
 
-type NavItem = { label: string; href: string }
+type NavItem = { label: string; href: string; icon: LucideIcon }
 
 function SidebarContent({ pathname, navItems, onNavigate }: {
     pathname: string
@@ -94,6 +95,7 @@ function SidebarContent({ pathname, navItems, onNavigate }: {
             <ul className="flex flex-col w-full gap-3 ">
                 {navItems.map((item) => {
                     const isActive = pathname === item.href
+                    const ItemIcon = item.icon
                     return (
                         <li
                             key={item.href}
@@ -117,10 +119,14 @@ function SidebarContent({ pathname, navItems, onNavigate }: {
                             <Link
                                 href={item.href}
                                 onClick={onNavigate}
-                                className="relative z-10 flex justify-start items-center w-full h-full p-4 transition-colors duration-300 group-hover:text-[#FFFFFF] text-[#90A1B9] text-[1.1rem] font-medium"
+                                className="relative z-10 flex items-center gap-3 w-full h-full p-4 transition-colors duration-300 group-hover:text-[#FFFFFF] text-[#90A1B9] text-[1.1rem] font-medium"
                                 style={isActive ? { color: "#FFFFFF" } : {}}
                             >
-                                {item.label}
+                                <ItemIcon
+                                    size={23}
+                                    color={isActive ? "#FFFFFF" : "#90A1B9"}
+                                />
+                                <span>{item.label}</span>
                             </Link>
                         </li>
                     )
