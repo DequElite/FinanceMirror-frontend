@@ -2,6 +2,7 @@
 
 import styles from "./styles.module.scss"
 import ExpensesChart from "@/components/layout/ExpensesChart"
+import CategoryChart from "@/components/layout/CategoryChart"
 import {useMutation, useQuery} from "@tanstack/react-query"
 import { profileService } from "@/api/services/profile.service"
 import { dashboardService } from "@/api/services/dashboard.service"
@@ -12,13 +13,22 @@ import { useTranslations } from "next-intl"
 import Replenishment from "@/types/replenishment.type";
 import BalanceChart from "@/components/layout/BalanceChart";
 import {useSearchParams} from "next/navigation";
-import {ResetPasswordSchemaType} from "@/api/schemas/auth.schema";
 import {authService} from "@/api/services/Auth.service";
 import {AxiosError} from "axios";
 import {CapturePaymentType} from "@/api/schemas/profile.schema";
 import {useMessageBox} from "@/context/MessageBox/useMessageBox";
 import {useEffect} from "react";
 import Loading from "@/components/layout/Loading/Loading"
+import {
+    TrendingDown,
+    TrendingUp,
+    Ban,
+    Calendar,
+    Gauge,
+    Trophy,
+    CircleDollarSign,
+    LucideIcon,
+} from "lucide-react"
 
 export default function DashboardPage() {
     const t = useTranslations('Dashboard');
@@ -94,15 +104,12 @@ export default function DashboardPage() {
     });
 
     useEffect(() => {
-        console.log("USE")
         const token = searchParams.getAll("token")[1];
 
         if (!token) {
-         console.error("No token found: ", token);
-         return;
+            console.error("No token found: ", token);
+            return;
         }
-
-        console.log(token);
 
         mutate({
             token
@@ -115,6 +122,14 @@ export default function DashboardPage() {
         spendings
             .filter(s => s.category === category)
             .reduce((acc, s) => acc + s.price, 0)
+
+    const groupByCategory = (spendings: Spending[]): { category: string; total: number }[] => {
+        const map = new Map<string, number>()
+        spendings.forEach(s => {
+            map.set(s.category, (map.get(s.category) ?? 0) + s.price)
+        })
+        return Array.from(map.entries()).map(([category, total]) => ({ category, total }))
+    }
 
     const buildBalanceChartData = (replenishments: Replenishment[]): number[] =>
         Array.from({ length: 31 }, (_, i) => i + 1).map(day =>
@@ -146,10 +161,10 @@ export default function DashboardPage() {
     const expensiveCategorySum = expensiveCategory ? sumByCategory(spendingsList, expensiveCategory) : 0
 
     const chartData           = buildChartData(spendingsList)
+    const categoryData        = groupByCategory(spendingsList)
 
-    const latestSpendings = [...spendingsList]
-        .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
-        .slice(0, 5)
+    const spentPercent = salary > 0 ? Math.round((spent / salary) * 1000) / 10 : 0
+    const isProfit = balance >= 0
 
     const todayStr = new Date().toLocaleDateString("en-GB");
 
@@ -163,6 +178,68 @@ export default function DashboardPage() {
         )
     }*/ //todo: вернуть в исход после редизайна
 
+    type CardConfig = {
+        key: string
+        label: string
+        value: string
+        sub: string
+        icon: LucideIcon
+        color: "blue" | "orange" | "purple" | "green" | "light-purple" | "light-green"
+    }
+
+    const cards: CardConfig[] = [
+        {
+            key: "spent",
+            label: "SPENT",
+            value: `${fmt(spent)} (${currency})`,
+            sub: `${spentPercent}% of salary`,
+            icon: TrendingDown,
+            color: "blue",
+        },
+        {
+            key: "dailyLimit",
+            label: "DAILY LIMIT",
+            value: `${fmt(dailylimit)} (${currency})`,
+            sub: "Recomended",
+            icon: Ban,
+            color: "orange",
+        },
+        {
+            key: "untilPayday",
+            label: "UNTIL PAYDAY",
+            value: t('leftUntilPaydayValue', { days: leftUntilPayday }),
+            sub: "From 31 day",
+            icon: Calendar,
+            color: "purple",
+        },
+        {
+            key: "rate",
+            label: "RATE",
+            value: String(expenditureRate),
+            sub: "From your spendings",
+            icon: Gauge,
+            color: "green",
+        },
+        {
+            key: "topCategory",
+            label: "TOP CATEGORY",
+            value: expensiveCategory
+                ? expensiveCategory.toUpperCase()
+                : "—",
+            sub: `Payed ${expensiveCategorySum} (${currency})`,
+            icon: Trophy,
+            color: "light-purple",
+        },
+        {
+            key: "salary",
+            label: "SALARY" /* Salary label */,
+            value: `${fmt(salary)} (${currency})`,
+            sub: "Monthly income" /* Monthly income sub, replace with proper key */,
+            icon: CircleDollarSign,
+            color: "green",
+        },
+    ]
+
     return (
         <section className={styles.main}>
             <header className={styles.header}>
@@ -171,103 +248,50 @@ export default function DashboardPage() {
             </header>
 
             <section className={styles.board}>
-                <div className="">
 
+                <div className={styles.balanceCard}>
+                    <div className={styles.balanceCardTop}>
+                        <p className={styles.balanceLabel}>CURRENT BALANCE</p>
+                        <span className={`${styles.badge} ${isProfit ? styles.badgeUp : styles.badgeDown}`}>
+                            {isProfit ? <TrendingUp size={14} /> : <TrendingDown size={14} />}
+                            {isProfit ? "in profit" : "in loss"}
+                        </span>
+                    </div>
+                    <div className={styles.balanceValue}>
+                        <strong>{fmt(balance)}</strong>
+                        <span>{currency}</span>
+                    </div>
+                    <p className={styles.balanceSub}>
+                        {spentPercent}% of monthly income spent
+                    </p>
                 </div>
+
                 <ul className={styles.cards}>
-                    <li className={`${styles.card} ${styles.dark}`}>
-                        <p>{t('balance')}</p>
-                        <div>
-                            <strong>{balance} ({currency})</strong>
-                            <p>{t('balanceDate', { date: todayStr })}</p>
-                        </div>
-                    </li>
-                    <li className={`${styles.card} ${styles.light}`}>
-                        <p>{t('dailyLimit')}</p>
-                        <div>
-                            <strong>{dailylimit} ({currency})</strong>
-                            <p>{t('dailyLimitSub')}</p>
-                        </div>
-                    </li>
-                    <li className={`${styles.card} ${styles.light}`}>
-                        <p>{t('leftUntilPayday')}</p>
-                        <div>
-                            <strong>{t('leftUntilPaydayValue', { days: leftUntilPayday })}</strong>
-                            <p>{t('leftUntilPaydaySub')}</p>
-                        </div>
-                    </li>
-                    <li className={`${styles.card} ${styles.dark}`}>
-                        <p>{t('expenditureRate')}</p>
-                        <div>
-                            <strong>{expenditureRate}</strong>
-                            <p>{t('expenditureRateSub')}</p>
-                        </div>
-                    </li>
-                    <li className={`${styles.card} ${styles.dark}`}>
-                        <p>{t('expensiveCategory')}</p>
-                        <div>
-                            <strong>
-                                {expensiveCategory
-                                    ? expensiveCategory.charAt(0).toUpperCase() + expensiveCategory.slice(1).toLowerCase()
-                                    : "—"
-                                }
-                            </strong>
-                            <p>{t('expensiveCategorySub', { sum: fmt(expensiveCategorySum), currency, salary: fmt(1) })}</p>
-                        </div>
-                    </li>
-                    <li className={`${styles.card} ${styles.light}`}>
-                        <p>{t('spent')}</p>
-                        <div>
-                            <strong>{fmt(spent)} ({currency})</strong>
-                            <p>{t('spentSub', { salary: fmt(salary), currency })}</p>
-                        </div>
-                    </li>
+                    {cards.map((card) => {
+                        const CardIcon = card.icon
+                        return (
+                            <li
+                                key={card.key}
+                                className={`${styles.card} ${styles[card.color]}`}
+                            >
+                                <span className={styles.cardIcon}>
+                                    <CardIcon size={18} />
+                                </span>
+                                <p className={styles.cardLabel}>{card.label}</p>
+                                <div>
+                                    <strong>{card.value}</strong>
+                                    <p>{card.sub}</p>
+                                </div>
+                            </li>
+                        )
+                    })}
                 </ul>
 
                 <div className={styles.analytics}>
                     <ExpensesChart data={chartData} />
-
-                    <div
-                        className="w-[40%] h-[45vh] rounded-3xl p-6 bg-[#FFFFFF] flex justify-start items-start flex-col gap-6"
-                        style={{ border: "1px solid #E2E4E9" }}
-                    >
-                        <h2 className="text-[1.1rem] font-medium">
-                            {t('expensesByCategory')}
-                        </h2>
-                        <ul
-                            className="w-full flex justify-start items-center flex-col gap-4 flex-1 min-h-0"
-                            style={{ overflowY: "auto" }}
-                        >
-                            {latestSpendings.length === 0 && (
-                                <p className="text-[#65758B] text-sm">{t('noSpendings')}</p>
-                            )}
-                            {latestSpendings.map((s) => (
-                                <li
-                                    key={s.id}
-                                    className="w-full shrink-0 rounded-2xl flex justify-between items-center p-4"
-                                    style={{ border: "1px solid #E2E4E9" }}
-                                >
-                                    <div className="flex justify-between items-start flex-col gap-1">
-                                        <p className="font-medium text-[#65758B] text-sm">
-                                            {new Date(s.date).toLocaleDateString("en-GB", {
-                                                day: "numeric",
-                                                month: "short",
-                                                year: "numeric"
-                                            })}
-                                        </p>
-                                        <h3 className="text-[1.1rem] font-semibold">{s.description}</h3>
-                                        <p className="text-[0.8rem] font-medium text-[#65758B]">
-                                            {s.category.charAt(0).toUpperCase() + s.category.slice(1).toLowerCase()}
-                                        </p>
-                                    </div>
-                                    <p className="text-[1.4rem] font-medium text-[#65758B]">
-                                        -{fmt(s.price)}
-                                    </p>
-                                </li>
-                            ))}
-                        </ul>
-                    </div>
+                    <CategoryChart data={categoryData} noDataLabel={t('noSpendings')} />
                 </div>
+
                 <div className={styles.analytics}>
                     <BalanceChart data={buildBalanceChartData(replenishments?.replenishment ?? [])} />
                 </div>

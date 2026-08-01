@@ -8,30 +8,25 @@
   flex-direction: column;
   align-items: start;
   gap: 20px;
-
+  background: #F8F9FB;
   @media (max-width: 768px) {
     padding: 16px;
     gap: 14px;
   }
 }
 
-
-
 .header {
   display: flex;
   justify-content: start;
   align-items: start;
   flex-direction: column;
-
   h2 {
     font-weight: 600;
     font-size: 1.5rem;
-
     @media (max-width: 768px) {
       font-size: 1.25rem;
     }
   }
-
   p {
     color: #65758b;
   }
@@ -45,23 +40,93 @@
   align-items: start;
   flex-direction: column;
   gap: 25px;
-
   @media (max-width: 768px) {
     gap: 14px;
   }
 
+  // ==== Big balance card ====
+  .balanceCard {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 32px;
+    border-radius: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    color: #FFFFFF;
+    background: linear-gradient(to right, #0F172B, #2F2C69);
+    @media (max-width: 768px) {
+      padding: 20px;
+      border-radius: 18px;
+    }
+  }
+
+  .balanceCardTop {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .balanceLabel {
+    color: #90A1B9;
+    font-size: 1.05rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+  .badgeUp {
+    background: rgba(16, 183, 127, 0.15);
+    color: #34D399;
+  }
+  .badgeDown {
+    background: rgba(239, 68, 68, 0.15);
+    color: #F87171;
+  }
+
+  .balanceValue {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    strong {
+      font-size: 3rem;
+      font-weight: 700;
+      line-height: 1;
+      @media (max-width: 768px) {
+        font-size: 2.2rem;
+      }
+    }
+    span {
+      font-size: 2rem;
+      color: #62748E;
+      font-weight: 500;
+    }
+  }
+
+  .balanceSub {
+    color: #90A1B9;
+    font-size: 1rem;
+  }
+
+  // ==== Small metric cards ====
   .cards {
     width: 100%;
     display: flex;
     justify-content: start;
-    gap: 15px;
-
+    gap: 25px;
     @media (max-width: 1024px) {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 12px;
     }
-
     @media (max-width: 480px) {
       grid-template-columns: 1fr 1fr;
       gap: 10px;
@@ -69,79 +134,108 @@
   }
 
   .card {
+    position: relative;
+    overflow: hidden;
     width: 17%;
-    height: 15.5vh;
+    height: 18vh;
     display: flex;
-    justify-content: space-between;
+    justify-content: center;
     align-items: start;
     flex-direction: column;
+    gap: 6px;
     border-radius: 20px;
-    border: 1px solid #e2e4e9;
     padding: 20px;
     box-sizing: border-box;
+    background: #FFFFFF;
+    box-shadow:
+              0px 1px 4px 0px rgba(0, 0, 0, 0.2);
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+    }
 
     @media (max-width: 1024px) {
       width: 100%;
       height: auto;
-      min-height: 90px;
+      min-height: 110px;
       padding: 14px 16px;
       border-radius: 14px;
-      gap: 8px;
+      gap: 6px;
     }
 
-    &.light {
-      background: #ffffff;
+    .cardIcon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 3.5vh;
+      height: 3.5vh;
+      border-radius: 10px;
+      margin-bottom: 4px;
     }
 
-    &.dark {
-      background: rgb(16 183 127 / 0.1);
-    }
-
-     p {
+    .cardLabel {
       color: #65758B;
-      font-size: 1.1rem;
-      font-weight: 500;
-
-      @media (max-width: 768px) {
-        font-size: 0.8rem;
-      }
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
     }
 
     div {
       strong {
-        font-size: 1.5rem;
-        font-weight: 600;
-
+        font-size: 1.4rem;
+        font-weight: 700;
         @media (max-width: 768px) {
-          font-size: 1.2rem;
+          font-size: 1.15rem;
         }
       }
-
       p {
-        font-size: 0.8rem;
+        font-size: 0.85rem;
         font-weight: 500;
-
+        color: #90A1B9;
         @media (max-width: 768px) {
-          font-size: 0.72rem;
+          font-size: 0.7rem;
         }
       }
     }
-  }
 
+    &.blue {
+      &::before { background: #0EA5E9; }
+      .cardIcon { background: rgb(14 165 233 / 0.15); color: #0EA5E9; }
+    }
+    &.orange {
+      &::before { background: #F59E0B; }
+      .cardIcon { background: rgb(245 158 11 / 0.15); color: #F59E0B; }
+    }
+    &.purple {
+      &::before { background: #8B5CF6; }
+      .cardIcon { background: rgb(139 92 246 / 0.15); color: #8B5CF6; }
+    }
+    &.green {
+      &::before { background: #10B981; }
+      .cardIcon { background: rgb(16 185 129 / 0.15); color: #10B981; }
+    }
+    &.light-purple {
+      &::before { background: #6366F1; }
+      .cardIcon { background: rgb(99 102 241 / 0.15); color: #6366F1; }
+    }
+  }
 
   .analytics {
     width: 100%;
     display: flex;
     justify-content: start;
-    align-items: start;
+    align-items: stretch;
     gap: 25px;
-
     @media (max-width: 900px) {
       flex-direction: column;
       gap: 14px;
     }
-
-    // Override Tailwind inline w-[50%] / w-[40%] on mobile
     > * {
       @media (max-width: 900px) {
         width: 100% !important;
@@ -159,7 +253,7 @@
     color: #898989;
     font-weight: 500;
     strong {
-      color:#6A7181;
+      color: #6A7181;
     }
   }
 }

@@ -27,8 +27,8 @@ export default function ExpensesChart({ data }: ExpensesChartProps) {
             {
                 label: "Expenses",
                 data: data ?? new Array(31).fill(0),
-                borderColor: "#10B981",
-                backgroundColor: "rgba(16, 185, 129, 0.1)",
+                borderColor: "#6467F2",
+                backgroundColor: "rgb(100 103 242 / 0.1)",
                 borderWidth: 3,
                 tension: 0.4,
                 fill: true,
@@ -45,9 +45,9 @@ export default function ExpensesChart({ data }: ExpensesChartProps) {
             legend: { display: false },
             tooltip: {
                 enabled: true,
-                backgroundColor: "#18181B",
-                titleColor: "#FFFFFF",
-                bodyColor: "#FFFFFF",
+                backgroundColor: "#FFFFFF",
+                titleColor: "#000000",
+                bodyColor: "#6467F2",
                 padding: 12,
                 cornerRadius: 12,
                 displayColors: false,
@@ -74,7 +74,10 @@ export default function ExpensesChart({ data }: ExpensesChartProps) {
             className="w-[50%] h-[45vh] rounded-3xl p-6 bg-[#FFFFFF] flex justify-start items-start flex-col gap-6"
             style={{ border: "1px solid #E2E4E9" }}
         >
-            <h2 className="text-[1.1rem] font-medium">Expenses by day</h2>
+            <div>
+                <h2 className="text-[1.1rem] font-medium">Expenses by day</h2>
+                <p className="text-[#90A1B9] text-sm font-medium">Spending trends this month</p>
+            </div>
             <div className="w-full flex-1 min-h-0">
                 <Line data={chartData} options={options} />
             </div>

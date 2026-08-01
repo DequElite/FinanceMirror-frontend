@@ -27,8 +27,8 @@ export default function BalanceChart({ data }: BalanceChartProps) {
             {
                 label: "Balance Updates",
                 data: data ?? new Array(31).fill(0),
-                borderColor: "#10B981",
-                backgroundColor: "rgba(16, 185, 129, 0.1)",
+                borderColor: "#6467F2",
+                backgroundColor: "rgb(100 103 242 / 0.1)",
                 borderWidth: 3,
                 tension: 0.4,
                 fill: true,
@@ -74,7 +74,10 @@ export default function BalanceChart({ data }: BalanceChartProps) {
             className="w-[50%] h-[45vh] rounded-3xl p-6 bg-[#FFFFFF] flex justify-start items-start flex-col gap-6"
             style={{ border: "1px solid #E2E4E9" }}
         >
-            <h2 className="text-[1.1rem] font-medium">Balance changing by day</h2>
+            <div>
+                <h2 className="text-[1.1rem] font-medium">Balance adjustment</h2>
+                <p className="text-[#90A1B9] text-sm font-medium">Dynamics for the period</p>
+            </div>
             <div className="w-full flex-1 min-h-0">
                 <Line data={chartData} options={options} />
             </div>
