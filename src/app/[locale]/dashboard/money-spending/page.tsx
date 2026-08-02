@@ -2,6 +2,7 @@
 
 import { useState } from "react"
 import styles from "@/app/[locale]/dashboard/styles.module.scss"
+import spendingStyles from "./spending.module.scss"
 import Button from "@/components/ui/Button"
 import Input, { SelectInput } from "@/components/ui/Input"
 import { CreateSpendingSchema, CreateSpendingSchemaType, DeleteSpendingSchemaType } from "@/api/schemas/spending.schema"
@@ -17,6 +18,7 @@ import Profile from "@/types/profile.type"
 import { queryClient } from "@/app/providers"
 import { useTranslations } from "next-intl"
 import {useMessageBox} from "@/context/MessageBox/useMessageBox";
+import { LayoutGrid, Tag, Trash2 } from "lucide-react"
 
 export default function MoneySpendingPage() {
     const t = useTranslations('MoneySpending')
@@ -51,7 +53,6 @@ export default function MoneySpendingPage() {
     const { mutate, isPending } = useMutation({
         mutationFn: (data: CreateSpendingSchemaType) => spendingService.create(data),
         onSuccess: (data: CreateSpendingResponse) => {
-            console.debug(data)
             queryClient.invalidateQueries({ queryKey: ["spendings"] })
         },
         onError: (err: AxiosError) => {
@@ -74,9 +75,7 @@ export default function MoneySpendingPage() {
     const { mutate: deleteMutation } = useMutation({
         mutationFn: (data: DeleteSpendingSchemaType) => spendingService.delete(data),
         onSuccess: (data) => {
-            console.debug(data)
             queryClient.invalidateQueries({ queryKey: ["spendings"] })
-
         },
         onError: (err: AxiosError) => {
             console.error("MoneySpendingPage (delete) error: ", err)
@@ -108,49 +107,45 @@ export default function MoneySpendingPage() {
                 <header className={styles.header} style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center", width: "100%" }}>
                     <div>
                         <h2>{t('title')}</h2>
-                        <p>{new Date().toLocaleDateString("en-GB", { month: "long", year: "numeric" })}</p>
+                        <p>{t('subtitle') ?? "Record your daily expenses"}</p>
                     </div>
-                    <div className="w-[15%] max-[700px]:w-[40%]">
-                        <Button
-                            text={t('addButton')}
-                            onClick={() => setOpen(true)}
-                            disabled={false}
-                            type="button"
-                        />
-                    </div>
+                    <button
+                        className={spendingStyles.addButton}
+                        onClick={() => setOpen(true)}
+                        type="button"
+                    >
+                        <LayoutGrid size={16} />
+                        {t('addButton')}
+                    </button>
                 </header>
 
                 {spendings?.spendings && (
-                    <ul className="w-full flex justify-start items-center flex-col gap-4">
+                    <ul className={spendingStyles.list}>
                         {spendings.spendings.map(spending => (
-                            <li
-                                key={spending.id}
-                                className="w-full shrink-0 rounded-2xl flex justify-between items-center p-4"
-                                style={{ boxShadow: "0 0 50px rgb(0 0 0 / 0.15)" }}
-                            >
-                                <div className="flex justify-between items-start flex-col gap-1">
-                                    <p className="font-medium text-[#65758B] text-sm">{spending.date}</p>
-                                    <h3 className="text-[1.1rem] font-semibold">{spending.description}</h3>
-                                    <p className="text-[0.8rem] font-medium text-[#65758B]">{spending.category}</p>
+                            <li key={spending.id} className={spendingStyles.row}>
+                                <span className={spendingStyles.tagIcon}>
+                                    <Tag size={18} />
+                                </span>
+
+                                <div className={spendingStyles.info}>
+                                    <span className={spendingStyles.name}>{spending.description}</span>
+                                    <p>
+                                        {spending.category}
+                                    </p>
                                 </div>
 
-                                <div className="flex items-center gap-3">
-                                    <p className="text-[1.4rem] font-medium text-[#65758B]">
-                                        -{spending.price} ({currency})
-                                    </p>
+                                <div className={spendingStyles.right}>
+                                    <span className={spendingStyles.date}>{spending.date}</span>
+                                    <span className={spendingStyles.price}>
+                                        ${spending.price.toFixed ? spending.price.toFixed(2) : spending.price},00
+                                    </span>
                                     <button
                                         onClick={() => deleteMutation({ id: spending.id })}
-                                        className="p-2 rounded-xl text-[#65758B] hover:text-red-500 hover:bg-red-50 transition-colors duration-200 cursor-pointer"
+                                        className={spendingStyles.deleteButton}
                                         type="button"
                                         aria-label="Delete spending"
                                     >
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                                            <polyline points="3 6 5 6 21 6" />
-                                            <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
-                                            <path d="M10 11v6" />
-                                            <path d="M14 11v6" />
-                                            <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" />
-                                        </svg>
+                                        <Trash2 size={16} />
                                     </button>
                                 </div>
                             </li>
