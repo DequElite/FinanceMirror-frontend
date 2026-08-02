@@ -50,7 +50,7 @@ export default function CategoryChart({ data = [], noDataLabel }: CategoryChartP
 
     return (
         <div
-            className="w-[40%] h-[45vh] rounded-3xl p-6 bg-[#FFFFFF] flex justify-start items-start flex-col gap-6"
+            className="w-[40%] h-[45vh] rounded-3xl p-6 bg-[#FFFFFF] flex justify-start items-start flex-col gap-6 shadow-[0_1px_4px_rgba(0,0,0,0.1)]"
             style={{ border: "1px solid #E2E4E9" }}
         >
             <div>

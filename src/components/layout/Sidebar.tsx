@@ -15,7 +15,7 @@ export default function Sidebar() {
 
     const navItems: NavItem[] = [
         { label: t('dashboard'),     href: "/dashboard",               icon: LayoutDashboard },
-        { label: t('weeklyReport'),  href: "/dashboard/weekly-report", icon: FileBarChart },
+        { label: "Reports",  href: "/dashboard/weekly-report", icon: FileBarChart },
         { label: t('moneySpending'), href: "/dashboard/money-spending",icon: Wallet },
         { label: "Balance", href: "/dashboard/balance",  icon: TrendingUp },
         { label: "Profile", href: "/dashboard/profile",  icon: User },

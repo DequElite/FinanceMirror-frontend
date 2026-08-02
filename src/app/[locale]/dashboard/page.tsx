@@ -79,6 +79,7 @@ export default function DashboardPage() {
                 expenditure_rate: true,
                 weekly_spending: true,
                 expensive_category: true,
+                finance_result: true
             }
         })
     })
@@ -164,7 +165,7 @@ export default function DashboardPage() {
     const categoryData        = groupByCategory(spendingsList)
 
     const spentPercent = salary > 0 ? Math.round((spent / salary) * 1000) / 10 : 0
-    const isProfit = balance >= 0
+    const isProfit = (dashboard?.latest_report?.financeResult ?? "").toLowerCase().includes("+")
 
     const todayStr = new Date().toLocaleDateString("en-GB");
 

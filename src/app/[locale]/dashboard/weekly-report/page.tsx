@@ -1,7 +1,7 @@
 'use client'
 
 import styles from "@/app/[locale]/dashboard/styles.module.scss"
-import Button from "@/components/ui/Button"
+import reportStyles from "./reports.module.scss"
 import {useMutation, useQuery} from "@tanstack/react-query"
 import Profile from "@/types/profile.type"
 import { profileService } from "@/api/services/profile.service"
@@ -14,6 +14,7 @@ import {useTranslations} from "next-intl";
 import {ReportType} from "@/types/report.type";
 import {useMessageBox} from "@/context/MessageBox/useMessageBox";
 import {queryClient} from "@/app/providers";
+import { FileBarChart, Sparkles, TrendingUp, TrendingDown } from "lucide-react"
 
 export default function WeeklyReportPage() {
     const t = useTranslations('WeeklyReport');
@@ -65,9 +66,7 @@ export default function WeeklyReportPage() {
     const { mutate: createReport, isPending } = useMutation({
         mutationFn: () => reportService.create(),
         onSuccess: () => {
-            console.debug("Create Report");
             queryClient.invalidateQueries({ queryKey: ["reports"] })
-
         },
         onError: (err: AxiosError) => {
             console.error("WeeklyReportPage create report error:", err)
@@ -91,170 +90,134 @@ export default function WeeklyReportPage() {
         }
     })
 
-
     const sumByCategory = (spendings: Spending[], category: string) => {
         return spendings
             .filter(s => s.category === category)
             .reduce((acc, s) => acc + s.price, 0)
     }
 
-    const fmt = (n: number) =>  {
-        return n.toLocaleString("uk-UA");
-    }
+    const fmt = (n: number) => n.toLocaleString("uk-UA")
 
     const reportsList = (reports?.reports ?? []).slice().reverse();
 
-    const salary         = profile?.monthSalary ?? 0
-    const currency         = profile?.currency ?? 0
+    const salary       = profile?.monthSalary ?? 0
+    const currency     = profile?.currency ?? ""
 
-    const spendingsList      = spendings?.spendings ?? []
-
-    console.debug(reports)
+    const spendingsList = spendings?.spendings ?? []
 
     return (
-        <>
-            <section className={styles.main}>
-                <header
-                    className={styles.header}
-                    style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center", width: "100%" }}
+        <section className={styles.main}>
+            <header
+                className={styles.header}
+                style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center", width: "100%" }}
+            >
+                <div>
+                    <h2>{"Reports"}</h2>
+                    <p>{"Analytics and AI-reports"}</p>
+                </div>
+                <button
+                    className={reportStyles.aiButton}
+                    onClick={() => createReport()}
+                    disabled={isPending}
                 >
-                    <div>
-                        <h2>{t('title')}</h2>
-                        <p>{t('subtitle')}</p>
-                    </div>
-                    <div className="w-[15%] max-[700px]:w-[40%]">
-                        <Button
-                            text={
-                                isPending
-                                    ? t('creatingButton')
-                                    : t('createButton')
-                            }
-                            onClick={() => createReport()}
-                            disabled={isPending}
-                        />
-                    </div>
-                </header>
+                    <Sparkles size={16} />
+                    Create Ai - report
+                </button>
+            </header>
 
-                <ul className="w-full flex justify-start items-center flex-col gap-4">
-                    {
-                        reportsList.map(report => (
-                            <li
-                                key={report.id}
-                                className="w-full shrink-0 rounded-2xl flex justify-start flex-col items-start p-4 gap-6"
-                                style={{ boxShadow: "0 0 50px rgb(0 0 0 / 0.15)" }}
-                            >
-                                <div className="flex justify-between items-start flex-col gap-1">
-                                    <h3 className="text-[1.1rem] font-semibold">
-                                        {report.type} {t('reportWord')}
-                                    </h3>
-                                    <p className="font-medium text-[#65758B] text-sm">
+            <ul className={reportStyles.reportList}>
+                {reportsList.map(report => {
+                    const isAi = report.type === ReportType.AI
+                    const isProfit = (report.financeResult ?? "").toLowerCase().includes("+")
+
+                    return (
+                        <li key={report.id} className={reportStyles.reportCard}>
+                            <div className={reportStyles.reportHeader}>
+                                <span className={`${reportStyles.reportIcon} ${isAi ? reportStyles.aiIcon : reportStyles.systemIcon}`}>
+                                    {isAi ? <Sparkles size={18} /> : <FileBarChart size={18} />}
+                                </span>
+                                <div>
+                                    <h3>{isAi ? "AI-Report" : "System Report"}</h3>
+                                    <p>
                                         For {report?.created_at
-                                            ? new Date(report.created_at).toLocaleDateString("uk-UA")
-                                            : "—"
-                                        }
+                                        ? new Date(report.created_at).toLocaleDateString("uk-UA")
+                                        : "—"
+                                    }
                                     </p>
                                 </div>
+                            </div>
 
-                                <div className={styles.board}>
-                                    <ul className={styles.cards}>
-                                        <li className={`${styles.card} ${styles.dark}`}>
-                                            <p>{t('spentPerWeek')}</p>
-                                            <div>
-                                                <strong>{fmt(report.weeklySpending)} ({currency})</strong>
-                                                <p>{t('spentFrom', { salary: fmt(salary), currency })}</p>
-                                            </div>
-                                        </li>
-
-                                        <li className={`${styles.card} ${styles.dark}`}>
-                                            <p>{t('mostExpensiveCategory')}</p>
-                                            <div>
-                                                <strong>
-                                                    {report.expensiveCategory
-                                                        ? report.expensiveCategory.charAt(0).toUpperCase() + report.expensiveCategory.slice(1).toLowerCase()
-                                                        : t('empty')
-                                                    }
-                                                </strong>
-                                                <p>{t('paid')} {fmt(report.expensiveCategory
-                                                    ? sumByCategory(spendingsList, report.expensiveCategory)
-                                                    : 0)} {t('from')} {report.weeklySpending}</p>
-                                            </div>
-                                        </li>
-
-                                        <li className={`${styles.card} ${styles.dark}`}>
-                                            <p>{t('spentPercent')}</p>
-                                            <div>
-                                                <strong>{report.spentPercentOfSalary}%</strong>
-                                                <p>{t('spentPercentSub')}</p>
-                                            </div>
-                                        </li>
-                                        <li className={`${styles.card} ${styles.dark}`}>
-                                            <p>{"Finance Result"}</p>
-                                            <div>
-                                                <strong>{report.financeResult}</strong>
-                                                <p>{"For current report"}</p>
-                                            </div>
-                                        </li>
-                                    </ul>
-
-                                    <ul className={styles.cards}>
-                                        <li className={`${styles.card} ${styles.light}`}>
-                                            <p>{t('averageSpending')}</p>
-                                            <div>
-                                                <strong>{report.averageDailySpending} ({currency})</strong>
-                                                <p>{t('averageSpendingSub')}</p>
-                                            </div>
-                                        </li>
-
-                                        <li className={`${styles.card} ${styles.light}`}>
-                                            <p>{t('dailyLimit')}</p>
-                                            <div>
-                                                <strong>{report.dailyLimit} ({currency})</strong>
-                                                <p>{t('dailyLimitSub')}</p>
-                                            </div>
-                                        </li>
-
-                                        <li className={`${styles.card} ${styles.light}`}>
-                                            <p>{t('balance')}</p>
-                                            <div>
-                                                <strong>{report.reportBalance} ({currency})</strong>
-                                                <p>{t('balanceSub', { date: new Date().toLocaleDateString("en-GB") })}</p>
-                                            </div>
-                                        </li>
-                                    </ul>
+                            <div className={reportStyles.metaGrid}>
+                                <div className={reportStyles.metaItem}>
+                                    <p>{t('spentPerWeek')}</p>
+                                    <strong>{fmt(report.weeklySpending)} ({currency})</strong>
                                 </div>
+                                <div className={reportStyles.metaItem}>
+                                    <p>{t('mostExpensiveCategory')}</p>
+                                    <strong>
+                                        {report.expensiveCategory
+                                            ? report.expensiveCategory.charAt(0).toUpperCase() + report.expensiveCategory.slice(1).toLowerCase()
+                                            : t('empty')
+                                        }
+                                    </strong>
+                                </div>
+                                <div className={reportStyles.metaItem}>
+                                    <p>{t('spentPercent')}</p>
+                                    <strong>{report.spentPercentOfSalary}%</strong>
+                                </div>
+                                <div className={reportStyles.metaItem}>
+                                    <p>{t('dailyLimit')}</p>
+                                    <strong>{fmt(report.dailyLimit)} ({currency})</strong>
+                                </div>
+                                <div className={reportStyles.metaItem}>
+                                    <p>{t('dailyLimit')}</p>
+                                    <strong>{fmt(report.dailyLimit)} ({currency})</strong>
+                                </div>
+                                <div className={reportStyles.metaItem}>
+                                    <p>{t('averageSpending')}</p>
+                                    <strong>{fmt(report.averageDailySpending)} ({currency})</strong>
+                                </div>
+                            </div>
 
-                                {
-                                    report.type == ReportType.AI && (
-                                        <div className={styles.analyzed}>
-                                            {report?.expenditureRate && (
-                                                <p>
-                                                    <strong>{t('expenditureRate')}:</strong>
-                                                    {"  "}
-                                                    {report.expenditureRate}
-                                                </p>
-                                            )}
-                                            {report?.leakProblem && (
-                                                <p>
-                                                    <strong>{t('leakProblem')}:</strong>
-                                                    {"  "}
-                                                    {report.leakProblem}
-                                                </p>
-                                            )}
-                                            {report?.advice && (
-                                                <p>
-                                                    <strong>{t('advice')}:</strong>
-                                                    {"  "}
-                                                    {report.advice}
-                                                </p>
-                                            )}
+                            {isAi && (
+                                <div className={reportStyles.insights}>
+                                    {report?.expenditureRate && (
+                                        <div className={reportStyles.insightBlock}>
+                                            <strong>{t('expenditureRate')}. </strong>
+                                            {report.expenditureRate}
                                         </div>
-                                    )
-                                }
-                            </li>
-                        ))
-                    }
-                </ul>
-            </section>
-        </>
+                                    )}
+                                    {report?.leakProblem && (
+                                        <div className={reportStyles.insightBlock}>
+                                            <strong>{t('leakProblem')}. </strong>
+                                            {report.leakProblem}
+                                        </div>
+                                    )}
+                                    {report?.advice && (
+                                        <div className={reportStyles.insightBlock}>
+                                            <strong>{t('advice')}. </strong>
+                                            {report.advice}
+                                        </div>
+                                    )}
+                                </div>
+                            )}
+
+                            <div className={reportStyles.footer}>
+                                <div className={reportStyles.financeResult}>
+                                    <p>{t('financeResult') ?? "Finance result"}</p>
+                                    <span className={isProfit ? reportStyles.up : reportStyles.down}>
+                                        {isProfit ? <TrendingUp size={14} /> : <TrendingDown size={14} />}
+                                        {report.financeResult}
+                                    </span>
+                                </div>
+                                <p className={reportStyles.balance}>
+                                    {t('balance')}: <strong>{fmt(report.reportBalance)} ({currency})</strong>
+                                </p>
+                            </div>
+                        </li>
+                    )
+                })}
+            </ul>
+        </section>
     )
 }
