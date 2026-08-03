@@ -137,7 +137,7 @@ export default function MoneySpendingPage() {
                                 <div className={spendingStyles.right}>
                                     <span className={spendingStyles.date}>{spending.date}</span>
                                     <span className={spendingStyles.price}>
-                                        ${spending.price.toFixed ? spending.price.toFixed(2) : spending.price},00
+                                        {spending.price } ({profile?.currency})
                                     </span>
                                     <button
                                         onClick={() => deleteMutation({ id: spending.id })}

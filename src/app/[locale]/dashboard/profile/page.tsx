@@ -1,7 +1,6 @@
 "use client"
 
-import styles from "@/app/[locale]/dashboard/styles.module.scss"
-import Button from "@/components/ui/Button";
+import profileStyles from "./profile.module.scss"
 import {useMutation, useQuery} from "@tanstack/react-query";
 import {ForgotPasswordSchemaType} from "@/api/schemas/auth.schema";
 import {authService} from "@/api/services/Auth.service";
@@ -10,6 +9,8 @@ import {useMessageBox} from "@/context/MessageBox/useMessageBox";
 import Profile from "@/types/profile.type";
 import {profileService} from "@/api/services/profile.service";
 import {SubscriptionStatus, SubscriptionType} from "@/types/Subscription.type";
+import { Crown, Mail, Sparkles } from "lucide-react"
+import Button from "@/components/ui/Button";
 
 export default function ProfilePage() {
     const {addMessageBox} = useMessageBox();
@@ -49,7 +50,6 @@ export default function ProfilePage() {
     const {mutate: subscriptionMutate, isPending: subscriptionIsPending} = useMutation({
         mutationFn: () => profileService.createPayment(),
         onSuccess: (data: any) => {
-            console.log(data);
             window.location.href = data;
         },
         onError: (err: AxiosError) => {
@@ -67,10 +67,14 @@ export default function ProfilePage() {
     const subscription = profile?.subscription ?? null;
     const email = profile?.email ?? "";
 
+    const isExpired = subscription?.status === SubscriptionStatus.EXPIRED;
+    const isActive = subscription?.status === SubscriptionStatus.ACTIVE;
+
+    const fmtDate = (date?: string) =>
+        date ? new Date(date).toLocaleDateString("en-GB", { day: "2-digit", month: "2-digit", year: "numeric" }) : "—"
+
     const handleResetPassword = () => {
-        mutate({
-            email
-        });
+        mutate({ email });
     }
 
     const handleUpdateSubscription = () => {
@@ -78,48 +82,72 @@ export default function ProfilePage() {
     }
 
     return (
-        <>
-            <section className={styles.main}>
-                <header className={styles.header} style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center", width: "100%" }}>
-                    <div>
-                        <h2>Profile</h2>
-                        <p>{new Date().toLocaleDateString("en-GB", { month: "long", year: "numeric" })}</p>
-                    </div>
-                </header>
-                <section className={styles.board}>
-                    <ul className={styles.cards}>
-                        <li className={`${styles.card} ${styles.light}`}>
-                            <p>Reset password</p>
-                            <div>
-                                <Button
-                                    text={"Reset"}
-                                    onClick={() => handleResetPassword()}
-                                    disabled={isPending}
-                                    type="button"
-                                />
-                                <p>Press button to receive an email</p>
-                            </div>
-                        </li>
-                        <li className={`${styles.card} ${styles.light}`}>
-                            <p>Your subscription</p>
-                            <div>
-                                {
-                                    subscription?.status == SubscriptionStatus.EXPIRED
-                                        ? <Button
-                                            text={"Upgrade"}
-                                            onClick={() => handleUpdateSubscription()}
-                                            disabled={subscriptionIsPending}
-                                            type="button"
-                                        />
-                                        : <strong>{subscription?.type ?? SubscriptionType.TRIAL}</strong>
-                                }
-                                <p>To {subscription?.expires_at}</p>
-                            </div>
-                        </li>
-                    </ul>
+        <section className={profileStyles.main}>
+            <header className={profileStyles.header}>
+                <h2>Profile</h2>
+            </header>
 
-                </section>
-            </section>
-        </>
+            <div className={profileStyles.panel}>
+                <div className={profileStyles.panelTitle}>
+                    <Crown size={20} className={profileStyles.crownIcon} />
+                    <h3>Subscription</h3>
+                </div>
+
+                <div className={profileStyles.row}>
+                    <span className={profileStyles.rowLabel}>Type</span>
+                    <span className={profileStyles.typeBadge}>
+                        {subscription?.type ?? SubscriptionType.TRIAL}
+                    </span>
+                </div>
+
+                <div className={profileStyles.row}>
+                    <span className={profileStyles.rowLabel}>Expires</span>
+                    <span className={profileStyles.rowValue}>
+                        {fmtDate(subscription?.expires_at)}
+                    </span>
+                </div>
+
+                <div className={profileStyles.row}>
+                    <span className={profileStyles.rowLabel}>Status</span>
+                    <span className={isActive ? profileStyles.statusActive : profileStyles.statusExpired}>
+                        {subscription?.status ?? "—"}
+                    </span>
+                </div>
+
+                {isExpired && (
+                    <div className={profileStyles.upgradeCta}>
+                        <div className={profileStyles.upgradeCtaIcon}>
+                            <Sparkles size={18} />
+                        </div>
+                        <div className={profileStyles.upgradeCtaText}>
+                            <strong>Your subscription has expired</strong>
+                            <p>Renew now to keep tracking your finances without interruption</p>
+                        </div>
+                        <button
+                            className={profileStyles.upgradeButton}
+                            onClick={handleUpdateSubscription}
+                            disabled={subscriptionIsPending}
+                            type="button"
+                        >
+                            {subscriptionIsPending ? "Processing…" : "Upgrade — $5 / 30 days"}
+                        </button>
+                    </div>
+                )}
+            </div>
+
+            <div className={profileStyles.panel}>
+                <div className={profileStyles.panelTitle}>
+                    <Mail size={20} className={profileStyles.mailIcon} />
+                    <h3>Reset password</h3>
+                </div>
+
+                <Button
+                    text={"Send email"}
+                    onClick={() => handleResetPassword()}
+                    disabled={isPending}
+                    type="button"
+                />
+            </div>
+        </section>
     )
 }

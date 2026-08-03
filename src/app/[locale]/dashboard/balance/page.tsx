@@ -1,6 +1,7 @@
 'use client'
 
 import styles from "@/app/[locale]/dashboard/styles.module.scss"
+import balanceStyles from "./balance.module.scss"
 import { SubmitHandler, useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { UpdateBalanceSchema, UpdateBalanceSchemaType } from "@/api/schemas/profile.schema"
@@ -16,9 +17,8 @@ import { useTranslations } from "next-intl"
 import {useState} from "react";
 import {UPDATE_BALANCE_TYPE_OPTIONS} from "@/types/balanceUpdate.enum";
 import {useMessageBox} from "@/context/MessageBox/useMessageBox";
+import { Wallet, TrendingUp, LayoutGrid } from "lucide-react"
 
-
-//todo: доделать получение
 export default function BalancePage() {
     const t = useTranslations('Balance')
     const [open, setOpen] = useState(false)
@@ -54,7 +54,6 @@ export default function BalancePage() {
     const { mutate, isPending } = useMutation({
         mutationFn: (data: UpdateBalanceSchemaType) => profileService.updateBalance(data),
         onSuccess: (data: CreateSpendingResponse) => {
-            console.debug(data)
             queryClient.invalidateQueries({ queryKey: ["spendings", "profile"] })
 
             addMessageBox({
@@ -83,6 +82,12 @@ export default function BalancePage() {
         mutate(values)
     }
 
+    const fmt = (n: number) =>
+        n.toLocaleString("uk-UA", { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+
+    const fmtDate = (date: string) =>
+        new Date(date).toLocaleDateString("en-GB", { day: "2-digit", month: "2-digit", year: "numeric" })
+
     const salary   = profile?.monthSalary ?? 0
     const currency = profile?.currency ?? ""
     const balance  = profile?.balance ?? 0
@@ -93,56 +98,58 @@ export default function BalancePage() {
                 <header className={styles.header} style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center", width: "100%" }}>
                     <div>
                         <h2>{t('title')}</h2>
-                        <p>{new Date().toLocaleDateString("en-GB", { month: "long", year: "numeric" })}</p>
+                        <p>{"Salary and replenishments"}</p>
                     </div>
-                    <div className="w-[15%] max-[700px]:w-[40%]">
-                        <Button
-                            text={"Update"}
-                            onClick={() => setOpen(true)}
-                            disabled={false}
-                            type="button"
-                        />
-                    </div>
+                    <button
+                        className={balanceStyles.addButton}
+                        onClick={() => setOpen(true)}
+                        type="button"
+                    >
+                        <LayoutGrid size={16} />
+                        {t('updateButton') ?? "Update"}
+                    </button>
                 </header>
 
-                <section className={styles.board}>
-                    <ul className={styles.cards}>
-                        <li className={`${styles.card} ${styles.dark}`}>
-                            <p>{t('currentBalance')}</p>
-                            <div>
-                                <strong>{balance} ({currency})</strong>
-                                <p>{t('currentBalanceNow')}</p>
-                            </div>
-                        </li>
-                        <li className={`${styles.card} ${styles.light}`}>
-                            <p>{t('salary')}</p>
-                            <div>
-                                <strong>{salary} ({currency})</strong>
-                                <p>{t('salaryEveryMonth')}</p>
-                            </div>
-                        </li>
-                    </ul>
+                <div className={balanceStyles.summary}>
+                    <div className={balanceStyles.balanceCard}>
+                        <div className={balanceStyles.summaryLabel}>
+                            <Wallet size={18} />
+                            {t('currentBalance')}
+                        </div>
+                        <strong className={balanceStyles.summaryValue}>
+                            {fmt(balance)} ({profile?.currency})
+                        </strong>
+                    </div>
 
-                </section>
+                    <div className={balanceStyles.salaryCard}>
+                        <div className={balanceStyles.summaryLabel}>
+                            <TrendingUp size={18} />
+                            {t('salary')}
+                        </div>
+                        <strong className={balanceStyles.summaryValue}>
+                            ${fmt(salary)}
+                        </strong>
+                    </div>
+                </div>
 
                 {replenishments?.replenishment && (
-                    <ul className="w-full flex justify-start items-center flex-col gap-4">
+                    <ul className={balanceStyles.list}>
                         {replenishments.replenishment.map(replenishment => (
-                            <li
-                                key={replenishments.id}
-                                className="w-full shrink-0 rounded-2xl flex justify-between items-center p-4"
-                                style={{ boxShadow: "0 0 50px rgb(0 0 0 / 0.15)" }}
-                            >
-                                <div className="flex justify-between items-start flex-col gap-1">
-                                    <p className="font-medium text-[#65758B] text-sm">{new Date(replenishment.date).toLocaleDateString()}</p>
-                                    <h3 className="text-[1.1rem] font-semibold">{replenishment.description}</h3>
-                                    <p className="text-[0.8rem] font-medium text-[#65758B]">{replenishment.type}</p>
+                            <li key={replenishment.id} className={balanceStyles.row}>
+                                <span className={balanceStyles.tagIcon}>
+                                    <TrendingUp size={18} />
+                                </span>
+
+                                <div className={balanceStyles.info}>
+                                    <span className={balanceStyles.name}>{replenishment.type}</span>
+                                    <p className={balanceStyles.type}>{replenishment.description}</p>
                                 </div>
 
-                                <div className="flex items-center gap-3">
-                                    <p className="text-[1.4rem] font-medium text-[#65758B]">
-                                        +{replenishment.amount} ({currency})
-                                    </p>
+                                <div className={balanceStyles.right}>
+                                    <span className={balanceStyles.date}>{replenishment.date.toLocaleString()}</span>
+                                    <span className={balanceStyles.amount}>
+                                        +{fmt(replenishment.amount)} ({profile?.currency})
+                                    </span>
                                 </div>
                             </li>
                         ))}
@@ -227,33 +234,3 @@ export default function BalancePage() {
         </>
     )
 }
-
-/*<form
-                    className="
-                        w-[90vw] max-w-[420px]
-                        bg-white rounded-3xl
-                        p-7 flex flex-col gap-2
-                        shadow-2xl
-                    "
-                    onSubmit={handleSubmit(onSubmit)}
-                >
-                    <h2 className="text-[1.2rem] font-semibold text-center mb-2">
-                        {t('formTitle')}
-                    </h2>
-
-                    <Input
-                        type="number"
-                        label={t('amountLabel')}
-                        placeholder={t('amountPlaceholder')}
-                        isError={!!errors.amount}
-                        errorText={typeof errors.amount?.message === 'string' ? errors.amount.message : ''}
-                        {...register('amount')}
-                    />
-
-                    <Button
-                        text={t('updateButton')}
-                        onClick={() => {}}
-                        disabled={isPending}
-                        type="submit"
-                    />
-                </form>*/

@@ -7,6 +7,9 @@ import { useState } from "react"
 import { useTranslations } from "next-intl"
 import LocaleSwitcher from "@/components/layout/LocaleSwitcher";
 import { LayoutDashboard, FileBarChart, Wallet, TrendingUp, User, LucideIcon } from "lucide-react";
+import {useQuery} from "@tanstack/react-query";
+import {profileService} from "@/api/services/profile.service";
+import Profile from "@/types/profile.type";
 
 export default function Sidebar() {
     const pathname = usePathname()
@@ -87,7 +90,7 @@ function SidebarContent({ pathname, navItems, onNavigate }: {
                 <Image src="/FinanceMirror_Logo_no_bg.png" alt="fmi" width={60} height={60} />
                 <div>
                     <h1 className="font-semibold text-[1.3rem] text-[#FFFFFF]">FinanceMirror</h1>
-                    <p className="text-[#90A1B9] -mt-1 text-[0.9rem]">PREMIUM 31.07.2026</p>
+                    <p className="text-[#90A1B9] -mt-1 text-[0.9rem]">Your personal finance tracker</p>
                 </div>
             </header>
 

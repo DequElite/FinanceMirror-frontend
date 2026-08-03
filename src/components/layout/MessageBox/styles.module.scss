@@ -4,77 +4,117 @@
     left: 99%;
     transform: translate(-100%, 0%);
     z-index: 9999;
-
     width: 23%;
-    height: 95vh;
-
     display: flex;
     justify-content: start;
     align-items: start;
     flex-direction: column;
-    gap: 10px;
-
+    gap: 12px;
     pointer-events: none;
-
     @media (max-width: 900px) {
         width: 50%;
-
     }
-
     @media (max-width: 600px) {
         width: 90%;
-
     }
 }
 
 .msg {
+    pointer-events: auto;
     width: 100%;
-    height: 10vh;
+    box-sizing: border-box;
     position: relative;
-
-    background-color: #F2F2F2;
-    border-radius: 8px;
-
+    background-color: #FFFFFF;
+    border-radius: 16px;
+    box-shadow: 0px 4px 16px rgba(0, 0, 0, 0.1);
     display: flex;
-    justify-content: center;
-    align-items: start;
-    flex-direction: column;
-    padding: 15px;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 16px 40px 16px 16px;
 
-    @each $type, $color in (
-        info: #0075FF,
-        error: #FF0026,
-        warning: #FFB800,
-        success: #34C627
+    @each $type, $color, $tint in (
+                    (info,    #3B82F6, rgba(59, 130, 246, 0.12)),
+                    (error,   #EF4444, rgba(239, 68, 68, 0.12)),
+                    (warning, #F59E0B, rgba(245, 158, 11, 0.12)),
+                    (success, #10B981, rgba(16, 185, 129, 0.12))
     ) {
         &.#{$type} {
-            border-left: 5px solid #{$color};
-
-            .title {
-                font-size: 1.2rem;
+            .iconBadge {
+                background: #{$tint};
                 color: #{$color};
-                font-weight: bolder;
+            }
+            .title {
+                color: #{$color};
+            }
+            .progress-ring {
+                stroke: #{$color};
             }
         }
     }
 
+    .iconBadge {
+        flex-shrink: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+    }
+
+    .content {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+    }
+
+    .title {
+        font-size: 0.95rem;
+        font-weight: 700;
+    }
+
     .desc {
         color: #65758B;
+        font-size: 0.85rem;
+        line-height: 1.4;
     }
 
     .close {
         position: absolute;
-        top: 10%;
-        left: 90%;
+        top: 12px;
+        right: 12px;
+        width: 26px;
+        height: 26px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
         background: none;
         border: none;
         cursor: pointer;
+        color: #90A1B9;
+        transition: color 0.15s;
+
+        &:hover {
+            color: #1E293B;
+        }
 
         .circle {
+            position: absolute;
+            top: 0;
+            left: 0;
             transform: rotate(-90deg);
         }
 
+        .closeIcon {
+            position: relative;
+            z-index: 1;
+        }
+
         .progress-ring {
+            stroke: #90A1B9;
+            stroke-opacity: 0.35;
             stroke-dasharray: 69;
             stroke-dashoffset: 0;
             transform-origin: center;
@@ -91,4 +131,3 @@
         }
     }
 }
-
