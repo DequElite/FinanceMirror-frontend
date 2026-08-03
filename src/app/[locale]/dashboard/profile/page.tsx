@@ -11,8 +11,10 @@ import {profileService} from "@/api/services/profile.service";
 import {SubscriptionStatus, SubscriptionType} from "@/types/Subscription.type";
 import { Crown, Mail, Sparkles } from "lucide-react"
 import Button from "@/components/ui/Button";
+import { useTranslations } from "next-intl"
 
 export default function ProfilePage() {
+    const t = useTranslations('Profile')
     const {addMessageBox} = useMessageBox();
 
     const { data: profile } = useQuery<Profile | undefined>({
@@ -70,6 +72,19 @@ export default function ProfilePage() {
     const isExpired = subscription?.status === SubscriptionStatus.EXPIRED;
     const isActive = subscription?.status === SubscriptionStatus.ACTIVE;
 
+    const subscriptionType = subscription?.type ?? SubscriptionType.TRIAL;
+
+    const TYPE_LABELS: Record<SubscriptionType, string> = {
+        [SubscriptionType.TRIAL]: t('typeTrial'),
+        [SubscriptionType.PREMIUM]: t('typePremium'),
+    }
+
+    const STATUS_LABELS: Record<SubscriptionStatus, string> = {
+        [SubscriptionStatus.ACTIVE]: t('statusActive'),
+        [SubscriptionStatus.EXPIRED]: t('statusExpired'),
+        [SubscriptionStatus.CANCELED]: t('statusCancelled'),
+    }
+
     const fmtDate = (date?: string) =>
         date ? new Date(date).toLocaleDateString("en-GB", { day: "2-digit", month: "2-digit", year: "numeric" }) : "—"
 
@@ -84,33 +99,36 @@ export default function ProfilePage() {
     return (
         <section className={profileStyles.main}>
             <header className={profileStyles.header}>
-                <h2>Profile</h2>
+                <h2>{t('title')}</h2>
             </header>
 
             <div className={profileStyles.panel}>
                 <div className={profileStyles.panelTitle}>
                     <Crown size={20} className={profileStyles.crownIcon} />
-                    <h3>Subscription</h3>
+                    <h3>{t('subscription')}</h3>
                 </div>
 
                 <div className={profileStyles.row}>
-                    <span className={profileStyles.rowLabel}>Type</span>
+                    <span className={profileStyles.rowLabel}>{t('type')}</span>
                     <span className={profileStyles.typeBadge}>
-                        {subscription?.type ?? SubscriptionType.TRIAL}
+                        {TYPE_LABELS[subscriptionType] ?? subscriptionType}
                     </span>
                 </div>
 
                 <div className={profileStyles.row}>
-                    <span className={profileStyles.rowLabel}>Expires</span>
+                    <span className={profileStyles.rowLabel}>{t('expires')}</span>
                     <span className={profileStyles.rowValue}>
                         {fmtDate(subscription?.expires_at)}
                     </span>
                 </div>
 
                 <div className={profileStyles.row}>
-                    <span className={profileStyles.rowLabel}>Status</span>
+                    <span className={profileStyles.rowLabel}>{t('status')}</span>
                     <span className={isActive ? profileStyles.statusActive : profileStyles.statusExpired}>
-                        {subscription?.status ?? "—"}
+                        {subscription?.status !== undefined
+                            ? (STATUS_LABELS[subscription.status] ?? subscription.status)
+                            : "—"
+                        }
                     </span>
                 </div>
 
@@ -120,8 +138,8 @@ export default function ProfilePage() {
                             <Sparkles size={18} />
                         </div>
                         <div className={profileStyles.upgradeCtaText}>
-                            <strong>Your subscription has expired</strong>
-                            <p>Renew now to keep tracking your finances without interruption</p>
+                            <strong>{t('expiredTitle')}</strong>
+                            <p>{t('expiredDesc')}</p>
                         </div>
                         <button
                             className={profileStyles.upgradeButton}
@@ -129,7 +147,7 @@ export default function ProfilePage() {
                             disabled={subscriptionIsPending}
                             type="button"
                         >
-                            {subscriptionIsPending ? "Processing…" : "Upgrade — $5 / 30 days"}
+                            {subscriptionIsPending ? t('processing') : t('upgradeButton')}
                         </button>
                     </div>
                 )}
@@ -138,11 +156,11 @@ export default function ProfilePage() {
             <div className={profileStyles.panel}>
                 <div className={profileStyles.panelTitle}>
                     <Mail size={20} className={profileStyles.mailIcon} />
-                    <h3>Reset password</h3>
+                    <h3>{t('resetPassword')}</h3>
                 </div>
 
                 <Button
-                    text={"Send email"}
+                    text={t('sendEmail')}
                     onClick={() => handleResetPassword()}
                     disabled={isPending}
                     type="button"

@@ -18,3 +18,16 @@ export enum ReplenishmentType {
     SCHOLARSHIP, // Стипендия
     OTHER // Другое
 }
+
+export const REPLENISHMENT_TYPE_LABELS: Record<ReplenishmentType, string> = {
+    [ReplenishmentType.SALARY]: "Salary",
+    [ReplenishmentType.ADVANCE]: "Advance",
+    [ReplenishmentType.BONUS]: "Bonus",
+    [ReplenishmentType.FREELANCE]: "Freelance",
+    [ReplenishmentType.GIFT]: "Gift",
+    [ReplenishmentType.REFUND]: "Refund",
+    [ReplenishmentType.SALE]: "Sale",
+    [ReplenishmentType.INVESTMENT]: "Investment",
+    [ReplenishmentType.SCHOLARSHIP]: "Scholarship",
+    [ReplenishmentType.OTHER]: "Other",
+}

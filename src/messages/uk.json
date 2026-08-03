@@ -26,11 +26,15 @@
   },
   "Sidebar": {
     "dashboard": "Головна",
-    "weeklyReport": "Тижневий звіт",
-    "moneySpending": "Витрати"
+    "weeklyReport": "Звіти",
+    "moneySpending": "Витрати",
+    "balance": "Баланс",
+    "profile": "Профіль",
+    "subtitle": "Ваш персональний фінансовий трекер"
   },
   "MoneySpending": {
     "title": "Витрати",
+    "subtitle": "Фіксуйте свої щоденні витрати",
     "addButton": "Додати витрату",
     "modalTitle": "Нова витрата",
     "dateLabel": "Дата",
@@ -45,8 +49,8 @@
     "backButton": "Назад"
   },
   "WeeklyReport": {
-    "title": "Тижневий звіт",
-    "subtitle": "Ваш тижневий фінансовий підсумок",
+    "title": "Звіти",
+    "subtitle": "Аналітика та ШІ - звіти",
     "createButton": "Створити звіт",
     "creatingButton": "Створення...",
     "reportWord": "звіт",
@@ -66,7 +70,9 @@
     "balanceSub": "На {date} звіт",
     "expenditureRate": "Темп витрат",
     "leakProblem": "Проблема витоку",
-    "advice": "Порада"
+    "advice": "Порада",
+    "financeResult": "Фінансовий результат",
+    "createAiReport": "Створити ШІ - звіт"
   },
   "Dashboard": {
     "title": "Панель",
@@ -84,17 +90,59 @@
     "spent": "Витрачено",
     "spentSub": "З {salary} ({currency})",
     "expensesByCategory": "Витрати за категоріями",
-    "noSpendings": "Витрат ще немає"
+    "noSpendings": "Витрат ще немає",
+    "spentLabel": "ВИТРАЧЕНО",
+    "spentPercentOf": "{percent}% від зарплати",
+    "dailyLimitLabel": "ДЕННИЙ ЛІМІТ",
+    "recommended": "Рекомендовано",
+    "untilPaydayLabel": "ДО ЗАРПЛАТИ",
+    "from31Days": "З 31 дня",
+    "rateLabel": "ТЕМП",
+    "topCategoryLabel": "ТОП КАТЕГОРІЯ",
+    "paidAmount": "Сплачено {sum} ({currency})",
+    "salaryLabel": "ЗАРПЛАТА",
+    "monthlyIncome": "Щомісячний дохід",
+    "currentBalanceLabel": "ПОТОЧНИЙ БАЛАНС",
+    "inProfit": "у прибутку",
+    "inLoss": "у збитку",
+    "spentPercentOfIncome": "{percent}% місячного доходу витрачено"
   },
   "Balance": {
     "title": "Баланс",
+    "subtitle": "Зарплата та поповнення",
     "currentBalance": "Поточний баланс",
     "currentBalanceNow": "Зараз",
     "salary": "Ваша зарплата",
     "salaryEveryMonth": "Щомісяця (планово)",
     "formTitle": "Оновити баланс",
+    "modalTitle": "Нове поповнення",
+    "dateLabel": "Дата",
+    "datePlaceholder": "Введіть дату",
     "amountLabel": "Сума",
     "amountPlaceholder": "Введіть суму оновлення",
-    "updateButton": "Оновити"
+    "typeLabel": "Тип",
+    "typePlaceholder": "Оберіть тип",
+    "descriptionLabel": "Опис",
+    "descriptionPlaceholder": "Введіть опис",
+    "updateButton": "Оновити",
+    "backButton": "Назад"
+  },
+  "Profile": {
+    "title": "Профіль",
+    "subscription": "Підписка",
+    "type": "Тип",
+    "expires": "Діє до",
+    "status": "Статус",
+    "typeTrial": "Пробний",
+    "typePremium": "Преміум",
+    "statusActive": "Активна",
+    "statusExpired": "Закінчилась",
+    "statusCancelled": "Відмінилась",
+    "expiredTitle": "Термін дії вашої підписки закінчився",
+    "expiredDesc": "Поновіть зараз, щоб продовжити відстежувати свої фінанси без перерв",
+    "processing": "Обробка…",
+    "upgradeButton": "Оновити — $5 / 30 днів",
+    "resetPassword": "Скинути пароль",
+    "sendEmail": "Надіслати лист"
   }
 }

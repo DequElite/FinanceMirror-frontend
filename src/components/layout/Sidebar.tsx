@@ -18,10 +18,10 @@ export default function Sidebar() {
 
     const navItems: NavItem[] = [
         { label: t('dashboard'),     href: "/dashboard",               icon: LayoutDashboard },
-        { label: "Reports",  href: "/dashboard/weekly-report", icon: FileBarChart },
+        { label: t('weeklyReport'),  href: "/dashboard/weekly-report", icon: FileBarChart },
         { label: t('moneySpending'), href: "/dashboard/money-spending",icon: Wallet },
-        { label: "Balance", href: "/dashboard/balance",  icon: TrendingUp },
-        { label: "Profile", href: "/dashboard/profile",  icon: User },
+        { label: t('balance'),       href: "/dashboard/balance",       icon: TrendingUp },
+        { label: t('profile'),       href: "/dashboard/profile",       icon: User },
     ]
 
     const normalizedPathname = pathname.replace(/^\/[a-z]{2}(-[A-Z]{2})?(?=\/|$)/, "") || "/"
@@ -84,13 +84,15 @@ function SidebarContent({ pathname, navItems, onNavigate }: {
     navItems: NavItem[]
     onNavigate?: () => void
 }) {
+    const t = useTranslations('Sidebar')
+
     return (
         <>
             <header className="flex items-center">
                 <Image src="/FinanceMirror_Logo_no_bg.png" alt="fmi" width={60} height={60} />
                 <div>
                     <h1 className="font-semibold text-[1.3rem] text-[#FFFFFF]">FinanceMirror</h1>
-                    <p className="text-[#90A1B9] -mt-1 text-[0.9rem]">Your personal finance tracker</p>
+                    <p className="text-[#90A1B9] -mt-1 text-[0.9rem]">{t("subtitle")}</p>
                 </div>
             </header>
 

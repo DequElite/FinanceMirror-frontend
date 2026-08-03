@@ -18,6 +18,7 @@ import {useState} from "react";
 import {UPDATE_BALANCE_TYPE_OPTIONS} from "@/types/balanceUpdate.enum";
 import {useMessageBox} from "@/context/MessageBox/useMessageBox";
 import { Wallet, TrendingUp, LayoutGrid } from "lucide-react"
+import {REPLENISHMENT_TYPE_LABELS, ReplenishmentType} from "@/types/replenishment.type"
 
 export default function BalancePage() {
     const t = useTranslations('Balance')
@@ -85,7 +86,7 @@ export default function BalancePage() {
     const fmt = (n: number) =>
         n.toLocaleString("uk-UA", { minimumFractionDigits: 2, maximumFractionDigits: 2 })
 
-    const fmtDate = (date: string) =>
+    const fmtDate = (date: Date | string) =>
         new Date(date).toLocaleDateString("en-GB", { day: "2-digit", month: "2-digit", year: "numeric" })
 
     const salary   = profile?.monthSalary ?? 0
@@ -98,7 +99,7 @@ export default function BalancePage() {
                 <header className={styles.header} style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center", width: "100%" }}>
                     <div>
                         <h2>{t('title')}</h2>
-                        <p>{"Salary and replenishments"}</p>
+                        <p>{t('subtitle')}</p>
                     </div>
                     <button
                         className={balanceStyles.addButton}
@@ -106,7 +107,7 @@ export default function BalancePage() {
                         type="button"
                     >
                         <LayoutGrid size={16} />
-                        {t('updateButton') ?? "Update"}
+                        {t('updateButton')}
                     </button>
                 </header>
 
@@ -117,7 +118,7 @@ export default function BalancePage() {
                             {t('currentBalance')}
                         </div>
                         <strong className={balanceStyles.summaryValue}>
-                            {fmt(balance)} ({profile?.currency})
+                            {fmt(balance)} ({currency})
                         </strong>
                     </div>
 
@@ -127,7 +128,7 @@ export default function BalancePage() {
                             {t('salary')}
                         </div>
                         <strong className={balanceStyles.summaryValue}>
-                            ${fmt(salary)}
+                            {fmt(salary)} ({currency})
                         </strong>
                     </div>
                 </div>
@@ -141,14 +142,16 @@ export default function BalancePage() {
                                 </span>
 
                                 <div className={balanceStyles.info}>
-                                    <span className={balanceStyles.name}>{replenishment.type}</span>
+                                    <span className={balanceStyles.name}>
+                                        {REPLENISHMENT_TYPE_LABELS[replenishment.type] ?? "Other"}
+                                    </span>
                                     <p className={balanceStyles.type}>{replenishment.description}</p>
                                 </div>
 
                                 <div className={balanceStyles.right}>
-                                    <span className={balanceStyles.date}>{replenishment.date.toLocaleString()}</span>
+                                    <span className={balanceStyles.date}>{fmtDate(replenishment.date)}</span>
                                     <span className={balanceStyles.amount}>
-                                        +{fmt(replenishment.amount)} ({profile?.currency})
+                                        +{fmt(replenishment.amount)} ({currency})
                                     </span>
                                 </div>
                             </li>
@@ -181,8 +184,8 @@ export default function BalancePage() {
 
                         <Input
                             type="date"
-                            label={"Date"}
-                            placeholder={"Enter date"}
+                            label={t('dateLabel')}
+                            placeholder={t('datePlaceholder')}
                             isError={!!errors.date}
                             errorText={typeof errors.date?.message === 'string' ? errors.date.message : ''}
                             {...register('date')}
@@ -190,8 +193,8 @@ export default function BalancePage() {
 
                         <Input
                             type="number"
-                            label={"Amount"}
-                            placeholder={"Enter amount"}
+                            label={t('amountLabel')}
+                            placeholder={t('amountPlaceholder')}
                             isError={!!errors.amount}
                             errorText={typeof errors.amount?.message === 'string' ? errors.amount.message : ''}
                             {...register('amount')}
@@ -199,8 +202,8 @@ export default function BalancePage() {
 
                         <SelectInput
                             options={UPDATE_BALANCE_TYPE_OPTIONS}
-                            label={"Type"}
-                            placeholder={"Enter Type"}
+                            label={t('typeLabel')}
+                            placeholder={t('typePlaceholder')}
                             isError={!!errors.type}
                             errorText={typeof errors.type?.message === 'string' ? errors.type.message : ''}
                             {...register('type')}
@@ -208,15 +211,15 @@ export default function BalancePage() {
 
                         <Input
                             type="text"
-                            label={"Description"}
-                            placeholder={"enter description"}
+                            label={t('descriptionLabel')}
+                            placeholder={t('descriptionPlaceholder')}
                             isError={!!errors.description}
                             errorText={typeof errors.description?.message === 'string' ? errors.description.message : ''}
                             {...register('description')}
                         />
 
                         <Button
-                            text={"Update"}
+                            text={t('updateButton')}
                             onClick={() => {}}
                             disabled={isPending}
                             type="submit"
@@ -226,7 +229,7 @@ export default function BalancePage() {
                             onClick={() => setOpen(false)}
                             className="text-[#65758B] text-sm text-center mt-1 hover:underline cursor-pointer"
                         >
-                            {"Back"}
+                            {t('backButton')}
                         </button>
                     </form>
                 </>

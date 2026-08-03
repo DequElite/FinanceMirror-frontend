@@ -99,6 +99,12 @@ export default function MoneySpendingPage() {
         setOpen(false)
     }
 
+    const fmt = (n: number) =>
+        n.toLocaleString("uk-UA", { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+
+    const fmtDate = (date: Date | string) =>
+        new Date(date).toLocaleDateString("en-GB", { day: "2-digit", month: "2-digit", year: "numeric" })
+
     const currency = profile?.currency ?? ""
 
     return (
@@ -107,7 +113,7 @@ export default function MoneySpendingPage() {
                 <header className={styles.header} style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center", width: "100%" }}>
                     <div>
                         <h2>{t('title')}</h2>
-                        <p>{t('subtitle') ?? "Record your daily expenses"}</p>
+                        <p>{t('subtitle')}</p>
                     </div>
                     <button
                         className={spendingStyles.addButton}
@@ -135,9 +141,9 @@ export default function MoneySpendingPage() {
                                 </div>
 
                                 <div className={spendingStyles.right}>
-                                    <span className={spendingStyles.date}>{spending.date}</span>
+                                    <span className={spendingStyles.date}>{fmtDate(spending.date)}</span>
                                     <span className={spendingStyles.price}>
-                                        {spending.price } ({profile?.currency})
+                                        {fmt(spending.price)} ({currency})
                                     </span>
                                     <button
                                         onClick={() => deleteMutation({ id: spending.id })}

@@ -26,11 +26,15 @@
   },
   "Sidebar": {
     "dashboard": "Dashboard",
-    "weeklyReport": "Weekly report",
-    "moneySpending": "Money spending"
+    "weeklyReport": "Reports",
+    "moneySpending": "Money spending",
+    "balance": "Balance",
+    "profile": "Profile",
+    "subtitle": "Your personal finance tracker"
   },
   "MoneySpending": {
     "title": "Money spending",
+    "subtitle": "Record your daily expenses",
     "addButton": "Add spending",
     "modalTitle": "Add new spending",
     "dateLabel": "Date",
@@ -45,8 +49,8 @@
     "backButton": "Back"
   },
   "WeeklyReport": {
-    "title": "Weekly Report",
-    "subtitle": "Your weekly financial summary",
+    "title": "Reports",
+    "subtitle": "Analytics and AI-reports",
     "createButton": "Create report",
     "creatingButton": "Creating...",
     "reportWord": "report",
@@ -66,7 +70,9 @@
     "balanceSub": "For {date} report",
     "expenditureRate": "Expenditure rate",
     "leakProblem": "Leak problem",
-    "advice": "Advice"
+    "advice": "Advice",
+    "financeResult": "Finance result",
+    "createAiReport": "Create Ai - report"
   },
   "Dashboard": {
     "title": "Dashboard",
@@ -84,17 +90,59 @@
     "spent": "Spent",
     "spentSub": "From {salary} ({currency})",
     "expensesByCategory": "Expenses by category",
-    "noSpendings": "No spendings yet"
+    "noSpendings": "No spendings yet",
+    "spentLabel": "SPENT",
+    "spentPercentOf": "{percent}% of salary",
+    "dailyLimitLabel": "DAILY LIMIT",
+    "recommended": "Recommended",
+    "untilPaydayLabel": "UNTIL PAYDAY",
+    "from31Days": "From 31 day",
+    "rateLabel": "RATE",
+    "topCategoryLabel": "TOP CATEGORY",
+    "paidAmount": "Paid {sum} ({currency})",
+    "salaryLabel": "SALARY",
+    "monthlyIncome": "Monthly income",
+    "currentBalanceLabel": "CURRENT BALANCE",
+    "inProfit": "in profit",
+    "inLoss": "in loss",
+    "spentPercentOfIncome": "{percent}% of monthly income spent"
   },
   "Balance": {
     "title": "Balance",
+    "subtitle": "Salary and replenishments",
     "currentBalance": "Current balance",
     "currentBalanceNow": "Now",
     "salary": "Your salary",
     "salaryEveryMonth": "Every month (planned)",
     "formTitle": "Update Balance",
+    "modalTitle": "New replenishment",
+    "dateLabel": "Date",
+    "datePlaceholder": "Enter date",
     "amountLabel": "Amount",
     "amountPlaceholder": "Enter update amount",
-    "updateButton": "Update"
+    "typeLabel": "Type",
+    "typePlaceholder": "Select type",
+    "descriptionLabel": "Description",
+    "descriptionPlaceholder": "Enter description",
+    "updateButton": "Update",
+    "backButton": "Back"
+  },
+  "Profile": {
+    "title": "Profile",
+    "subscription": "Subscription",
+    "type": "Type",
+    "expires": "Expires",
+    "status": "Status",
+    "typeTrial": "Trial",
+    "typePremium": "Premium",
+    "statusActive": "Active",
+    "statusExpired": "Expired",
+    "statusCancelled": "Cancelled",
+    "expiredTitle": "Your subscription has expired",
+    "expiredDesc": "Renew now to keep tracking your finances without interruption",
+    "processing": "Processing…",
+    "upgradeButton": "Upgrade — $5 / 30 days",
+    "resetPassword": "Reset password",
+    "sendEmail": "Send email"
   }
 }

@@ -112,8 +112,8 @@ export default function WeeklyReportPage() {
                 style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center", width: "100%" }}
             >
                 <div>
-                    <h2>{"Reports"}</h2>
-                    <p>{"Analytics and AI-reports"}</p>
+                    <h2>{t("title")}</h2>
+                    <p>{t("subtitle")}</p>
                 </div>
                 <button
                     className={reportStyles.aiButton}
@@ -121,7 +121,7 @@ export default function WeeklyReportPage() {
                     disabled={isPending}
                 >
                     <Sparkles size={16} />
-                    Create Ai - report
+                    {t("createAiReport")}
                 </button>
             </header>
 

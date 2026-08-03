@@ -171,13 +171,13 @@ export default function DashboardPage() {
 
     const isLoading = isProfileLoading || isReplenishmentsLoading || isSpendingsLoading || isDashboardLoading
 
-    /*if (isLoading) {
+    if (isLoading) {
         return (
             <section className={styles.main}>
                 <Loading />
             </section>
         )
-    }*/ //todo: вернуть в исход после редизайна
+    }
 
     type CardConfig = {
         key: string
@@ -191,51 +191,51 @@ export default function DashboardPage() {
     const cards: CardConfig[] = [
         {
             key: "spent",
-            label: "SPENT",
+            label: t('spentLabel'),
             value: `${fmt(spent)} (${currency})`,
-            sub: `${spentPercent}% of salary`,
+            sub: t('spentPercentOf', { percent: spentPercent }),
             icon: TrendingDown,
             color: "blue",
         },
         {
             key: "dailyLimit",
-            label: "DAILY LIMIT",
+            label: t('dailyLimitLabel'),
             value: `${fmt(dailylimit)} (${currency})`,
-            sub: "Recomended",
+            sub: t('recommended'),
             icon: Ban,
             color: "orange",
         },
         {
             key: "untilPayday",
-            label: "UNTIL PAYDAY",
+            label: t('untilPaydayLabel'),
             value: t('leftUntilPaydayValue', { days: leftUntilPayday }),
-            sub: "From 31 day",
+            sub: t('from31Days'),
             icon: Calendar,
             color: "purple",
         },
         {
             key: "rate",
-            label: "RATE",
+            label: t('rateLabel'),
             value: String(expenditureRate),
-            sub: "From your spendings",
+            sub: t('expenditureRateSub'),
             icon: Gauge,
             color: "green",
         },
         {
             key: "topCategory",
-            label: "TOP CATEGORY",
+            label: t('topCategoryLabel'),
             value: expensiveCategory
                 ? expensiveCategory.toUpperCase()
                 : "—",
-            sub: `Payed ${expensiveCategorySum} (${currency})`,
+            sub: t('paidAmount', { sum: fmt(expensiveCategorySum), currency }),
             icon: Trophy,
             color: "light-purple",
         },
         {
             key: "salary",
-            label: "SALARY" /* Salary label */,
+            label: t('salaryLabel'),
             value: `${fmt(salary)} (${currency})`,
-            sub: "Monthly income" /* Monthly income sub, replace with proper key */,
+            sub: t('monthlyIncome'),
             icon: CircleDollarSign,
             color: "green",
         },
@@ -252,10 +252,10 @@ export default function DashboardPage() {
 
                 <div className={styles.balanceCard}>
                     <div className={styles.balanceCardTop}>
-                        <p className={styles.balanceLabel}>CURRENT BALANCE</p>
+                        <p className={styles.balanceLabel}>{t('currentBalanceLabel')}</p>
                         <span className={`${styles.badge} ${isProfit ? styles.badgeUp : styles.badgeDown}`}>
                             {isProfit ? <TrendingUp size={14} /> : <TrendingDown size={14} />}
-                            {isProfit ? "in profit" : "in loss"}
+                            {isProfit ? t('inProfit') : t('inLoss')}
                         </span>
                     </div>
                     <div className={styles.balanceValue}>
@@ -263,7 +263,7 @@ export default function DashboardPage() {
                         <span>{currency}</span>
                     </div>
                     <p className={styles.balanceSub}>
-                        {spentPercent}% of monthly income spent
+                        {t('spentPercentOfIncome', { percent: spentPercent })}
                     </p>
                 </div>
 
