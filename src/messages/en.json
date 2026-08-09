@@ -1,4 +1,136 @@
 {
+  "Home": {
+    "nav": {
+      "howItWorks": "How it works",
+      "features": "Features",
+      "subscription": "Subscription",
+      "faq": "FAQ"
+    },
+    "header": {
+      "login": "Login",
+      "tryFree": "Try for free"
+    },
+    "hero": {
+      "eyebrow": "AI finance · analysis",
+      "titleLine1": "You know how much you spent.",
+      "titleHighlight": "But do you know why you have no money?",
+      "subtitle": "FinanceMirror shows you what your financial life is really like — and what to do about it, using AI.",
+      "ctaPrimary": "Try free for 7 days",
+      "ctaDemo": "Watch demo",
+      "balanceLabel": "Current balance",
+      "balanceBadge": "In profit",
+      "balanceMeta": "22.5% of monthly income spent",
+      "spent": "Spent",
+      "dailyLimit": "Daily limit",
+      "rate": "Rate",
+      "rateValue": "Normal",
+      "aiBubble": "AI: \"You are spending 40% more than the norm on food.\""
+    },
+    "explains": {
+      "titleLine1": "Ordinary apps crunch numbers. FinanceMirror",
+      "titleHighlight": "explains",
+      "titleLine2": "them.",
+      "subtitle": "Numbers without conclusions do not help in making decisions.",
+      "standardTracker": "Standard tracker",
+      "totalNote": "Total: 1 810₴ spent — that's it.",
+      "financeMirror": "FinanceMirror",
+      "aiNote": "AI: \"Food spending is 40% above your norm. Restaurants are a third of this month's expenses.\"",
+      "badRows": ["Coffee — 120₴", "Groceries — 840₴", "Taxi — 200₴", "Restaurant — 650₴"],
+      "goodRows": ["Coffee — 120₴", "Groceries — 840₴", "Taxi — 200₴", "Restaurant — 650₴"]
+    },
+    "howItWorks": {
+      "titleLine1": "How it",
+      "titleHighlight": "works",
+      "subtitle": "Three simple steps — from numbers to understanding.",
+      "steps": [
+        { "title": "You enter your salary and expenses", "desc": "30 seconds a day — record how much you spent and where." },
+        { "title": "The system is calculating", "desc": "Balance, spending rate, daily limit — everything is automatic." },
+        { "title": "AI explains and advises", "desc": "Where the money leaks and whether it's worth buying — explained in simple terms." }
+      ]
+    },
+    "features": {
+      "titleLine1": "What FinanceMirror Can",
+      "titleHighlight": "Do",
+      "subtitle": "Everything that you need to manage your finances — in one place.",
+      "items": [
+        { "title": "Basic analytics", "desc": "Remaining balance, daily limit, spending pace — in real time." },
+        { "title": "AI analytics", "desc": "Remaining balance, daily limit, spending pace — explained, not just shown." },
+        { "title": "Charts", "desc": "Daily expenses, category breakdown, balance trends." },
+        { "title": "AI reports", "desc": "What has been spent, where there is excess, and what needs to be changed." },
+        { "title": "Privacy", "desc": "Data is not shared with third parties. Only you can see your finances." }
+      ]
+    },
+    "excelCompare": {
+      "title": "Why not just a table in Excel?",
+      "subtitle": "Excel calculates. FinanceMirror understands.",
+      "headRegular": "Regular tracker",
+      "headFinanceMirror": "FinanceMirror",
+      "rows": [
+        { "bad": "Numbers without conclusions", "good": "AI explains the reason for costs" },
+        { "bad": "You yourself are looking for what is wrong", "good": "The system finds the leak itself" },
+        { "bad": "Graphics are just for beauty", "good": "Decision-making charts" }
+      ]
+    },
+    "pricing": {
+      "title": "Tariffs",
+      "subtitle": "Transparent. No automatic write-offs. Manual purchase.",
+      "recommended": "Recommended",
+      "plans": [
+        {
+          "name": "Trial",
+          "desc": "7-day trial period for new users",
+          "price": "$0",
+          "period": "/ 7-day period",
+          "featured": false,
+          "cta": "Try",
+          "rows": [
+            { "label": "Basic analytics", "included": true },
+            { "label": "AI analytics", "included": true },
+            { "label": "Charts", "included": true },
+            { "label": "AI reports", "included": true },
+            { "label": "Limited to new users only", "included": false }
+          ]
+        },
+        {
+          "name": "Premium",
+          "desc": "Full functionality, no automatic write-offs",
+          "price": "$5",
+          "period": "/ 30 days",
+          "featured": true,
+          "cta": "Subscribe",
+          "rows": [
+            { "label": "Basic analytics", "included": true },
+            { "label": "AI analytics", "included": true },
+            { "label": "Charts", "included": true },
+            { "label": "AI reports", "included": true },
+            { "label": "Renew every month", "included": true }
+          ]
+        }
+      ]
+    },
+    "faq": {
+      "title": "FAQ",
+      "subtitle": "Everything you want to know before starting.",
+      "items": [
+        { "q": "Do you need to manually enter expenses every day?", "a": "So, it's literally 30 seconds — enter the amount and category. Then you have complete control over what is wasted in the system." },
+        { "q": "What does AI do specifically?", "a": "It reads your spending pattern, compares it against your income and your own history, and tells you in plain language where the money actually goes — not just how much." },
+        { "q": "Is my financial data safe?", "a": "Yes. Your data is never sold or shared with third parties. Only you can see your finances — that's the whole point of the product." },
+        { "q": "What happens after the Trial?", "a": "Nothing is charged automatically. When the 7 days end you can subscribe to Premium manually — there are no automatic write-offs on this platform." }
+      ]
+    },
+    "cta": {
+      "title": "Start seeing your money in a new way",
+      "subtitle": "First 7 days free upon first registration.",
+      "button": "Try for free"
+    },
+    "footer": {
+      "login": "Login",
+      "signUp": "Sign Up",
+      "privacy": "Privacy policy",
+      "faq": "FAQ",
+      "copyright": "© 2026 FinanceMirror. All rights reserved."
+    }
+  },
   "LogIn": {
     "title": "Welcome to FinanceMirror!",
     "subtitle": "Sign in to continue",

@@ -66,7 +66,7 @@ export default function Sidebar() {
 
             <div className={`
                 fixed top-0 left-0 z-50 h-full w-[72vw] max-w-[280px]
-                bg-white flex flex-col p-5 gap-5
+                bg-[#0F1729] flex flex-col p-5 gap-5
                 shadow-xl transition-transform duration-300 ease-out
                 md:hidden
                 ${open ? "translate-x-0" : "-translate-x-full"}

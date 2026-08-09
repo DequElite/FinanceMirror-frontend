@@ -108,7 +108,6 @@ export default function DashboardPage() {
         const token = searchParams.getAll("token")[1];
 
         if (!token) {
-            console.error("No token found: ", token);
             return;
         }
 
