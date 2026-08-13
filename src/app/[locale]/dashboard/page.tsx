@@ -17,7 +17,7 @@ import {authService} from "@/api/services/Auth.service";
 import {AxiosError} from "axios";
 import {CapturePaymentType} from "@/api/schemas/profile.schema";
 import {useMessageBox} from "@/context/MessageBox/useMessageBox";
-import {useEffect} from "react";
+import {Suspense, useEffect} from "react";
 import Loading from "@/components/layout/Loading/Loading"
 import {
     TrendingDown,
@@ -31,6 +31,14 @@ import {
 } from "lucide-react"
 
 export default function DashboardPage() {
+    return (
+        <Suspense fallback={null}>
+            <DashboardContent />
+        </Suspense>
+    );
+}
+
+function DashboardContent() {
     const t = useTranslations('Dashboard');
     const searchParams = useSearchParams();
     const {addMessageBox} = useMessageBox();
