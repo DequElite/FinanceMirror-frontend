@@ -1,4 +1,310 @@
 {
+  "Privacy": {
+    "eyebrow": "Legal",
+    "title": "Privacy Policy",
+    "lastUpdated": "Last updated: August 13, 2026",
+    "backHome": "Back to home",
+    "intro": "FinanceMirror is an AI-powered personal finance analysis service that helps users understand their spending, monitor their financial situation, and receive AI-powered insights and recommendations.",
+    "serviceCard": {
+      "serviceLabel": "Service",
+      "serviceValue": "FinanceMirror",
+      "websiteLabel": "Website",
+      "websiteValue": "https://financemirror.app",
+      "contactLabel": "Contact",
+      "contactValue": "a2024max.studio@gmail.com"
+    },
+    "tocTitle": "On this page",
+    "sections": [
+      {
+        "id": "who-we-are",
+        "number": "1",
+        "title": "Who We Are",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "FinanceMirror is an AI-powered personal finance analysis service that helps users understand their spending, monitor their financial situation, and receive AI-powered insights and recommendations."
+          },
+          {
+            "type": "card"
+          }
+        ]
+      },
+      {
+        "id": "what-we-collect",
+        "number": "2",
+        "title": "What Information We Collect",
+        "blocks": [
+          {
+            "type": "h",
+            "text": "Account information"
+          },
+          {
+            "type": "p",
+            "text": "When you create an account, we collect your email address and password. Passwords are not stored in plain text and are protected using password hashing."
+          },
+          {
+            "type": "list",
+            "items": [
+              "Email address",
+              "Password (hashed)"
+            ]
+          },
+          {
+            "type": "h",
+            "text": "Financial information"
+          },
+          {
+            "type": "p",
+            "text": "FinanceMirror collects financial information that you voluntarily enter into the service, such as your monthly income, currency, balance changes, expenses, expense categories, dates, amounts and descriptions."
+          },
+          {
+            "type": "list",
+            "items": [
+              "Monthly salary / income",
+              "Currency",
+              "Balance replenishments",
+              "Expenses",
+              "Expense date",
+              "Expense amount",
+              "Expense category",
+              "Expense description"
+            ]
+          },
+          {
+            "type": "p",
+            "text": "FinanceMirror does not require access to your bank account or payment card to provide its core functionality.",
+            "emphasis": true
+          },
+          {
+            "type": "h",
+            "text": "Usage / technical data"
+          },
+          {
+            "type": "list",
+            "items": [
+              "Device and browser information",
+              "IP address",
+              "Log data and timestamps",
+              "Authentication tokens"
+            ]
+          },
+          {
+            "type": "h",
+            "text": "Support communications"
+          },
+          {
+            "type": "p",
+            "text": "If you contact us for support, we collect the information you provide in your message, including your email address and the content of your request."
+          }
+        ]
+      },
+      {
+        "id": "how-we-use",
+        "number": "3",
+        "title": "How We Use Your Information",
+        "blocks": [
+          {
+            "type": "featureList",
+            "items": [
+              {
+                "label": "Account",
+                "text": "To create and manage your account."
+              },
+              {
+                "label": "Analytics",
+                "text": "To calculate your balance, spending rate, recommended daily spending limit and other financial statistics."
+              },
+              {
+                "label": "Reports",
+                "text": "To generate automatic financial reports based on your recorded transactions."
+              },
+              {
+                "label": "AI",
+                "text": "To provide AI-powered analysis, identify spending patterns and provide suggestions based on the information you provide."
+              },
+              {
+                "label": "Security",
+                "text": "To verify accounts, prevent abuse, recover accounts and protect the service."
+              },
+              {
+                "label": "Payments / subscription",
+                "text": "To process subscription payments and manage your billing status."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ai-and-data",
+        "number": "4",
+        "title": "AI & Your Financial Data",
+        "highlight": true,
+        "blocks": [
+          {
+            "type": "p",
+            "text": "When you request an AI-powered analysis or report, information related to your financial activity may be processed by our AI service provider to generate the requested response."
+          },
+          {
+            "type": "p",
+            "text": "We do not use your financial information to train our own AI models.",
+            "emphasis": true
+          }
+        ]
+      },
+      {
+        "id": "how-we-protect",
+        "number": "5",
+        "title": "How We Store and Protect Your Data",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "We take reasonable technical and organizational measures to protect your personal information against unauthorized access, loss, misuse or disclosure."
+          },
+          {
+            "type": "list",
+            "items": [
+              "HTTPS encryption in transit",
+              "Password hashing",
+              "Authentication tokens",
+              "Access controls",
+              "Database security"
+            ]
+          },
+          {
+            "type": "p",
+            "text": "Our authentication flow uses hashed passwords, verification tokens and password recovery tokens rather than storing credentials in plain text."
+          }
+        ]
+      },
+      {
+        "id": "third-party",
+        "number": "6",
+        "title": "Third-Party Services",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "We use third-party service providers to operate FinanceMirror, including hosting, database infrastructure and AI processing providers."
+          },
+          {
+            "type": "table",
+            "headers": [
+              "Provider",
+              "Purpose"
+            ],
+            "rows": [
+              [
+                "Vercel",
+                "Frontend hosting"
+              ],
+              [
+                "Railway",
+                "Backend / infrastructure"
+              ],
+              [
+                "Neon",
+                "Database infrastructure"
+              ],
+              [
+                "OpenRouter",
+                "AI processing"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "data-retention",
+        "number": "7",
+        "title": "Data Retention",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "We retain your account information and financial data for as long as your account remains active."
+          },
+          {
+            "type": "p",
+            "text": "When you delete your account, we will delete or anonymize your personal information within a reasonable period, except where retention is required by law or necessary for legitimate security purposes."
+          }
+        ]
+      },
+      {
+        "id": "your-rights",
+        "number": "8",
+        "title": "Your Rights",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "You may have the right to:"
+          },
+          {
+            "type": "list",
+            "items": [
+              "Access your personal information",
+              "Correct inaccurate information",
+              "Request deletion",
+              "Restrict processing",
+              "Object to certain processing",
+              "Request a copy of your information"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "cookies",
+        "number": "9",
+        "title": "Cookies & Local Storage",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "We use cookies necessary for authentication, security and operation of the service."
+          }
+        ]
+      },
+      {
+        "id": "children",
+        "number": "10",
+        "title": "Children's Privacy",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "FinanceMirror is not intended for children under the minimum age required to use online services in their jurisdiction."
+          }
+        ]
+      },
+      {
+        "id": "changes",
+        "number": "11",
+        "title": "Changes to This Policy",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "We may update this Privacy Policy from time to time. When we make changes, we will update the \"Last updated\" date at the top of this page."
+          }
+        ]
+      },
+      {
+        "id": "contact",
+        "number": "12",
+        "title": "Contact Us",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Questions about privacy?"
+          },
+          {
+            "type": "contactCard"
+          }
+        ]
+      }
+    ]
+  },
+
+  "Meta": {
+    "title": "FinanceMirror — AI Finance Tracker That Explains Your Spending",
+    "description": "FinanceMirror shows you what your financial life is really like — not just numbers, but AI-powered explanations of where your money goes and what to change.",
+    "ogTitle": "FinanceMirror — Know Why, Not Just How Much",
+    "keywords": "finance tracker, AI budgeting, expense tracker, personal finance, spending analysis"
+  },
   "Home": {
     "nav": {
       "howItWorks": "How it works",
