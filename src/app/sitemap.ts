@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { routing } from "@/i18n/routing";
 
-const BASE_URL = "https://finance-mirror.vercel.app";
+const BASE_URL = process.env.NEXT_PUBLIC_URL;
 
 export default function sitemap(): MetadataRoute.Sitemap {
     return routing.locales.flatMap((locale) => [

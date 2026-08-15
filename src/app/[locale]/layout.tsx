@@ -34,7 +34,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return {
         title: t("title"),
         description: t("description"),
-        metadataBase: new URL("https://financemirror.app"),
+        metadataBase: new URL("https://finance-mirror.vercel.app"),
         alternates: {
             canonical: `/${locale}`,
             languages: {
@@ -46,7 +46,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         openGraph: {
             title: t("title"),
             description: t("description"),
-            url: `https://financemirror.app/${locale}`,
+            url: `https://finance-mirror.vercel.app/${locale}`,
             siteName: "FinanceMirror",
             locale: locale === "uk" ? "uk_UA" : "en_US",
             type: "website",
