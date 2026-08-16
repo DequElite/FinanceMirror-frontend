@@ -12,7 +12,7 @@ import Spending from "@/types/spending.type"
 import { useTranslations } from "next-intl"
 import Replenishment from "@/types/replenishment.type";
 import BalanceChart from "@/components/layout/BalanceChart";
-import {useSearchParams} from "next/navigation";
+import {usePathname, useRouter, useSearchParams} from "next/navigation";
 import {authService} from "@/api/services/Auth.service";
 import {AxiosError} from "axios";
 import {CapturePaymentType} from "@/api/schemas/profile.schema";
@@ -29,6 +29,7 @@ import {
     CircleDollarSign,
     LucideIcon,
 } from "lucide-react"
+import {queryClient} from "@/app/providers";
 
 export default function DashboardPage() {
     return (
@@ -42,6 +43,8 @@ function DashboardContent() {
     const t = useTranslations('Dashboard');
     const searchParams = useSearchParams();
     const {addMessageBox} = useMessageBox();
+    const router = useRouter();
+    const pathname = usePathname()
 
     const { data: profile, isLoading: isProfileLoading } = useQuery<Profile | undefined>({
         queryKey: ["profile"],
@@ -95,10 +98,23 @@ function DashboardContent() {
     const {mutate} = useMutation({
         mutationFn: (data: CapturePaymentType) => profileService.capturePayment(data),
         onSuccess: (data: any) => {
-            addMessageBox({
-                type: "success",
-                desc: "Success!",
-            })
+            addMessageBox({ type: "success", desc: "Success!" })
+
+            queryClient.invalidateQueries({ refetchType: "all" })
+            router.replace(pathname)
+
+            let attempts = 0
+            const poll = setInterval(async () => {
+                attempts++
+
+                await queryClient.refetchQueries({ queryKey: ["subscription"] })
+                const profile = queryClient.getQueryData<Profile>(["subscription"])
+                const status = profile?.subscription?.status
+
+                if (status !== "EXPIRED" || attempts >= 6) {
+                    clearInterval(poll)
+                }
+            }, 3000)
         },
         onError: (err: AxiosError) => {
             console.error("Log in error: ", err);

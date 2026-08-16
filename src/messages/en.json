@@ -1,4 +1,18 @@
-{
+{  "SubscriptionGuard": {
+  "title": "Your money is talking. Let AI translate it again.",
+  "subtitle": "Your Premium access has expired, so FinanceMirror stopped explaining your spending — it's just numbers again.",
+  "perks": [
+    "AI explains where your money actually goes",
+    "Live balance, daily limit & spending pace",
+    "Automatic monthly reports, zero manual work"
+  ],
+  "price": "$5",
+  "period": "/ 30 days · no auto-renewal surprises",
+  "cta": "Unlock Premium",
+  "ctaLoading": "Redirecting to checkout...",
+  "trust": "Manual purchase only — we never auto-charge your card"
+},
+
   "Privacy": {
     "eyebrow": "Legal",
     "title": "Privacy Policy",

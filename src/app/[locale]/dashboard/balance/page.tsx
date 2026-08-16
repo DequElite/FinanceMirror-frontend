@@ -55,7 +55,9 @@ export default function BalancePage() {
     const { mutate, isPending } = useMutation({
         mutationFn: (data: UpdateBalanceSchemaType) => profileService.updateBalance(data),
         onSuccess: (data: CreateSpendingResponse) => {
-            queryClient.invalidateQueries({ queryKey: ["spendings", "profile"] })
+            queryClient.invalidateQueries({ queryKey: ["profile"] })
+            queryClient.invalidateQueries({ queryKey: ["replenishments"] })
+            queryClient.invalidateQueries({ queryKey: ["spendings"] })
 
             addMessageBox({
                 type: "success",
@@ -81,6 +83,7 @@ export default function BalancePage() {
 
     const onSubmit: SubmitHandler<UpdateBalanceSchemaType> = (values) => {
         mutate(values)
+        setOpen(false)
     }
 
     const fmt = (n: number) =>
@@ -143,7 +146,7 @@ export default function BalancePage() {
 
                                 <div className={balanceStyles.info}>
                                     <span className={balanceStyles.name}>
-                                        {REPLENISHMENT_TYPE_LABELS[replenishment.type] ?? "Other"}
+                                        {replenishment.type}
                                     </span>
                                     <p className={balanceStyles.type}>{replenishment.description}</p>
                                 </div>
