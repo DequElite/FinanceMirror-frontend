@@ -3,7 +3,7 @@
 import styles from "./styles.module.scss"
 import ExpensesChart from "@/components/layout/ExpensesChart"
 import CategoryChart from "@/components/layout/CategoryChart"
-import {useMutation, useQuery} from "@tanstack/react-query"
+import { useQuery} from "@tanstack/react-query"
 import { profileService } from "@/api/services/profile.service"
 import { dashboardService } from "@/api/services/dashboard.service"
 import Profile from "@/types/profile.type"
@@ -12,12 +12,7 @@ import Spending from "@/types/spending.type"
 import { useTranslations } from "next-intl"
 import Replenishment from "@/types/replenishment.type";
 import BalanceChart from "@/components/layout/BalanceChart";
-import {usePathname, useRouter, useSearchParams} from "next/navigation";
-import {authService} from "@/api/services/Auth.service";
-import {AxiosError} from "axios";
-import {CapturePaymentType} from "@/api/schemas/profile.schema";
-import {useMessageBox} from "@/context/MessageBox/useMessageBox";
-import {Suspense, useEffect} from "react";
+import {Suspense} from "react";
 import Loading from "@/components/layout/Loading/Loading"
 import {
     TrendingDown,
@@ -29,7 +24,6 @@ import {
     CircleDollarSign,
     LucideIcon,
 } from "lucide-react"
-import {queryClient} from "@/app/providers";
 
 export default function DashboardPage() {
     return (
@@ -41,10 +35,6 @@ export default function DashboardPage() {
 
 function DashboardContent() {
     const t = useTranslations('Dashboard');
-    const searchParams = useSearchParams();
-    const {addMessageBox} = useMessageBox();
-    const router = useRouter();
-    const pathname = usePathname()
 
     const { data: profile, isLoading: isProfileLoading } = useQuery<Profile | undefined>({
         queryKey: ["profile"],
@@ -94,51 +84,6 @@ function DashboardContent() {
             }
         })
     })
-
-    const {mutate} = useMutation({
-        mutationFn: (data: CapturePaymentType) => profileService.capturePayment(data),
-        onSuccess: (data: any) => {
-            addMessageBox({ type: "success", desc: "Success!" })
-
-            queryClient.invalidateQueries({ refetchType: "all" })
-            router.replace(pathname)
-
-            let attempts = 0
-            const poll = setInterval(async () => {
-                attempts++
-
-                await queryClient.refetchQueries({ queryKey: ["subscription"] })
-                const profile = queryClient.getQueryData<Profile>(["subscription"])
-                const status = profile?.subscription?.status
-
-                if (status !== "EXPIRED" || attempts >= 6) {
-                    clearInterval(poll)
-                }
-            }, 3000)
-        },
-        onError: (err: AxiosError) => {
-            console.error("Log in error: ", err);
-            switch (err.status) {
-                default:
-                    addMessageBox({
-                        type: "error",
-                        desc: "Something went wrong. Try again",
-                    })
-            }
-        }
-    });
-
-    useEffect(() => {
-        const token = searchParams.getAll("token")[1];
-
-        if (!token) {
-            return;
-        }
-
-        mutate({
-            token
-        });
-    }, []);
 
     const fmt = (n: number) => n.toLocaleString("uk-UA")
 

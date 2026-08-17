@@ -132,7 +132,7 @@ export default function ProfilePage() {
                     </span>
                 </div>
 
-                {isExpired && (
+                {/*isExpired && (
                     <div className={profileStyles.upgradeCta}>
                         <div className={profileStyles.upgradeCtaIcon}>
                             <Sparkles size={18} />
@@ -150,7 +150,7 @@ export default function ProfilePage() {
                             {subscriptionIsPending ? t('processing') : t('upgradeButton')}
                         </button>
                     </div>
-                )}
+                )*/}
             </div>
 
             <div className={profileStyles.panel}>

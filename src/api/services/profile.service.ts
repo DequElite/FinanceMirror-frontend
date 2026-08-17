@@ -29,6 +29,13 @@ export default class ProfileService {
         return data;
     }
 
+    public async createPaddlePayment(){
+        const { data } = await handleResponse(
+            serverClient.post("/profile/payment/paddle/create")
+        );
+        return data;
+    }
+
     public async updateBalance(body: UpdateBalanceSchemaType) {
         validateSchemas(UpdateBalanceSchema, body);
         const { data } = await handleResponse(
