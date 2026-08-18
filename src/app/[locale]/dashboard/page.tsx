@@ -12,7 +12,7 @@ import Spending from "@/types/spending.type"
 import { useTranslations } from "next-intl"
 import Replenishment from "@/types/replenishment.type";
 import BalanceChart from "@/components/layout/BalanceChart";
-import {Suspense} from "react";
+import {Suspense, useEffect} from "react";
 import Loading from "@/components/layout/Loading/Loading"
 import {
     TrendingDown,
@@ -24,6 +24,8 @@ import {
     CircleDollarSign,
     LucideIcon,
 } from "lucide-react"
+import {useSearchParams} from "next/navigation";
+import {queryClient} from "@/app/providers";
 
 export default function DashboardPage() {
     return (
@@ -35,6 +37,28 @@ export default function DashboardPage() {
 
 function DashboardContent() {
     const t = useTranslations('Dashboard');
+    const searchParams = useSearchParams();
+
+    useEffect(() => {
+        const paddleTxn = searchParams.get("paddle_txn")
+
+        if (!paddleTxn) return
+
+        let attempts = 0
+        const poll = setInterval(async () => {
+            attempts++
+            await queryClient.refetchQueries({ queryKey: ["subscription"] })
+            const profile = queryClient.getQueryData<Profile>(["subscription"])
+            const status = profile?.subscription?.status
+
+            if (status !== "EXPIRED" || attempts >= 10) {
+                clearInterval(poll)
+                queryClient.invalidateQueries({ refetchType: "all" })
+            }
+        }, 2000)
+
+        return () => clearInterval(poll)
+    }, [searchParams])
 
     const { data: profile, isLoading: isProfileLoading } = useQuery<Profile | undefined>({
         queryKey: ["profile"],

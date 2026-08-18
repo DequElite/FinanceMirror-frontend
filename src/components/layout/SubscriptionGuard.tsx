@@ -32,7 +32,7 @@ export default function SubscriptionGuard({
     const { addMessageBox } = useMessageBox();
     const locale = useLocale();
 
-    const paddle = usePaddle();
+    const {paddle} = usePaddle();
 
     const {
         data: profile,
@@ -75,17 +75,11 @@ export default function SubscriptionGuard({
             paddle.Checkout.open({
                 transactionId,
                 settings: {
-                    successUrl: `${window.location.origin}/${locale}`,
+                    successUrl: `${window.location.origin}/${locale}/dashboard?paddle_txn=${transactionId}`,
                     theme: "dark",
                     locale: locale === "uk" ? "ru" : "en",
-                    variant: "multi-page",
                 },
             });
-
-            queryClient.invalidateQueries({
-                queryKey: ["subscription"],
-            });
-
         },
 
         onError: (error) => {
