@@ -2,6 +2,7 @@
 
 import { initializePaddle, Paddle } from "@paddle/paddle-js";
 import { useEffect, useState } from "react";
+import {queryClient} from "@/app/providers";
 
 export default function usePaddle() {
     const [paddle, setPaddle] = useState<Paddle>();

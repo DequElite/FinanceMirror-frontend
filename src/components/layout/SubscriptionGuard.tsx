@@ -5,7 +5,7 @@ import { profileService } from "@/api/services/profile.service";
 import Profile from "@/types/profile.type";
 import Button from "@/components/ui/Button";
 import { useMessageBox } from "@/context/MessageBox/useMessageBox";
-import { useTranslations } from "next-intl";
+import {useLocale, useTranslations} from "next-intl";
 import {
     Sparkles,
     Lock,
@@ -15,6 +15,7 @@ import {
     type LucideIcon,
 } from "lucide-react";
 import usePaddle from "@/context/Paddle/usePaddle";
+import {queryClient} from "@/app/providers";
 
 const PERK_ICONS: LucideIcon[] = [
     Sparkles,
@@ -29,6 +30,7 @@ export default function SubscriptionGuard({
 }) {
     const t = useTranslations("SubscriptionGuard");
     const { addMessageBox } = useMessageBox();
+    const locale = useLocale();
 
     const paddle = usePaddle();
 
@@ -70,12 +72,20 @@ export default function SubscriptionGuard({
                 transactionId
             );
 
-            /**
-             * Open Paddle Checkout
-             */
             paddle.Checkout.open({
                 transactionId,
+                settings: {
+                    successUrl: `${window.location.origin}/${locale}`,
+                    theme: "dark",
+                    locale: locale === "uk" ? "ru" : "en",
+                    variant: "multi-page",
+                },
             });
+
+            queryClient.invalidateQueries({
+                queryKey: ["subscription"],
+            });
+
         },
 
         onError: (error) => {
