@@ -5,12 +5,10 @@ import reportStyles from "./reports.module.scss"
 import {useMutation, useQuery} from "@tanstack/react-query"
 import Profile from "@/types/profile.type"
 import { profileService } from "@/api/services/profile.service"
-import { dashboardService } from "@/api/services/dashboard.service"
-import Dashboard from "@/types/dashboard.type"
 import Spending from "@/types/spending.type"
 import {reportService} from "@/api/services/report.service";
 import {AxiosError} from "axios";
-import {useTranslations} from "next-intl";
+import {useLocale, useTranslations} from "next-intl";
 import {ReportType} from "@/types/report.type";
 import {useMessageBox} from "@/context/MessageBox/useMessageBox";
 import {queryClient} from "@/app/providers";
@@ -18,6 +16,7 @@ import { FileBarChart, Sparkles, TrendingUp, TrendingDown } from "lucide-react"
 
 export default function WeeklyReportPage() {
     const t = useTranslations('WeeklyReport');
+    const locale = useLocale();
     const { addMessageBox } = useMessageBox();
 
     const { data: profile } = useQuery<Profile | undefined>({
@@ -64,7 +63,7 @@ export default function WeeklyReportPage() {
     })
 
     const { mutate: createReport, isPending } = useMutation({
-        mutationFn: () => reportService.create(),
+        mutationFn: (locale: string) => reportService.create(locale),
         onSuccess: () => {
             queryClient.invalidateQueries({ queryKey: ["reports"] })
         },
@@ -117,7 +116,7 @@ export default function WeeklyReportPage() {
                 </div>
                 <button
                     className={reportStyles.aiButton}
-                    onClick={() => createReport()}
+                    onClick={() => createReport(locale)}
                     disabled={isPending}
                 >
                     <Sparkles size={16} />
