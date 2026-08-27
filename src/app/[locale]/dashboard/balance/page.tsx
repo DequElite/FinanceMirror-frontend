@@ -9,16 +9,13 @@ import Input, { SelectInput } from "@/components/ui/Input"
 import Button from "@/components/ui/Button"
 import { useMutation, useQuery } from "@tanstack/react-query"
 import { profileService } from "@/api/services/profile.service"
-import { CreateSpendingResponse } from "../../../../types/response/Responses.type"
 import { queryClient } from "@/app/providers"
-import { AxiosError } from "axios"
 import Profile from "@/types/profile.type"
 import { useTranslations } from "next-intl"
 import {useState} from "react";
 import {UPDATE_BALANCE_TYPE_OPTIONS} from "@/types/balanceUpdate.enum";
 import {useMessageBox} from "@/context/MessageBox/useMessageBox";
 import { Wallet, TrendingUp, LayoutGrid } from "lucide-react"
-import {REPLENISHMENT_TYPE_LABELS, ReplenishmentType} from "@/types/replenishment.type"
 import {ApiException} from "@/types/response/ApiException";
 
 export default function BalancePage() {

@@ -227,13 +227,12 @@ export default function PrivacyPolicyPage() {
                         <Link href="/login">Login</Link>
                         <Link href="/register">Sign Up</Link>
                         <Link href="/privacy">{t('title')}</Link>
-                        <a href="/#faq">FAQ</a>
+                        <Link href="/#faq">FAQ</Link>
                     </div>
                     <span className={styles.footer__copy}>© 2026 FinanceMirror. All rights reserved.</span>
                 </div>
             </footer>
 
-            {/* Locale switcher — bottom of page */}
             <div className={styles.footerBottom}>
                 <div className={styles.footerBottom__inner}>
                     <div className={styles.footerBottom__switcher}>

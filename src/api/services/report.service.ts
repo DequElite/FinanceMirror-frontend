@@ -7,7 +7,7 @@ export default class ReportService {
     public async create(locale: string) {
 
         return await handleResponse<void>(
-            serverClient.post("/analytics/ai-report", null, {
+            serverClient.post("/analytics/ai/report", null, {
                 headers: {
                     "Accept-Language": locale
                 }

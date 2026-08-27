@@ -5,9 +5,7 @@ import reportStyles from "./reports.module.scss"
 import {useMutation, useQuery} from "@tanstack/react-query"
 import Profile from "@/types/profile.type"
 import { profileService } from "@/api/services/profile.service"
-import Spending from "@/types/spending.type"
 import {reportService} from "@/api/services/report.service";
-import {AxiosError} from "axios";
 import {useLocale, useTranslations} from "next-intl";
 import {ReportType} from "@/types/report.type";
 import {useMessageBox} from "@/context/MessageBox/useMessageBox";
@@ -89,20 +87,9 @@ export default function WeeklyReportPage() {
         }
     })
 
-    const sumByCategory = (spendings: Spending[], category: string) => {
-        return spendings
-            .filter(s => s.category === category)
-            .reduce((acc, s) => acc + s.price, 0)
-    }
-
     const fmt = (n: number) => n.toLocaleString("uk-UA")
-
     const reportsList = (reports?.reports ?? []).slice().reverse();
-
-    const salary       = profile?.monthSalary ?? 0
     const currency     = profile?.currency ?? ""
-
-    const spendingsList = spendings?.spendings ?? []
 
     return (
         <section className={styles.main}>
