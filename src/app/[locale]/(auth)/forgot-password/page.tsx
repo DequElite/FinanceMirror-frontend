@@ -13,6 +13,7 @@ import Button from "@/components/ui/Button";
 import Link from "next/link";
 import Image from "next/image";
 import { Mail } from "lucide-react";
+import {ApiException} from "@/types/response/ApiException";
 
 export default function ForgotPasswordPage() {
     const {addMessageBox} = useMessageBox();
@@ -24,21 +25,31 @@ export default function ForgotPasswordPage() {
 
     const {mutate, isPending} = useMutation({
         mutationFn: (data: ForgotPasswordSchemaType) => authService.forgotPassword(data),
-        onSuccess: (data: any) => {
+        onSuccess: () => {
             addMessageBox({
                 type: "info",
                 desc: "If user exists, email sent",
             })
         },
-        onError: (err: AxiosError) => {
-            console.error("Log in error: ", err);
-            switch (err.status) {
-                default:
-                    addMessageBox({
-                        type: "error",
-                        desc: "Something went wrong. Try again",
-                    })
+        onError: (err: Error) => {
+            if (err instanceof ApiException) {
+                switch (err.error) {
+
+                    default:
+                        addMessageBox({
+                            type: "error",
+                            desc: "Something went wrong. Try again",
+                        });
+                        break
+                }
+
+                return;
             }
+
+            addMessageBox({
+                type: "error",
+                desc: "Something went wrong. Try again",
+            });
         }
     });
 

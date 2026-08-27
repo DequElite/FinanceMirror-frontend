@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 import Sidebar from "@/components/layout/Sidebar"
-import SubscriptionGuard from "@/components/layout/SubscriptionGuard"
+import {SubscriptionGuard} from "@/components/layout/SubscriptionGuard"
 
 export const metadata: Metadata = {
     title: "FinanceMirror",

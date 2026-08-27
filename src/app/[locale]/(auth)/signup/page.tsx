@@ -1,22 +1,21 @@
 'use client'
 import styles from "@/app/[locale]/(auth)/styles.module.scss";
-import Input, { SelectInput } from "@/components/ui/Input";
+import Input, {SelectInput} from "@/components/ui/Input";
 import Button from "@/components/ui/Button";
 import Link from "next/link";
 import Image from "next/image";
-import { SubmitHandler, useForm } from "react-hook-form";
-import { SignUpSchema, SignUpSchemaType } from "@/api/schemas/auth.schema";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { useMutation } from "@tanstack/react-query";
-import { authService } from "@/api/services/Auth.service";
-import { SignUpResponse } from "../../../../types/response/Responses.type";
-import { AxiosError } from "axios";
-import { SetAccessToken } from "@/utils/accessToken.util";
-import { useRouter } from "next/navigation";
-import { CURRENCY_OPTIONS } from "@/types/currency.enum";
-import { useTranslations } from "next-intl";
+import {SubmitHandler, useForm} from "react-hook-form";
+import {SignUpSchema, SignUpSchemaType} from "@/api/schemas/auth.schema";
+import {zodResolver} from "@hookform/resolvers/zod";
+import {useMutation} from "@tanstack/react-query";
+import {authService} from "@/api/services/Auth.service";
+import {useRouter} from "next/navigation";
+import {CURRENCY_OPTIONS} from "@/types/currency.enum";
+import {useTranslations} from "next-intl";
 import {useMessageBox} from "@/context/MessageBox/useMessageBox";
-import { Mail, Lock, DollarSign } from "lucide-react";
+import {DollarSign, Lock, Mail} from "lucide-react";
+import {ApiException} from "@/types/response/ApiException";
+import {ErrorCode} from "@/types/response/ErrorCode.enum";
 
 export default function SignUp() {
     const t = useTranslations('SignUp');
@@ -35,25 +34,31 @@ export default function SignUp() {
                 desc: "Verification email sent",
             })
         },
-        onError: (err: AxiosError) => {
-            console.error("Sign up error: ", err);
-            switch (err.status) {
-                case 400:
-                    addMessageBox({
-                        type: "error",
-                        desc: "Email already taken",
-                    })
-                case 500:
-                    addMessageBox({
-                        type: "error",
-                        desc: "Something went wrong. Try again",
-                    })
-                default:
-                    addMessageBox({
-                        type: "error",
-                        desc: "Something went wrong. Try again",
-                    })
+        onError: (err: Error) => {
+            if (err instanceof ApiException) {
+                switch (err.error) {
+                    case ErrorCode.EMAIL_ALREADY_USED:
+                        addMessageBox({
+                            type: "error",
+                            desc: "Email already exists, try to login or another email",
+                        });
+                        break;
+
+                    default:
+                        addMessageBox({
+                            type: "error",
+                            desc: "Something went wrong. Try again",
+                        });
+                        break;
+                }
+
+                return;
             }
+
+            addMessageBox({
+                type: "error",
+                desc: "Something went wrong. Try again",
+            });
         }
     });
 

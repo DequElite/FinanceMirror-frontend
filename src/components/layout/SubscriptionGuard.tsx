@@ -16,6 +16,8 @@ import {
 } from "lucide-react";
 import usePaddle from "@/context/Paddle/usePaddle";
 import {queryClient} from "@/app/providers";
+import {ApiException} from "@/types/response/ApiException";
+import {ErrorCode} from "@/types/response/ErrorCode.enum";
 
 const PERK_ICONS: LucideIcon[] = [
     Sparkles,
@@ -23,13 +25,13 @@ const PERK_ICONS: LucideIcon[] = [
     FileText,
 ];
 
-export default function SubscriptionGuard({
-                                              children,
-                                          }: {
+export function SubscriptionGuard({
+                                      children,
+                                  }: {
     children: React.ReactNode;
 }) {
     const t = useTranslations("SubscriptionGuard");
-    const { addMessageBox } = useMessageBox();
+    const {addMessageBox} = useMessageBox();
     const locale = useLocale();
 
     const {paddle} = usePaddle();
@@ -82,17 +84,39 @@ export default function SubscriptionGuard({
             });
         },
 
-        onError: (error) => {
-            console.error(
-                "Subscription error:",
-                error
-            );
+        onError: (err: Error) => {
+            if (err instanceof ApiException) {
+                switch (err.error) {
+                    case ErrorCode.SUBSCRIPTION_ALREADY_ACTIVE:
+                        addMessageBox({
+                            type: "error",
+                            desc: "You already have an active subscription",
+                        });
+                        break;
+
+                    case ErrorCode.PADDLE_PAYMENT_CREATION_FAILED:
+                    case ErrorCode.PADDLE_INVALID_RESPONSE:
+                        addMessageBox({
+                            type: "error",
+                            desc: "Payment service is temporarily unavailable",
+                        });
+                        break;
+
+                    default:
+                        addMessageBox({
+                            type: "error",
+                            desc: "Something went wrong. Try again",
+                        });
+                }
+
+                return;
+            }
 
             addMessageBox({
                 type: "error",
                 desc: "Something went wrong. Try again",
             });
-        },
+        }
     });
 
     const perks = t.raw("perks") as string[];
@@ -156,7 +180,7 @@ export default function SubscriptionGuard({
                                         text-[#a99bff]
                                     "
                                 >
-                                    <Lock size={20} />
+                                    <Lock size={20}/>
                                 </span>
 
                                 <h2

@@ -1,24 +1,24 @@
 'use client'
 
-import { useState } from "react"
+import {useState} from "react"
 import styles from "@/app/[locale]/dashboard/styles.module.scss"
 import spendingStyles from "./spending.module.scss"
 import Button from "@/components/ui/Button"
-import Input, { SelectInput } from "@/components/ui/Input"
-import { CreateSpendingSchema, CreateSpendingSchemaType, DeleteSpendingSchemaType } from "@/api/schemas/spending.schema"
-import { SubmitHandler, useForm } from "react-hook-form"
-import { zodResolver } from "@hookform/resolvers/zod"
-import { CATEGORY_OPTIONS } from "@/types/category.enum"
-import { useMutation, useQuery } from "@tanstack/react-query"
-import { spendingService } from "@/api/services/spending.service"
-import { CreateSpendingResponse } from "../../../../types/response/Responses.type"
-import { AxiosError } from "axios"
-import { profileService } from "@/api/services/profile.service"
+import Input, {SelectInput} from "@/components/ui/Input"
+import {CreateSpendingSchema, CreateSpendingSchemaType, DeleteSpendingSchemaType} from "@/api/schemas/spending.schema"
+import {SubmitHandler, useForm} from "react-hook-form"
+import {zodResolver} from "@hookform/resolvers/zod"
+import {CATEGORY_OPTIONS} from "@/types/category.enum"
+import {useMutation, useQuery} from "@tanstack/react-query"
+import {spendingService} from "@/api/services/spending.service"
+import {profileService} from "@/api/services/profile.service"
 import Profile from "@/types/profile.type"
-import { queryClient } from "@/app/providers"
-import { useTranslations } from "next-intl"
+import {queryClient} from "@/app/providers"
+import {useTranslations} from "next-intl"
 import {useMessageBox} from "@/context/MessageBox/useMessageBox";
-import { LayoutGrid, Tag, Trash2 } from "lucide-react"
+import {LayoutGrid, Tag, Trash2} from "lucide-react"
+import {ApiException} from "@/types/response/ApiException";
+import {ErrorCode} from "@/types/response/ErrorCode.enum";
 
 export default function MoneySpendingPage() {
     const t = useTranslations('MoneySpending')
@@ -52,45 +52,65 @@ export default function MoneySpendingPage() {
 
     const { mutate, isPending } = useMutation({
         mutationFn: (data: CreateSpendingSchemaType) => spendingService.create(data),
-        onSuccess: (data: CreateSpendingResponse) => {
+        onSuccess: () => {
             queryClient.invalidateQueries({ queryKey: ["spendings"] })
         },
-        onError: (err: AxiosError) => {
-            console.error("MoneySpendingPage error: ", err)
-            switch (err.status) {
-                case 500:
-                    addMessageBox({
-                        type: "error",
-                        desc: "Something went wrong. Try again",
-                    })
-                default:
-                    addMessageBox({
-                        type: "error",
-                        desc: "Something went wrong. Try again",
-                    })
+        onError: (err: Error) => {
+            if (err instanceof ApiException) {
+                switch (err.error) {
+                    case ErrorCode.INVALID_CREDENTIALS:
+                        addMessageBox({
+                            type: "error",
+                            desc: "Invalid credentials",
+                        });
+                        break;
+
+                    default:
+                        addMessageBox({
+                            type: "error",
+                            desc: "Something went wrong. Try again",
+                        });
+                }
+
+                return;
             }
+
+            addMessageBox({
+                type: "error",
+                desc: "Something went wrong. Try again",
+            });
         }
     })
 
     const { mutate: deleteMutation } = useMutation({
         mutationFn: (data: DeleteSpendingSchemaType) => spendingService.delete(data),
-        onSuccess: (data) => {
+        onSuccess: () => {
             queryClient.invalidateQueries({ queryKey: ["spendings"] })
         },
-        onError: (err: AxiosError) => {
-            console.error("MoneySpendingPage (delete) error: ", err)
-            switch (err.status) {
-                case 500:
-                    addMessageBox({
-                        type: "error",
-                        desc: "Something went wrong. Try again",
-                    })
-                default:
-                    addMessageBox({
-                        type: "error",
-                        desc: "Something went wrong. Try again",
-                    })
+        onError: (err: Error) => {
+            if (err instanceof ApiException) {
+                switch (err.error) {
+                    case ErrorCode.SPENDING_NOT_FOUND:
+                        addMessageBox({
+                            type: "error",
+                            desc: "Spending not found"
+                        });
+                        break
+
+                    default:
+                        addMessageBox({
+                            type: "error",
+                            desc: "Something went wrong. Try again",
+                        });
+                }
+
+                return;
             }
+
+            addMessageBox({
+                type: "error",
+                desc: "Something went wrong. Try again",
+            });
         }
     })
 

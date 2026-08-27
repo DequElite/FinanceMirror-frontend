@@ -19,6 +19,7 @@ import {UPDATE_BALANCE_TYPE_OPTIONS} from "@/types/balanceUpdate.enum";
 import {useMessageBox} from "@/context/MessageBox/useMessageBox";
 import { Wallet, TrendingUp, LayoutGrid } from "lucide-react"
 import {REPLENISHMENT_TYPE_LABELS, ReplenishmentType} from "@/types/replenishment.type"
+import {ApiException} from "@/types/response/ApiException";
 
 export default function BalancePage() {
     const t = useTranslations('Balance')
@@ -54,7 +55,7 @@ export default function BalancePage() {
 
     const { mutate, isPending } = useMutation({
         mutationFn: (data: UpdateBalanceSchemaType) => profileService.updateBalance(data),
-        onSuccess: (data: CreateSpendingResponse) => {
+        onSuccess: () => {
             queryClient.invalidateQueries({ queryKey: ["profile"] })
             queryClient.invalidateQueries({ queryKey: ["replenishments"] })
             queryClient.invalidateQueries({ queryKey: ["spendings"] })
@@ -64,20 +65,24 @@ export default function BalancePage() {
                 desc: "Balance updated successfully",
             })
         },
-        onError: (err: AxiosError) => {
-            console.error("BalancePage error: ", err)
-            switch (err.status) {
-                case 500:
-                    addMessageBox({
-                        type: "error",
-                        desc: "Something went wrong. Try again",
-                    })
-                default:
-                    addMessageBox({
-                        type: "error",
-                        desc: "Something went wrong. Try again",
-                    })
+        onError: (err: Error) => {
+            if (err instanceof ApiException) {
+                switch (err.error) {
+
+                    default:
+                        addMessageBox({
+                            type: "error",
+                            desc: "Something went wrong. Try again",
+                        });
+                }
+
+                return;
             }
+
+            addMessageBox({
+                type: "error",
+                desc: "Something went wrong. Try again",
+            });
         }
     })
 

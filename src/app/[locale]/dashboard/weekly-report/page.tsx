@@ -13,6 +13,7 @@ import {ReportType} from "@/types/report.type";
 import {useMessageBox} from "@/context/MessageBox/useMessageBox";
 import {queryClient} from "@/app/providers";
 import { FileBarChart, Sparkles, TrendingUp, TrendingDown } from "lucide-react"
+import {ApiException} from "@/types/response/ApiException";
 
 export default function WeeklyReportPage() {
     const t = useTranslations('WeeklyReport');
@@ -67,25 +68,24 @@ export default function WeeklyReportPage() {
         onSuccess: () => {
             queryClient.invalidateQueries({ queryKey: ["reports"] })
         },
-        onError: (err: AxiosError) => {
-            console.error("WeeklyReportPage create report error:", err)
-            switch (err.status) {
-                case 400:
-                    addMessageBox({
-                        type: "error",
-                        desc: "Email or password are incorrect. Try again",
-                    })
-                case 500:
-                    addMessageBox({
-                        type: "error",
-                        desc: "Something went wrong. Try again",
-                    })
-                default:
-                    addMessageBox({
-                        type: "error",
-                        desc: "Something went wrong. Try again",
-                    })
+        onError: (err: Error) => {
+            if (err instanceof ApiException) {
+                switch (err.error) {
+
+                    default:
+                        addMessageBox({
+                            type: "error",
+                            desc: "Something went wrong. Try again",
+                        });
+                }
+
+                return;
             }
+
+            addMessageBox({
+                type: "error",
+                desc: "Something went wrong. Try again",
+            });
         }
     })
 

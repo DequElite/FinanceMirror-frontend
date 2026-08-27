@@ -18,6 +18,8 @@ import Button from "@/components/ui/Button";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Lock } from "lucide-react";
+import {ErrorCode} from "@/types/response/ErrorCode.enum";
+import {ApiException} from "@/types/response/ApiException";
 
 function ResetPasswordContent() {
     const { addMessageBox } = useMessageBox();
@@ -43,8 +45,34 @@ function ResetPasswordContent() {
             });
         },
 
-        onError: (err: AxiosError) => {
+        onError: (err: Error) => {
             console.error("Reset password error:", err);
+
+            if (err instanceof ApiException) {
+                switch (err.error) {
+                    case ErrorCode.PASSWORD_RECOVERY_NOT_FOUND:
+                        addMessageBox({
+                            type: "error",
+                            desc: "Password recovery link is invalid",
+                        });
+                        break;
+
+                    case ErrorCode.PASSWORD_RECOVERY_EXPIRED:
+                        addMessageBox({
+                            type: "error",
+                            desc: "Password recovery link has expired",
+                        });
+                        break;
+
+                    default:
+                        addMessageBox({
+                            type: "error",
+                            desc: "Something went wrong. Try again",
+                        });
+                }
+
+                return;
+            }
 
             addMessageBox({
                 type: "error",

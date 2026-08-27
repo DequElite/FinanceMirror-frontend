@@ -4,22 +4,20 @@ import Image from "next/image";
 import Input from "@/components/ui/Input";
 import Button from "@/components/ui/Button";
 import Link from "next/link";
-import { SubmitHandler, useForm } from "react-hook-form";
-import { LogInSchema, LogInSchemaType } from "@/api/schemas/auth.schema";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { useMutation } from "@tanstack/react-query";
-import { authService } from "@/api/services/Auth.service";
-import { LogInResponse } from "../../../../types/response/Responses.type";
-import { AxiosError } from "axios";
-import { SetAccessToken } from "@/utils/accessToken.util";
-import { useRouter } from "next/navigation";
-import { useTranslations } from "next-intl";
+import {SubmitHandler, useForm} from "react-hook-form";
+import {LogInSchema, LogInSchemaType} from "@/api/schemas/auth.schema";
+import {zodResolver} from "@hookform/resolvers/zod";
+import {useMutation} from "@tanstack/react-query";
+import {authService} from "@/api/services/Auth.service";
+import {useRouter} from "next/navigation";
+import {useTranslations} from "next-intl";
 import {useMessageBox} from "@/context/MessageBox/useMessageBox";
-import { Mail, Lock } from "lucide-react";
+import {Lock, Mail} from "lucide-react";
+import {ApiException} from "@/types/response/ApiException";
+import {ErrorCode} from "@/types/response/ErrorCode.enum";
 
 export default function LogIn() {
     const t = useTranslations('LogIn');
-    const router = useRouter();
     const { addMessageBox } = useMessageBox();
 
     const { register, handleSubmit, formState: { errors } } = useForm<LogInSchemaType>({
@@ -28,31 +26,37 @@ export default function LogIn() {
     });
     const { mutate, isPending } = useMutation({
         mutationFn: (data: LogInSchemaType) => authService.logIn(data),
-        onSuccess: (data: LogInResponse) => {
+        onSuccess: () => {
             addMessageBox({
                 type: "success",
                 desc: "Verification email sent",
             })
         },
-        onError: (err: AxiosError) => {
-            console.error("Log in error: ", err);
-            switch (err.status) {
-                case 400:
-                    addMessageBox({
-                        type: "error",
-                        desc: "Email or password are incorrect. Try again",
-                    })
-                case 500:
-                    addMessageBox({
-                        type: "error",
-                        desc: "Something went wrong. Try again",
-                    })
-                default:
-                    addMessageBox({
-                        type: "error",
-                        desc: "Something went wrong. Try again",
-                    })
+        onError: (err: Error) => {
+            if (err instanceof ApiException) {
+                switch (err.error) {
+                    case ErrorCode.INVALID_CREDENTIALS:
+                        addMessageBox({
+                            type:"error",
+                            desc: "Invalid Credentials",
+                        });
+                        break;
+
+                    default:
+                        addMessageBox({
+                            type: "error",
+                            desc: "Something went wrong. Try again",
+                        });
+                        break;
+                }
+
+                return;
             }
+
+            addMessageBox({
+                type: "error",
+                desc: "Something went wrong. Try again",
+            });
         }
     });
     const onSubmit: SubmitHandler<LogInSchemaType> = (values) => {

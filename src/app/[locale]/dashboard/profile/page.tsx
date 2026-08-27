@@ -12,6 +12,7 @@ import {SubscriptionStatus, SubscriptionType} from "@/types/Subscription.type";
 import { Crown, Mail, Sparkles } from "lucide-react"
 import Button from "@/components/ui/Button";
 import { useTranslations } from "next-intl"
+import {ApiException} from "@/types/response/ApiException";
 
 export default function ProfilePage() {
     const t = useTranslations('Profile')
@@ -31,40 +32,59 @@ export default function ProfilePage() {
 
     const {mutate, isPending} = useMutation({
         mutationFn: (data: ForgotPasswordSchemaType) => authService.forgotPassword(data),
-        onSuccess: (data: any) => {
+        onSuccess: () => {
             addMessageBox({
                 type: "info",
                 desc: "If user exists, email sent",
             })
         },
-        onError: (err: AxiosError) => {
-            console.error("Log in error: ", err);
-            switch (err.status) {
-                default:
-                    addMessageBox({
-                        type: "error",
-                        desc: "Something went wrong. Try again",
-                    })
+        onError: (err: Error) => {
+            if (err instanceof ApiException) {
+                switch (err.error) {
+
+                    default:
+                        addMessageBox({
+                            type: "error",
+                            desc: "Something went wrong. Try again",
+                        });
+                        break
+                }
+
+                return;
             }
+
+            addMessageBox({
+                type: "error",
+                desc: "Something went wrong. Try again",
+            });
         }
     });
 
-    const {mutate: subscriptionMutate, isPending: subscriptionIsPending} = useMutation({
-        mutationFn: () => profileService.createPayment(),
+    /*const {mutate: subscriptionMutate, isPending: subscriptionIsPending} = useMutation({
+        mutationFn: () => profileService.(),
         onSuccess: (data: any) => {
             window.location.href = data;
         },
-        onError: (err: AxiosError) => {
-            console.error("Log in error: ", err);
-            switch (err.status) {
-                default:
-                    addMessageBox({
-                        type: "error",
-                        desc: "Something went wrong. Try again",
-                    })
+        onError: (err: Error) => {
+            if (err instanceof ApiException) {
+                switch (err.error) {
+
+                    default:
+                        addMessageBox({
+                            type: "error",
+                            desc: "Something went wrong. Try again",
+                        });
+                }
+
+                return;
             }
+
+            addMessageBox({
+                type: "error",
+                desc: "Something went wrong. Try again",
+            });
         }
-    });
+    });*/
 
     const subscription = profile?.subscription ?? null;
     const email = profile?.email ?? "";
@@ -92,9 +112,9 @@ export default function ProfilePage() {
         mutate({ email });
     }
 
-    const handleUpdateSubscription = () => {
+    /*const handleUpdateSubscription = () => {
         subscriptionMutate();
-    }
+    }*/
 
     return (
         <section className={profileStyles.main}>
