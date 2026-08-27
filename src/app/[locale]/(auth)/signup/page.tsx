@@ -9,7 +9,7 @@ import { SignUpSchema, SignUpSchemaType } from "@/api/schemas/auth.schema";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation } from "@tanstack/react-query";
 import { authService } from "@/api/services/Auth.service";
-import { SignUpResponse } from "@/types/Response.type";
+import { SignUpResponse } from "../../../../types/response/Responses.type";
 import { AxiosError } from "axios";
 import { SetAccessToken } from "@/utils/accessToken.util";
 import { useRouter } from "next/navigation";
@@ -29,7 +29,7 @@ export default function SignUp() {
     });
     const { mutate, isPending } = useMutation({
         mutationFn: (data: SignUpSchemaType) => authService.signUp(data),
-        onSuccess: (data: SignUpResponse) => {
+        onSuccess: () => {
             addMessageBox({
                 type: "success",
                 desc: "Verification email sent",

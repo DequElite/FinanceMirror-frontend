@@ -15,7 +15,7 @@ import { useMessageBox } from "@/context/MessageBox/useMessageBox";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useMutation } from "@tanstack/react-query";
 import { authService } from "@/api/services/Auth.service";
-import { SignUpResponse } from "@/types/Response.type";
+import { SignUpResponse } from "../../../../types/response/Responses.type";
 import { SetAccessToken } from "@/utils/accessToken.util";
 import { AxiosError } from "axios";
 import { Mail } from "lucide-react";

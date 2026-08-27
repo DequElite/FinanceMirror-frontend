@@ -1,7 +1,7 @@
 import { gql } from "@apollo/client";
 import { serverGraphClient } from "@/api/clients/server.client";
 import {DashboardQueryInterface} from "@/api/query/dashboard/dashboard.query.interface";
-import {DashboardResponse} from "@/types/Response.type";
+import {DashboardResponse} from "../../types/response/Responses.type";
 
 export default class DashboardService {
 

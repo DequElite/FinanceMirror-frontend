@@ -13,22 +13,18 @@ export default class SpendingService {
     public async delete(body: DeleteSpendingSchemaType) {
         validateSchemas(DeleteSpendingSchema, body);
 
-        const { data } = await handleResponse(
+        return await handleResponse<void>(
             serverClient.delete(`/spending/delete/${body.id}`)
         );
-
-        return data;
     }
 
     public async create(body: CreateSpendingSchemaType) {
 
         validateSchemas(CreateSpendingSchema, body);
 
-        const { data } = await handleResponse(
+        return await handleResponse<void>(
             serverClient.post("/spending/new", body)
         );
-
-        return data;
     }
 }
 

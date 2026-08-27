@@ -2,12 +2,7 @@ import User from "@/types/user.type";
 import Dashboard from "@/types/dashboard.type";
 import Profile from "@/types/profile.type";
 
-export interface SignUpResponse {
-    user: User;
-    accessToken: string;
-}
-
-export interface LogInResponse {
+export interface VerifyResponse {
     user: User;
     accessToken: string;
 }

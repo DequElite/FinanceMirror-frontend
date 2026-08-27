@@ -1,24 +1,41 @@
 import { AxiosError, AxiosResponse } from "axios";
+import {ApiException} from "@/types/response/ApiException";
+import {ErrorCode} from "@/types/response/ErrorCode.enum";
+import ApiResponse from "@/types/response/ApiResponse.type";
 
-export async function handleResponse<T>(promise: Promise<AxiosResponse<T>>): Promise<{ data: T }> {
+export async function handleResponse<T>(
+    promise:Promise<AxiosResponse<ApiResponse<T>>>
+): Promise<T> {
+
     try {
-        const res = await promise;
-        return { data: res.data };
-    } catch (err: any) {
-        if (err.isAxiosError) {
-            const axiosError = err as AxiosError;
-            
-            if (axiosError.response) {
-                // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-                //@ts-expect-error
-                throw new AxiosError(axiosError.response.data?.message || 'Server error', axiosError.code, axiosError.config, axiosError.request, axiosError.response);
+        const response = await promise;
+
+        return response.data.data as T;
+
+    } catch (err) {
+
+        if (err instanceof AxiosError) {
+
+            if (err.response) {
+                const response = err.response.data;
+
+                throw new ApiException(
+                    response.timestamp,
+                    response.status,
+                    response.error as ErrorCode | null,
+                    response.message
+                );
             }
-            
-            if (axiosError.request) {
-                throw new AxiosError('No response from server', axiosError.code, axiosError.config, axiosError.request);
+
+            if (err.request) {
+                throw new Error("No response from server");
             }
         }
-        
-        throw new Error(err.message || 'Unknown error');
+
+        throw new Error(
+            err instanceof Error
+                ? err.message
+                : "Unknown error"
+        );
     }
 }

@@ -9,7 +9,7 @@ import { LogInSchema, LogInSchemaType } from "@/api/schemas/auth.schema";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation } from "@tanstack/react-query";
 import { authService } from "@/api/services/Auth.service";
-import { LogInResponse } from "@/types/Response.type";
+import { LogInResponse } from "../../../../types/response/Responses.type";
 import { AxiosError } from "axios";
 import { SetAccessToken } from "@/utils/accessToken.util";
 import { useRouter } from "next/navigation";

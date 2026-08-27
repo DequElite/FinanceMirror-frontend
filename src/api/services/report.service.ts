@@ -6,17 +6,13 @@ export default class ReportService {
 
     public async create(locale: string) {
 
-        const { data } = await handleResponse(
+        return await handleResponse<void>(
             serverClient.post("/analytics/ai-report", null, {
                 headers: {
                     "Accept-Language": locale
                 }
             })
         );
-
-        console.debug(data)
-
-        return data;
     }
 }
 

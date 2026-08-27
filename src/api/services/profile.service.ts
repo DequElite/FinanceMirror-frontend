@@ -1,48 +1,27 @@
 import serverClient, { serverGraphClient } from "@/api/clients/server.client";
 import { gql } from "@apollo/client";
 import {ProfileQueryInterface} from "@/api/query/profile/profile.query.interface";
-import {ProfileResponse} from "@/types/Response.type";
+import {ProfileResponse} from "../../types/response/Responses.type";
 import {
     UpdateBalanceSchema,
     UpdateBalanceSchemaType,
-    CapturePaymentType,
-    CapturePaymentSchema
 } from "@/api/schemas/profile.schema";
 import {validateSchemas} from "@/utils/validateShemas.util";
 import {handleResponse} from "@/utils/handleResponse.util";
 
 export default class ProfileService {
 
-    public async capturePayment(body: CapturePaymentType){
-        validateSchemas(CapturePaymentSchema, body);
-
-        const { data } = await handleResponse(
-            serverClient.post("/profile/payment/paypal/capture", body)
-        );
-        return data;
-    }
-
-    public async createPayment(){
-        const { data } = await handleResponse(
-            serverClient.post("/profile/payment/paypal/create")
-        );
-        return data;
-    }
-
     public async createPaddlePayment(){
-        const { data } = await handleResponse(
+        return await handleResponse<string>(
             serverClient.post("/profile/payment/paddle/create")
         );
-        return data;
     }
 
     public async updateBalance(body: UpdateBalanceSchemaType) {
         validateSchemas(UpdateBalanceSchema, body);
-        const { data } = await handleResponse(
+        return await handleResponse<void>(
             serverClient.post("/profile/balance/update", body)
         );
-
-        return data;
     }
 
     public async getProfile(includes: ProfileQueryInterface) {
