@@ -22,7 +22,7 @@ import {ErrorCode} from "@/types/response/ErrorCode.enum";
 
 export default function MoneySpendingPage() {
     const t = useTranslations('MoneySpending')
-    const [open, setOpen] = useState(false)
+    const [open, setOpen] = useState(false);
     const { addMessageBox } = useMessageBox();
 
     const { data: profile } = useQuery<Profile | undefined>({

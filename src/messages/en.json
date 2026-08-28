@@ -557,7 +557,11 @@
     "currentBalanceLabel": "CURRENT BALANCE",
     "inProfit": "in profit",
     "inLoss": "in loss",
-    "spentPercentOfIncome": "{percent}% of monthly income spent"
+    "spentPercentOfIncome": "{percent}% of monthly income spent",
+    "canIBuyItTitle": "Can-I-Buy-It?",
+    "canIBuyItSub": "AI will evaluate your purchase",
+    "aiReportTitle": "AI-report",
+    "aiReportSub": "Full finance analysis"
   },
   "Balance": {
     "title": "Balance",

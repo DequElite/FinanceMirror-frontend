@@ -556,7 +556,11 @@
     "currentBalanceLabel": "ПОТОЧНИЙ БАЛАНС",
     "inProfit": "у прибутку",
     "inLoss": "у збитку",
-    "spentPercentOfIncome": "{percent}% місячного доходу витрачено"
+    "spentPercentOfIncome": "{percent}% місячного доходу витрачено",
+    "canIBuyItTitle": "Чи можу я це купити?",
+    "canIBuyItSub": "AI оцінить твою покупку",
+    "aiReportTitle": "AI-звіт",
+    "aiReportSub": "Повний фінансовий аналіз"
   },
   "Balance": {
     "title": "Баланс",

@@ -22,3 +22,8 @@ export interface ProfileResponse {
 export interface DashboardResponse {
     dashboard: Dashboard;
 }
+
+export interface CanIBuyItResponse {
+    aiResponse: string;
+    remainingBudget: string;
+}

@@ -1,6 +1,9 @@
 import serverClient from "@/api/clients/server.client";
 
 import { handleResponse } from "@/utils/handleResponse.util";
+import {CanIBuyItSchema, CanIBuyItSchemaType} from "@/api/schemas/report.schema";
+import {validateSchemas} from "@/utils/validateShemas.util";
+import {CanIBuyItResponse} from "@/types/response/Responses.type";
 
 export default class ReportService {
 
@@ -12,6 +15,14 @@ export default class ReportService {
                     "Accept-Language": locale
                 }
             })
+        );
+    }
+
+    public async canIBuyIt(body: CanIBuyItSchemaType) {
+        validateSchemas(CanIBuyItSchema, body);
+
+        return await handleResponse<CanIBuyItResponse>(
+            serverClient.post("/analytics/ai/can-i-buy-it", body)
         );
     }
 }

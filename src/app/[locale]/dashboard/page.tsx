@@ -12,7 +12,7 @@ import Spending from "@/types/spending.type"
 import { useTranslations } from "next-intl"
 import Replenishment from "@/types/replenishment.type";
 import BalanceChart from "@/components/layout/BalanceChart";
-import {Suspense, useEffect} from "react";
+import {Suspense, useEffect, useState} from "react";
 import Loading from "@/components/layout/Loading/Loading"
 import {
     TrendingDown,
@@ -22,10 +22,18 @@ import {
     Gauge,
     Trophy,
     CircleDollarSign,
-    LucideIcon,
+    LucideIcon, ArrowUpRight, Sparkles, Subtitles,
 } from "lucide-react"
 import {useSearchParams} from "next/navigation";
 import {queryClient} from "@/app/providers";
+import Link from "next/link";
+import Input, {SelectInput} from "@/components/ui/Input";
+import {CATEGORY_OPTIONS} from "@/types/category.enum";
+import Button from "@/components/ui/Button";
+import {useForm} from "react-hook-form";
+import {CreateSpendingSchema, CreateSpendingSchemaType} from "@/api/schemas/spending.schema";
+import {zodResolver} from "@hookform/resolvers/zod";
+import {CanIBuyItSchema, CanIBuyItSchemaType} from "@/api/schemas/report.schema";
 
 export default function DashboardPage() {
     return (
@@ -38,6 +46,12 @@ export default function DashboardPage() {
 function DashboardContent() {
     const t = useTranslations('Dashboard');
     const searchParams = useSearchParams();
+    const [open, setOpen] = useState(false);
+
+    const { register, handleSubmit, formState: { errors } } = useForm<CanIBuyItSchemaType>({
+        mode: "onChange",
+        resolver: zodResolver(CanIBuyItSchema)
+    })
 
     useEffect(() => {
         const paddleTxn = searchParams.get("paddle_txn")
@@ -234,61 +248,151 @@ function DashboardContent() {
     ]
 
     return (
-        <section className={styles.main}>
-            <header className={styles.header}>
-                <h2>{t('title')}</h2>
-                <p>{new Date().toLocaleDateString("en-GB", { month: "long", year: "numeric" })}</p>
-            </header>
+        <>
+            <section className={styles.main}>
+                <header className={styles.header}>
+                    <h2>{t('title')}</h2>
+                    <p>{new Date().toLocaleDateString("en-GB", { month: "long", year: "numeric" })}</p>
+                </header>
 
-            <section className={styles.board}>
+                <section className={styles.board}>
 
-                <div className={styles.balanceCard}>
-                    <div className={styles.balanceCardTop}>
-                        <p className={styles.balanceLabel}>{t('currentBalanceLabel')}</p>
-                        <span className={`${styles.badge} ${isProfit ? styles.badgeUp : styles.badgeDown}`}>
-                            {isProfit ? <TrendingUp size={14} /> : <TrendingDown size={14} />}
-                            {isProfit ? t('inProfit') : t('inLoss')}
-                        </span>
+                    <div className={styles.balanceCard}>
+                        <div className={styles.balanceCardTop}>
+                            <p className={styles.balanceLabel}>{t('currentBalanceLabel')}</p>
+                            <span className={`${styles.badge} ${isProfit ? styles.badgeUp : styles.badgeDown}`}>
+                                {isProfit ? <TrendingUp size={14} /> : <TrendingDown size={14} />}
+                                {isProfit ? t('inProfit') : t('inLoss')}
+                            </span>
+                        </div>
+                        <div className={styles.balanceValue}>
+                            <strong>{fmt(balance)}</strong>
+                            <span>{currency}</span>
+                        </div>
+                        <p className={styles.balanceSub}>
+                            {t('spentPercentOfIncome', { percent: spentPercent })}
+                        </p>
                     </div>
-                    <div className={styles.balanceValue}>
-                        <strong>{fmt(balance)}</strong>
-                        <span>{currency}</span>
-                    </div>
-                    <p className={styles.balanceSub}>
-                        {t('spentPercentOfIncome', { percent: spentPercent })}
-                    </p>
-                </div>
 
-                <ul className={styles.cards}>
-                    {cards.map((card) => {
-                        const CardIcon = card.icon
-                        return (
-                            <li
-                                key={card.key}
-                                className={`${styles.card} ${styles[card.color]}`}
+                    <ul className={styles.cards}>
+                        {cards.map((card) => {
+                            const CardIcon = card.icon
+                            return (
+                                <li
+                                    key={card.key}
+                                    className={`${styles.card} ${styles[card.color]}`}
+                                >
+                                    <span className={styles.cardIcon}>
+                                        <CardIcon size={18} />
+                                    </span>
+                                    <p className={styles.cardLabel}>{card.label}</p>
+                                    <div>
+                                        <strong>{card.value}</strong>
+                                        <p>{card.sub}</p>
+                                    </div>
+                                </li>
+                            )
+                        })}
+                    </ul>
+
+                    <div className={styles.analytics}>
+                        <ExpensesChart data={chartData} />
+                        <CategoryChart data={categoryData} noDataLabel={t('noSpendings')} />
+                    </div>
+
+                    <div className={styles.analytics}>
+                        <BalanceChart data={buildBalanceChartData(replenishments?.replenishment ?? [])} />
+
+                        <div className={styles.interactive}>
+                            <button
+                                type="button"
+                                onClick={() => {setOpen(true)}}
+                                className={`${styles.actionCard} ${styles['actionCard--accent']}`}
                             >
-                                <span className={styles.cardIcon}>
-                                    <CardIcon size={18} />
+                                <span className={styles.actionCardIcon}>
+                                    <Sparkles size={20} />
                                 </span>
-                                <p className={styles.cardLabel}>{card.label}</p>
-                                <div>
-                                    <strong>{card.value}</strong>
-                                    <p>{card.sub}</p>
-                                </div>
-                            </li>
-                        )
-                    })}
-                </ul>
+                                <span className={styles.actionCardBody}>
+                                    <span className={styles.actionCardTitle}>{t('canIBuyItTitle')}</span>
+                                    <span className={styles.actionCardSub}>{t('canIBuyItSub')}</span>
+                                </span>
+                            </button>
 
-                <div className={styles.analytics}>
-                    <ExpensesChart data={chartData} />
-                    <CategoryChart data={categoryData} noDataLabel={t('noSpendings')} />
-                </div>
-
-                <div className={styles.analytics}>
-                    <BalanceChart data={buildBalanceChartData(replenishments?.replenishment ?? [])} />
-                </div>
+                            <Link
+                                href={"/dashboard/weekly-report"}
+                                className={`${styles.actionCard} ${styles['actionCard--plain']}`}
+                            >
+                                <span className={styles.actionCardMain}>
+                                    <span className={styles.actionCardIcon}>
+                                        <Trophy size={18} />
+                                    </span>
+                                    <span className={styles.actionCardBody}>
+                                        <span className={styles.actionCardTitle}>{t('aiReportTitle')}</span>
+                                        <span className={styles.actionCardSub}>{t('aiReportSub')}</span>
+                                    </span>
+                                </span>
+                                <ArrowUpRight size={18} className={styles.actionCardArrow} />
+                            </Link>
+                        </div>
+                    </div>
+                </section>
             </section>
-        </section>
+
+            {open && (
+                <>
+                    <div
+                        onClick={() => {
+                            console.log("OPEN CIBI");
+                            setOpen(true);
+                        }}
+                        className="fixed inset-0 z-40 bg-black/25 backdrop-blur-[2px]"
+                    />
+
+                    <form
+                        className="
+                            fixed z-50
+                            top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2
+                            w-[90vw] max-w-[420px]
+                            bg-white rounded-3xl
+                            p-8 flex flex-col gap-2
+                            shadow-2xl
+                        "
+                    >
+                        <h2 className="text-[1.2rem] font-semibold text-center mb-2">
+                            {t('modalTitle')}
+                        </h2>
+
+                        <Input
+                            type="number"
+                            label={t('priceLabel')}
+                            placeholder={t('pricePlaceholder')}
+                            isError={!!errors.price}
+                            svg={<CircleDollarSign />}
+                            errorText={typeof errors.price?.message === 'string' ? errors.price.message : ''}
+                            {...register('price')}
+                        />
+
+                        <Input
+                            type="text"
+                            label={t('descriptionLabel')}
+                            placeholder={t('descriptionPlaceholder')}
+                            isError={!!errors.description}
+                            svg={<Subtitles />}
+                            errorText={typeof errors.description?.message === 'string' ? errors.description.message : ''}
+                            {...register('description')}
+                        />
+
+                        <button
+                            onClick={() => setOpen(false)}
+                            className="text-[#65758B] text-sm text-center mt-1 hover:underline cursor-pointer"
+                        >
+                            {t('backButton')}
+                        </button>
+                    </form>
+                </>
+            )}
+        </>
     )
 }
+
+//todo: доделать мутацию, кнопку которая сабмитит форму, и окно ответа
