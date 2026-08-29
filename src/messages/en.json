@@ -561,7 +561,14 @@
     "canIBuyItTitle": "Can-I-Buy-It?",
     "canIBuyItSub": "AI will evaluate your purchase",
     "aiReportTitle": "AI-report",
-    "aiReportSub": "Full finance analysis"
+    "aiReportSub": "Full finance analysis",
+    "priceLabel": "Price",
+    "pricePlaceholder": "Price",
+    "descriptionLabel": "Description",
+    "descriptionPlaceholder": "Description",
+    "createButton": "Create spending",
+    "backButton": "Back",
+    "modalTitle": "Add new spending"
   },
   "Balance": {
     "title": "Balance",

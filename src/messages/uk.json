@@ -560,7 +560,14 @@
     "canIBuyItTitle": "Чи можу я це купити?",
     "canIBuyItSub": "AI оцінить твою покупку",
     "aiReportTitle": "AI-звіт",
-    "aiReportSub": "Повний фінансовий аналіз"
+    "aiReportSub": "Повний фінансовий аналіз",
+    "priceLabel": "Price",
+    "pricePlaceholder": "Price",
+    "descriptionLabel": "Description",
+    "descriptionPlaceholder": "Description",
+    "createButton": "Create spending",
+    "backButton": "Back",
+    "modalTitle": "Add new spending"
   },
   "Balance": {
     "title": "Баланс",

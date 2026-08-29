@@ -18,11 +18,15 @@ export default class ReportService {
         );
     }
 
-    public async canIBuyIt(body: CanIBuyItSchemaType) {
+    public async canIBuyIt(body: CanIBuyItSchemaType, locale: string) {
         validateSchemas(CanIBuyItSchema, body);
 
         return await handleResponse<CanIBuyItResponse>(
-            serverClient.post("/analytics/ai/can-i-buy-it", body)
+            serverClient.post("/analytics/ai/can-i-buy-it", body, {
+                headers: {
+                    "Accept-Language": locale
+                }
+            })
         );
     }
 }

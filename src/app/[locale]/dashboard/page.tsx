@@ -3,13 +3,13 @@
 import styles from "./styles.module.scss"
 import ExpensesChart from "@/components/layout/ExpensesChart"
 import CategoryChart from "@/components/layout/CategoryChart"
-import { useQuery} from "@tanstack/react-query"
+import {useMutation, useQuery} from "@tanstack/react-query"
 import { profileService } from "@/api/services/profile.service"
 import { dashboardService } from "@/api/services/dashboard.service"
 import Profile from "@/types/profile.type"
 import Dashboard from "@/types/dashboard.type"
 import Spending from "@/types/spending.type"
-import { useTranslations } from "next-intl"
+import {useLocale, useTranslations} from "next-intl"
 import Replenishment from "@/types/replenishment.type";
 import BalanceChart from "@/components/layout/BalanceChart";
 import {Suspense, useEffect, useState} from "react";
@@ -22,7 +22,7 @@ import {
     Gauge,
     Trophy,
     CircleDollarSign,
-    LucideIcon, ArrowUpRight, Sparkles, Subtitles,
+    LucideIcon, ArrowUpRight, Sparkles, Subtitles, Wallet,
 } from "lucide-react"
 import {useSearchParams} from "next/navigation";
 import {queryClient} from "@/app/providers";
@@ -30,10 +30,16 @@ import Link from "next/link";
 import Input, {SelectInput} from "@/components/ui/Input";
 import {CATEGORY_OPTIONS} from "@/types/category.enum";
 import Button from "@/components/ui/Button";
-import {useForm} from "react-hook-form";
-import {CreateSpendingSchema, CreateSpendingSchemaType} from "@/api/schemas/spending.schema";
+import {SubmitHandler, useForm} from "react-hook-form";
+import {CreateSpendingSchema, CreateSpendingSchemaType, DeleteSpendingSchemaType} from "@/api/schemas/spending.schema";
 import {zodResolver} from "@hookform/resolvers/zod";
 import {CanIBuyItSchema, CanIBuyItSchemaType} from "@/api/schemas/report.schema";
+import {spendingService} from "@/api/services/spending.service";
+import {ApiException} from "@/types/response/ApiException";
+import {ErrorCode} from "@/types/response/ErrorCode.enum";
+import {useMessageBox} from "@/context/MessageBox/useMessageBox";
+import {reportService} from "@/api/services/report.service";
+import {CanIBuyItResponse} from "@/types/response/Responses.type";
 
 export default function DashboardPage() {
     return (
@@ -47,8 +53,10 @@ function DashboardContent() {
     const t = useTranslations('Dashboard');
     const searchParams = useSearchParams();
     const [open, setOpen] = useState(false);
+    const { addMessageBox } = useMessageBox();
+    const locale = useLocale();
 
-    const { register, handleSubmit, formState: { errors } } = useForm<CanIBuyItSchemaType>({
+    const { register, handleSubmit, formState: { errors }, reset: resetForm } = useForm<CanIBuyItSchemaType>({
         mode: "onChange",
         resolver: zodResolver(CanIBuyItSchema)
     })
@@ -122,6 +130,52 @@ function DashboardContent() {
             }
         })
     })
+
+    const { mutate: cibiMutation, isPending, data: cibiData, reset:resetCibi } = useMutation({
+        mutationFn: (data: CanIBuyItSchemaType) => reportService.canIBuyIt(data, locale),
+        onSuccess: (data: CanIBuyItResponse) => {
+                addMessageBox({
+                    type: "success",
+                    desc: ""
+                })
+        },
+        onError: (err: Error) => {
+            if (err instanceof ApiException) {
+                switch (err.error) {
+                    case ErrorCode.SPENDING_NOT_FOUND:
+                        addMessageBox({
+                            type: "error",
+                            desc: "Spending not found"
+                        });
+                        break
+
+                    default:
+                        addMessageBox({
+                            type: "error",
+                            desc: "Something went wrong. Try again",
+                        });
+                }
+
+                return;
+            }
+
+            addMessageBox({
+                type: "error",
+                desc: "Something went wrong. Try again",
+            });
+        }
+    })
+
+    const onSubmit: SubmitHandler<CanIBuyItSchemaType> = (values) => {
+        cibiMutation(
+            values
+        )
+    };
+
+    const closeResult = () => {
+        resetCibi()
+        resetForm()
+    }
 
     const fmt = (n: number) => n.toLocaleString("uk-UA")
 
@@ -342,7 +396,6 @@ function DashboardContent() {
                 <>
                     <div
                         onClick={() => {
-                            console.log("OPEN CIBI");
                             setOpen(true);
                         }}
                         className="fixed inset-0 z-40 bg-black/25 backdrop-blur-[2px]"
@@ -357,6 +410,7 @@ function DashboardContent() {
                             p-8 flex flex-col gap-2
                             shadow-2xl
                         "
+                        onSubmit={handleSubmit(onSubmit)}
                     >
                         <h2 className="text-[1.2rem] font-semibold text-center mb-2">
                             {t('modalTitle')}
@@ -368,8 +422,14 @@ function DashboardContent() {
                             placeholder={t('pricePlaceholder')}
                             isError={!!errors.price}
                             svg={<CircleDollarSign />}
-                            errorText={typeof errors.price?.message === 'string' ? errors.price.message : ''}
-                            {...register('price')}
+                            errorText={
+                                typeof errors.price?.message === "string"
+                                    ? errors.price.message
+                                    : ""
+                            }
+                            {...register("price", {
+                                valueAsNumber: true
+                            })}
                         />
 
                         <Input
@@ -382,6 +442,13 @@ function DashboardContent() {
                             {...register('description')}
                         />
 
+                        <Button
+                            text={t('createButton')}
+                            onClick={() => {}}
+                            disabled={isPending}
+                            type="submit"
+                        />
+
                         <button
                             onClick={() => setOpen(false)}
                             className="text-[#65758B] text-sm text-center mt-1 hover:underline cursor-pointer"
@@ -391,8 +458,88 @@ function DashboardContent() {
                     </form>
                 </>
             )}
+
+            {cibiData && (
+                <>
+                    <div
+                        onClick={closeResult}
+                        className="fixed inset-0 z-40 bg-black/25 backdrop-blur-[2px]"
+                    />
+
+                    <div
+                        className="
+                            fixed z-50
+                            top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2
+                            w-[90vw] max-w-[440px]
+                            rounded-3xl overflow-hidden
+                            shadow-[0_30px_70px_-20px_rgba(15,23,43,0.55)]
+                        "
+                    >
+                        <div
+                            className="
+                                relative
+                                bg-[linear-gradient(135deg,#0F172B_0%,#2F2C69_100%)]
+                                px-8 pt-8 pb-7
+                                flex flex-col items-center text-center
+                            "
+                        >
+                            <div
+                                className="
+                                    pointer-events-none absolute inset-0
+                                    bg-[radial-gradient(circle_at_15%_0%,rgba(124,109,248,0.35),transparent_55%)]
+                                "
+                            />
+
+                            <span
+                                className="
+                                    relative z-10 w-11 h-11 rounded-2xl
+                                    bg-white/10 border border-white/15
+                                    flex items-center justify-center mb-4
+                                    text-[#A99BFF]
+                                "
+                            >
+                                <Sparkles size={19} />
+                            </span>
+
+                            <h2 className="relative z-10 text-white text-[1.2rem] font-bold">
+                                {t('resultTitle')}
+                            </h2>
+
+                            <div
+                                className="
+                                    relative z-10 mt-5 w-full text-left
+                                    bg-white/[0.06] border border-white/10
+                                    rounded-2xl px-5 py-4
+                                "
+                            >
+                                <p className="text-white/75 text-[13.5px] leading-relaxed">
+                                    {cibiData.aiResponse}
+                                </p>
+                            </div>
+                        </div>
+
+                        <div className="bg-white px-8 pt-6 pb-8 flex flex-col items-center gap-5">
+                            <div className="w-full bg-[#F8F9FB] rounded-2xl px-5 py-4 flex flex-col gap-1">
+                                <span className="flex items-center gap-1.5 text-[#65758B] text-xs font-medium uppercase tracking-wide">
+                                    <Wallet size={13} />
+                                    {t('balanceAfterLabel')}
+                                </span>
+                                <strong className="text-[#131226] text-[1.6rem] font-bold">
+                                    {cibiData.remainingBudget} <span className="text-[#90A1B9] text-base font-medium">({currency})</span>
+                                </strong>
+                            </div>
+                            <button
+                                type="button"
+                                onClick={closeResult}
+                                className="text-[#65758B] text-sm hover:underline cursor-pointer"
+                            >
+                                {t('backButton')}
+                            </button>
+                        </div>
+                    </div>
+                </>
+            )}
+
         </>
     )
 }
-
-//todo: доделать мутацию, кнопку которая сабмитит форму, и окно ответа
