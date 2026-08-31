@@ -449,7 +449,25 @@
       "privacy": "Privacy policy",
       "faq": "FAQ",
       "copyright": "© 2026 FinanceMirror. All rights reserved."
+    },
+    "canIBuyIt": {
+      "titleLine1": "Wanna buy something? Ask",
+      "titleHighlight": "FinanceMirror",
+      "subtitle": "Enter your purchase and price — FinanceMirror will evaluate it based on your actual financial situation.",
+      "formTitle": "Can I buy it?",
+      "descriptionLabel": "Description",
+      "descriptionValue": "Headphones",
+      "priceLabel": "Price",
+      "priceValue": "$200",
+      "analyzeButton": "Analyze",
+      "aiResponseLabel": "AI response",
+      "badge": "Can",
+      "resultText": "Yes, you can. After this purchase you'll have $408 left until payday, and you're still within your daily limit.",
+      "balanceAfterLabel": "Balance after",
+      "disclaimer": "The answer is generated in seconds based on your real data, not a template.",
+      "ctaLink": "Try it on your data"
     }
+
   },
   "LogIn": {
     "title": "Welcome to FinanceMirror!",

@@ -23,7 +23,7 @@ import {
   Timer,
   Activity,
   Crown,
-  Play,
+  Play, CircleDollarSign, ShoppingBag,
 } from 'lucide-react'
 import { ReturnAccessToken } from '@/utils/accessToken.util'
 import styles from './landing.module.scss'
@@ -312,6 +312,70 @@ export default function Home() {
                 </div>
               </Reveal>
             </div>
+          </div>
+        </section>
+
+        {/* ---------------------------------------------------- Can-I-Buy-It demo */}
+        <section className={`${styles.section} ${styles['section--soft']}`}>
+          <div className={styles.section__inner}>
+            <Reveal className={styles.sectionHead}>
+              <h2 className={styles.sectionHead__title}>
+                {t('canIBuyIt.titleLine1')} <span>{t('canIBuyIt.titleHighlight')}</span>
+              </h2>
+              <p className={styles.sectionHead__subtitle}>
+                {t('canIBuyIt.subtitle')}
+              </p>
+            </Reveal>
+
+            <div className={styles.cibiDemo}>
+              <Reveal className={styles.cibiDemo__form}>
+                <h3 className={styles.cibiDemo__formTitle}>{t('canIBuyIt.formTitle')}</h3>
+
+                <span className={styles.cibiDemo__label}>{t('canIBuyIt.descriptionLabel')}</span>
+                <div className={styles.cibiDemo__input}>
+                  <ShoppingBag size={16} />
+                  <span>{t('canIBuyIt.descriptionValue')}</span>
+                </div>
+
+                <span className={styles.cibiDemo__label}>{t('canIBuyIt.priceLabel')}</span>
+                <div className={styles.cibiDemo__input}>
+                  <CircleDollarSign size={16} />
+                  <span>{t('canIBuyIt.priceValue')}</span>
+                </div>
+
+                <button
+                    type="button"
+                    className={`${styles.btn} ${styles['btn--primary']} ${styles['btn--block']} ${styles.cibiDemo__analyzeBtn}`}
+                    onClick={() => router.push('/signup')}
+                >
+                  {t('canIBuyIt.analyzeButton')}
+                </button>
+              </Reveal>
+
+              <Reveal delay={0.1} className={styles.cibiDemo__result}>
+                <div className={styles.cibiDemo__resultHead}>
+                  <Sparkles size={15} /> {t('canIBuyIt.aiResponseLabel')}
+                </div>
+
+                <span className={styles.cibiDemo__badge}>
+                  <Check size={12} /> {t('canIBuyIt.badge')}
+                </span>
+
+                <p className={styles.cibiDemo__resultText}>{t('canIBuyIt.resultText')}</p>
+
+                <div className={styles.cibiDemo__balance}>
+                  <span>{t('canIBuyIt.balanceAfterLabel')}</span>
+                  <strong>$24,00</strong>
+                </div>
+              </Reveal>
+            </div>
+
+            <Reveal delay={0.15} className={styles.cibiDemo__footer}>
+              <p>{t('canIBuyIt.disclaimer')}</p>
+              <Link href="/signup" className={styles.cibiDemo__cta}>
+                {t('canIBuyIt.ctaLink')} <ArrowRight size={14} />
+              </Link>
+            </Reveal>
           </div>
         </section>
 

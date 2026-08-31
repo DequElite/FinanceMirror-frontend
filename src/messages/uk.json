@@ -448,6 +448,23 @@
       "privacy": "Політика конфіденційності",
       "faq": "FAQ",
       "copyright": "© 2026 FinanceMirror. Усі права захищено."
+    },
+    "canIBuyIt": {
+      "titleLine1": "Хочеш щось купити? Запитай",
+      "titleHighlight": "FinanceMirror",
+      "subtitle": "Вкажи покупку та ціну — FinanceMirror оцінить її з урахуванням твого реального фінансового стану.",
+      "formTitle": "Чи можу я це купити?",
+      "descriptionLabel": "Опис",
+      "descriptionValue": "Навушники",
+      "priceLabel": "Ціна",
+      "priceValue": "$200",
+      "analyzeButton": "Проаналізувати",
+      "aiResponseLabel": "Відповідь AI",
+      "badge": "Можна",
+      "resultText": "Так, можеш. Після цієї покупки в тебе залишиться $408 до зарплати, і денний ліміт ще не перевищено.",
+      "balanceAfterLabel": "Баланс після",
+      "disclaimer": "Відповідь генерується за секунди на основі твоїх реальних даних, а не за шаблоном.",
+      "ctaLink": "Спробувати на своїх даних"
     }
   },
   "LogIn": {
