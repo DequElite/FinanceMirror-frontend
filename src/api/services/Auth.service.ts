@@ -2,7 +2,7 @@ import {
     ForgotPasswordSchema,
     ForgotPasswordSchemaType,
     LogInSchema,
-    LogInSchemaType, ResetPasswordSchema, ResetPasswordSchemaType,
+    LogInSchemaType, ResetPasswordSchema, ResetPasswordSchemaType, RevokeSessionSchema, RevokeSessionSchemaType,
     SignUpSchema,
     SignUpSchemaType, VerifyUserSchema,
     VerifyUserSchemaType
@@ -14,8 +14,29 @@ import {
     VerifyResponse
 } from "@/types/response/Responses.type";
 import serverClient from "@/api/clients/server.client";
+import Session from "@/types/session.type";
 
 export default class AuthService {
+
+    public async revokeSession(body: RevokeSessionSchemaType) {
+        validateSchemas(RevokeSessionSchema, body);
+
+        return await handleResponse<void>(
+            serverClient.delete(`/auth/session/revoke/${body.sessionId}`),
+        );
+    }
+
+    public async logout() {
+        return await handleResponse<void>(
+            serverClient.post("/auth/session/logout"),
+        );
+    }
+
+    public async allSessions() {
+        return await handleResponse<Session[]>(
+            serverClient.get("/auth/session/all"),
+        );
+    }
 
     public async resetPassword(body: ResetPasswordSchemaType) {
         validateSchemas(ResetPasswordSchema, body);

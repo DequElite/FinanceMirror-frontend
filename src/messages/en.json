@@ -624,6 +624,16 @@
     "processing": "Processing…",
     "upgradeButton": "Upgrade — $5 / 30 days",
     "resetPassword": "Reset password",
-    "sendEmail": "Send email"
+    "sendEmail": "Send email",
+    "logoutTitle": "Log-out from account",
+    "logoutSubtitle": "End the current session on this device",
+    "logoutButton": "Log out",
+    "activeSessions": "Active sessions",
+    "devicesCount": "{count} devices",
+    "created": "Created",
+    "ip": "IP",
+    "revoke": "Revoke",
+    "revoking": "Revoking...",
+    "noSessions": "No active sessions"
   }
 }

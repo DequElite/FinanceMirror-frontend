@@ -38,3 +38,8 @@ export const ForgotPasswordSchema = z.object({
     email: z.string().email("Incorrect mail format!"),
 });
 export type ForgotPasswordSchemaType = z.infer<typeof ForgotPasswordSchema>;
+
+export const RevokeSessionSchema = z.object({
+    sessionId: z.string(),
+});
+export type RevokeSessionSchemaType = z.infer<typeof RevokeSessionSchema>;

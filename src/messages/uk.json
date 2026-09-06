@@ -622,6 +622,16 @@
     "processing": "Обробка…",
     "upgradeButton": "Оновити — $5 / 30 днів",
     "resetPassword": "Скинути пароль",
-    "sendEmail": "Надіслати лист"
+    "sendEmail": "Надіслати лист",
+    "logoutTitle": "Вийти з акаунта",
+    "logoutSubtitle": "Завершити поточну сесію на цьому пристрої",
+    "logoutButton": "Вийти",
+    "activeSessions": "Активні сесії",
+    "devicesCount": "{count} пристроїв",
+    "created": "Створено",
+    "ip": "IP",
+    "revoke": "Відкликати",
+    "revoking": "Відкликаємо...",
+    "noSessions": "Немає активних сесій"
   }
 }
