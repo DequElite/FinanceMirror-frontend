@@ -80,7 +80,7 @@ export default class AuthService {
 
     public async refreshToken() {
         return await handleResponse<RefreshTokenResponse>(
-            serverClient.post("/auth/refresh-token")
+            serverClient.post("/auth/session/refresh-token")
         );
     }
  }

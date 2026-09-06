@@ -67,7 +67,7 @@ const processQueue = (token: string) => {
 const refreshAccessToken = async (): Promise<string> => {
     const response = await serverClient.post<
         ApiResponse<RefreshTokenResponse>
-    >("/auth/refresh-token");
+    >("/auth/session/refresh-token");
 
     const newToken = response.data.data?.accessToken;
 
@@ -99,7 +99,7 @@ serverClient.interceptors.response.use(
         const status = error.response?.status;
 
         const isRefreshRequest =
-            originalRequest?.url === "/auth/refresh-token";
+            originalRequest?.url === "/auth/session/refresh-token";
 
         if (
             status !== 401 ||
