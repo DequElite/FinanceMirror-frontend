@@ -12,8 +12,10 @@ import {useMessageBox} from "@/context/MessageBox/useMessageBox";
 import {queryClient} from "@/app/providers";
 import { FileBarChart, Sparkles, TrendingUp, TrendingDown } from "lucide-react"
 import {ApiException} from "@/types/response/ApiException";
+import {dashboardService} from "@/api/services/dashboard.service";
+import Dashboard from "@/types/dashboard.type";
 
-export default function WeeklyReportPage() {
+export default function ReportsPage() {
     const t = useTranslations('WeeklyReport');
     const locale = useLocale();
     const { addMessageBox } = useMessageBox();
@@ -40,13 +42,13 @@ export default function WeeklyReportPage() {
         })
     })
 
-    const { data: reports } = useQuery<Profile | undefined>({
+    const { data: reports } = useQuery<Dashboard | undefined>({
         queryKey: ["reports"],
-        queryFn: () => profileService.getProfile({
+        queryFn: () => dashboardService.getDashboard({
             reports: {
                 id: true,
                 type: true,
-                weekly_spending: true,
+                total_spent: true,
                 expensive_category: true,
                 spent_percent_of_salary: true,
                 average_daily_spending: true,
@@ -136,7 +138,7 @@ export default function WeeklyReportPage() {
                             <div className={reportStyles.metaGrid}>
                                 <div className={reportStyles.metaItem}>
                                     <p>{t('spentPerWeek')}</p>
-                                    <strong>{fmt(report.weeklySpending)} ({currency})</strong>
+                                    <strong>{fmt(report.totalSpent)} ({currency})</strong>
                                 </div>
                                 <div className={reportStyles.metaItem}>
                                     <p>{t('mostExpensiveCategory')}</p>

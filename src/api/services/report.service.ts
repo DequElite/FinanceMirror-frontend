@@ -18,6 +18,12 @@ export default class ReportService {
         );
     }
 
+    public async createHistoryReport() {
+        return await handleResponse<void>(
+            serverClient.post("/analytics/history", null, {})
+        )
+    }
+
     public async canIBuyIt(body: CanIBuyItSchemaType, locale: string) {
         validateSchemas(CanIBuyItSchema, body);
 

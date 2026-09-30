@@ -498,7 +498,8 @@
     "moneySpending": "Витрати",
     "balance": "Баланс",
     "profile": "Профіль",
-    "subtitle": "Ваш персональний фінансовий трекер"
+    "subtitle": "Ваш персональний фінансовий трекер",
+    "financialHistory": "Фінансова історія"
   },
   "MoneySpending": {
     "title": "Витрати",

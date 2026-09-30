@@ -50,28 +50,6 @@ export default class ProfileService {
                             `
                 : ""
         }
-
-                    ${
-            includes.reports
-                ? `
-                                reports {
-                                    ${includes.reports.id ? "id" : ""}
-                                    ${includes.reports.type ? "type" : ""}
-                                    ${includes.reports.weekly_spending ? "weeklySpending" : ""}
-                                    ${includes.reports.expensive_category ? "expensiveCategory" : ""}
-                                    ${includes.reports.spent_percent_of_salary ? "spentPercentOfSalary" : ""}
-                                    ${includes.reports.average_daily_spending ? "averageDailySpending" : ""}
-                                    ${includes.reports.daily_limit ? "dailyLimit" : ""}
-                                    ${includes.reports.report_balance ? "reportBalance" : ""}
-                                     ${includes.reports.finance_result ? "financeResult" : ""}
-                                    ${includes.reports.expenditure_rate ? "expenditureRate" : ""}
-                                    ${includes.reports.leak_problem ? "leakProblem" : ""}
-                                    ${includes.reports.advice ? "advice" : ""}
-                                    ${includes.reports.created_at ? "created_at" : ""}
-                                }
-                            `
-                : ""
-        }
         
                  ${
             includes.replenishments

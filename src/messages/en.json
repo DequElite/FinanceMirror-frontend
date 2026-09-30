@@ -500,7 +500,8 @@
     "moneySpending": "Money spending",
     "balance": "Balance",
     "profile": "Profile",
-    "subtitle": "Your personal finance tracker"
+    "subtitle": "Your personal finance tracker",
+    "financialHistory": "Financial History"
   },
   "MoneySpending": {
     "title": "Money spending",

@@ -3,7 +3,7 @@ export default interface Report {
 
     type: ReportType;
 
-    weeklySpending: number;
+    totalSpent: number;
 
     expensiveCategory: string;
 

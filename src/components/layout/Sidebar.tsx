@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation"
 import { useState } from "react"
 import { useTranslations } from "next-intl"
 import LocaleSwitcher from "@/components/layout/LocaleSwitcher";
-import { LayoutDashboard, FileBarChart, Wallet, TrendingUp, User, LucideIcon } from "lucide-react";
+import { LayoutDashboard, FileBarChart, Wallet, TrendingUp, User, LucideIcon, History } from "lucide-react";
 import {useQuery} from "@tanstack/react-query";
 import {profileService} from "@/api/services/profile.service";
 import Profile from "@/types/profile.type";
@@ -18,7 +18,8 @@ export default function Sidebar() {
 
     const navItems: NavItem[] = [
         { label: t('dashboard'),     href: "/dashboard",               icon: LayoutDashboard },
-        { label: t('weeklyReport'),  href: "/dashboard/weekly-report", icon: FileBarChart },
+        { label: t('weeklyReport'),  href: "/dashboard/reports", icon: FileBarChart },
+        { label: t('financialHistory'),       href: "/dashboard/history-reports",       icon: History },
         { label: t('moneySpending'), href: "/dashboard/money-spending",icon: Wallet },
         { label: t('balance'),       href: "/dashboard/balance",       icon: TrendingUp },
         { label: t('profile'),       href: "/dashboard/profile",       icon: User },
